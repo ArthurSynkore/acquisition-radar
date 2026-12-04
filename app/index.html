@@ -390,6 +390,14 @@ dialog.wide{width:min(1180px,96vw)}
 .upsell p{color:#C9C5BA;font-size:13.5px;margin:0 0 14px}
 .upsell .btn{background:var(--g600);border-color:var(--g600);color:var(--ink)}
 @media (max-width:980px){.mkgrid{grid-template-columns:1fr}.sticky{position:static}.ygrid{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:38px minmax(0,1fr)}.cr .ov{grid-column:2;text-align:left}}
+
+.angs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ang{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,var(--g50),#fff 70%);height:100%}
+.ah{display:flex;align-items:center;gap:10px}.ah b{font-size:15.5px}
+.ae{width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;font-size:17px}
+.am{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mute)}.am b{color:var(--ink);font-size:16px;margin-right:3px}
+.hk{margin:10px 0 0;font-size:13.5px;color:var(--body);line-height:1.4}
+@media (max-width:980px){.angs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -586,6 +594,21 @@ const MTYPE = { direct:"Direct", audience:"Same audience", alternative:"Alternat
 const MSIG = { link:"Link", code:"Promo code", tutorial:"Tutorial", paid:"Sponsored", compare:"Comparison" };
 const isPro = () => (LS.get("radar_user", null) || {}).plan === "pro";
 const FREE_COMPS = 5, FREE_LOCK_TOP = 2;
+const MANG = [
+  ["tuto","Step-by-step tutorials","🎓",/tutorial|how to|how-to|step.by.step|beginners?|guide|basics|getting started|walkthrough/i],
+  ["cmp","Comparisons & alternatives","⚖️",/ vs\.? |versus|alternative|compared|comparison|better than|switch(ed)? from/i],
+  ["ai","AI & new features","✨",/\bai\b|new feature|just launched|update|202[4-7] (update|features)/i],
+  ["review","Honest reviews","🧐",/review|honest|worth it|i tried|tested|pros and cons/i],
+  ["case","Real use cases","🛠️",/build|create|automate|client|for (small business|freelanc|agenc|creator)|workflow|template|subform|lead/i],
+];
+const angleOf = x => (MANG.find(a => a[3].test(x.title)) || ["other","Other formats","🎬"]);
+function anglesOf(posts){
+  const m = {};
+  posts.forEach(x => { const a = angleOf(x); (m[a[0]] = m[a[0]] || { k:a[0], n:a[1], em:a[2], posts:[], views:0 }); m[a[0]].posts.push(x); m[a[0]].views += x.views || 0; });
+  return Object.values(m).map(a => { a.posts.sort((p,q) => (q.views||0) - (p.views||0)); a.avg = a.views / a.posts.length; a.link = a.posts.filter(x => x.signals.some(s => s === "link" || s === "code")).length; return a; }).sort((a,b) => b.views - a.views);
+}
+const FREE_ANGLES = 2;
+
 const mfav = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
 const lockCta = (t, s) => `<div class="lockcta"><b>${t}</b>${s ? `<span>${s}</span>` : ""}<button class="btn dark" data-upgrade>Unlock with Pro</button></div>`;
 function viewMarket(){
@@ -615,6 +638,11 @@ function viewMarket(){
         <div class="panel"><h2>${cs.length} apps chasing your customers</h2><p class="sub">Same buyer, same promise or another way to get the same result. Sorted by overlap.</p>
           <div class="crows">${shown.map(row).join("")}</div>
           ${hid.length ? `<div class="crows locked" style="margin-top:8px"><div class="blurme crows">${hid.slice(0,3).map(row).join("")}</div>${lockCta(`+${hid.length} more competitors`, "Including niche and rising players")}</div>` : ""}</div>
+        ${(() => { const A = anglesOf(allPosts); if(!A.length) return "";
+          const acard = (a, lock) => { const inner = `<div class="ang"><div class="ah"><span class="ae">${a.em}</span><b>${esc(a.n)}</b></div><div class="am"><span><b class="n">${a.posts.length}</b> posts</span><span><b class="n">${fmt(a.avg)}</b> avg views</span><span><b class="n">${a.link}</b> with a link</span></div><p class="hk">Hook that works: “${esc(a.posts[0].title)}”</p></div>`;
+            return lock ? `<div class="locked">${`<div class="blurme">${inner}</div>`}${lockCta("Another angle that works", "")}</div>` : inner; };
+          return `<div class="panel" style="margin-top:16px"><h2>Angles that bring them users</h2><p class="sub">What the posts sending them traffic have in common, ranked by views.</p>
+            <div class="angs">${A.map((a,i) => acard(a, !pro && i >= FREE_ANGLES)).join("")}${!pro && A.length <= FREE_ANGLES ? `<div class="locked"><div class="blurme"><div class="ang"><div class="ah"><span class="ae">🎯</span><b>Hidden angle</b></div><div class="am"><span><b>12</b> posts</span><span><b>48K</b> avg views</span></div><p class="hk">Hook that works: “The one nobody talks about”</p></div></div>${lockCta("More angles in the full scan", "TikTok, Instagram and X reveal more")}</div>` : ""}</div></div>`; })()}
         <div class="panel" style="margin-top:16px"><h2>What sends them users</h2><p class="sub">The closest ${spy.length} competitors, YouTube only in the light scan. Ranked by traffic signals: links, codes, tutorials.</p>
           ${spy.map(r => { const ps = r.posts || []; return `<div class="spyblk"><div class="hd"><img src="${mfav(r.competitor.domain)}" alt=""><b>${esc(r.competitor.name)}</b><small>${r.total||0} videos · ${fmt(r.views||0)} views · ${r.creators||0} creators</small></div>
             ${ps.length ? `<div class="ygrid">${ps.map((x,i) => card(x, !pro && i < FREE_LOCK_TOP)).join("")}</div>` : `<p class="sub">Not much on YouTube for ${esc(r.competitor.name)}. The full scan checks TikTok, Instagram and X.</p>`}</div>`; }).join("") || `<p class="sub">No posts yet.</p>`}

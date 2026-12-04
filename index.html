@@ -844,6 +844,18 @@ const isUrl = t => !/\s/.test(t) && /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+([\
 const cleanD = u => String(u||"").trim().replace(/^https?:\/\//i,"").replace(/^www\./i,"").replace(/[\/?#].*$/,"").toLowerCase();
 let OB = 0, OBR = null; const L = { posts:0, cr:0 };
 
+/* mode test : lemonspy.com/?test → scan de A à Z rejoué depuis assets/demo-scan.json.
+   Aucun appel IA ni recherche, compte demandé mais rien n'est enregistré. Reste actif pour l'onglet. */
+const TEST = (() => { try{ if(/[?&#]test\b/.test(location.search + location.hash)) sessionStorage.setItem("ls_test", "1"); return sessionStorage.getItem("ls_test") === "1"; }catch(e){ return false; } })();
+if(TEST) document.body.insertAdjacentHTML("beforeend", `<i title="test" style="position:fixed;left:8px;bottom:8px;width:6px;height:6px;border-radius:50%;background:#FFD400;z-index:99;opacity:.7"></i>`);
+let DEMO = null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const demo = () => DEMO ? Promise.resolve(DEMO) : fetch("assets/demo-scan.json", {cache:"no-store"}).then(r => r.json()).then(d => DEMO = d);
+const apiOnboard = input => TEST ? Promise.all([demo(), wait(8500)]).then(([d]) => JSON.parse(JSON.stringify(Object.assign({}, d, { spy:undefined, at:new Date().toISOString() }))))
+  : fetch(API + "/acq-onboard", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ k:"public", url:input }) }).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+const apiSpy = (c, hint) => TEST ? Promise.all([demo(), wait(1400 + Math.random() * 1600)]).then(([d]) => JSON.parse(JSON.stringify((d.spy || []).find(r => r.competitor && r.competitor.domain === c.domain) || { posts:[] })))
+  : fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) }).then(r => r.json());
+
 /* mascotte : 2 vidéos préchargées qui s'enchaînent sans coupure.
    La suivante démarre, et on ne cache la précédente (figée sur sa dernière image) qu'une fois la nouvelle vraiment lancée. */
 let mOn = false;
@@ -868,6 +880,7 @@ function creep(i, id, upto, ms){ let p = 0; const t = setInterval(() => { if(id 
 
 function runScan(input){
   input = (input||"").trim(); if(!input) return;
+  if(TEST){ input = "tally.so"; const u = user(); if(u && u.test) localStorage.removeItem("radar_user"); }
   closeAll(); lock(true); const id = ++OB; OBR = null; L.posts = 0; L.cr = 0;
   const url = isUrl(input), dom = url ? cleanD(input) : "";
   lastApp = dom || "your product";
@@ -876,11 +889,10 @@ function runScan(input){
   stepAt(0, "run"); creep(0, id, 92, 120);
   const t1 = setTimeout(() => { if(id !== OB) return; stepAt(0, "ok"); stepAt(1, "run"); creep(1, id, 90, 250); }, 2600);
   const t2 = setTimeout(() => { if(id !== OB) return; stepAt(1, "ok"); stepAt(2, "run"); creep(2, id, 70, 400); }, 7500);
-  fetch(API + "/acq-onboard", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ k:"public", url:input }) })
-    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  apiOnboard(input)
     .then(d => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
       if(!d.ok || !(d.competitors||[]).length) throw new Error("empty");
-      OBR = d; d.note = url ? "" : input; d.input = input;
+      OBR = d; d.note = url ? "" : input; d.input = input; if(TEST) d.test = true;
       try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
       stepAt(0, "ok"); stepAt(1, "ok"); stepAt(2, "run");
       const cs = d.competitors, step = 170;
@@ -899,8 +911,7 @@ async function spy(id){
   const targets = spyList(), hint = OBR.product.category || "";
   stepAt(3, "run"); targets.forEach((c,i) => setTimeout(() => { if(id === OB) chip(3, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); }, i * 200));
   creep(3, id, 85, 200); let done = 0;
-  const res = await Promise.all(targets.map(c => fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) })
-    .then(r => r.json()).catch(() => ({ posts:[] }))
+  const res = await Promise.all(targets.map(c => apiSpy(c, hint).catch(() => ({ posts:[] }))
     .then(r => { r.competitor = c; if(id !== OB) return r; done++; fill(3, 30 + 70 * done / targets.length);
       if(li(4).className !== "run"){ stepAt(4, "run"); }
       (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts);
@@ -933,8 +944,8 @@ function gate(){
     <p class="fine">Free forever plan. No credit card.</p>`;
   $("gate").classList.add("on"); setTimeout(() => $("gForm").fn.focus(), 60);
   $("gForm").onsubmit = e => { e.preventDefault(); const f = e.target, name = f.fn.value.trim(), email = f.em.value.trim();
-    localStorage.setItem("radar_user", JSON.stringify({ name, email, plan:"free" })); OBR.joined = true;
-    fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" }) }).catch(() => {});
+    localStorage.setItem("radar_user", JSON.stringify(Object.assign({ name, email, plan:"free" }, TEST ? { test:true } : {}))); OBR.joined = true;
+    if(!TEST) fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" }) }).catch(() => {});
     $("gCard").innerHTML = `<h3 id="gT">You're in, ${esc(name)}.</h3><p>${OBR.done ? "Opening your results…" : "Finishing your scan. Your results open as soon as it's done."}</p>`;
     if(OBR.done) setTimeout(toResults, 900); else setTimeout(() => $("gate").classList.remove("on"), 1500);
     if($("obGo")) $("obGo").textContent = "See my results →"; };
