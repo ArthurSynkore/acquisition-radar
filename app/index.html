@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/favicon.png">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lemonspy · Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,6 +226,16 @@ dialog::backdrop{background:rgba(10,10,8,.5);backdrop-filter:blur(4px)}
 .vbox.yt{inset:auto 0;top:50%;transform:translateY(-50%);aspect-ratio:16/9}
 .vbox.yt iframe,.vbox.yt #ytp{position:absolute;left:0;width:100%;top:-70px;height:calc(100% + 140px);pointer-events:none}
 .vbox.still img{width:100%;height:100%;object-fit:contain}
+.vbox.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vbox.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vbox.gal img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.galnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,10,8,.55);color:#fff;cursor:pointer;font-size:20px;display:grid;place-items:center}
+.galnav.l{left:10px}.galnav.r{right:10px}
+.galdots{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center;z-index:3}
+.galdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}.galdots i.on{background:#fff}
+.mload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:rgba(10,10,8,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:600;padding:11px 16px;border-radius:999px;font-size:14px;z-index:3}
+.mload .sp{width:16px;height:16px;border-radius:50%;border:2px solid #FFD400;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .openext{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:rgba(10,10,8,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-weight:650;padding:12px 18px;border-radius:999px}
 .vclick{position:absolute;inset:0 0 64px;cursor:pointer;display:grid;place-items:center;z-index:2}
 .bigplay{width:76px;height:76px;border-radius:50%;background:rgba(10,10,8,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center}
@@ -803,22 +814,60 @@ function openDetail(id){
   initPlayer(r);
 }
 
+
+/* ---------- instagram + ads media ---------- */
+const MED = {};
+function mediaOf(r){ const e = r.extra||{}, c = MED[r.url]; if(c) return c; const imgs = Array.isArray(e.images) ? e.images : []; return { video:e.video_url||null, images:imgs, stored:true }; }
+function mediaHtml(r){
+  const m = mediaOf(r), th = thumbFor(r), ctrls = playerHtml.ctrls;
+  if(m.video) return `<div class="vbox vid"><video id="nv" src="${esc(m.video)}" ${th?`poster="${esc(th)}"`:""} playsinline loop preload="auto"></video></div>${ctrls(true)}`;
+  const imgs = m.images && m.images.length ? m.images : [];
+  const photoOnly = !m.stored || (r.platform==="meta_ads" && (r.extra||{}).media==="image") || (r.platform==="instagram" && r.kind==="post");
+  if(imgs.length && photoOnly) return galHtml(imgs);
+  if(!m.stored && !imgs.length && th) return galHtml([th]);
+  return `<div class="vbox still" id="mwait">${th?`<img src="${esc(th)}" alt="">`:""}<span class="mload"><span class="sp"></span>Loading the video</span></div>`;
+}
+function galHtml(imgs){ return `<div class="vbox gal" id="gal">${imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>${imgs.length>1?`<button class="galnav l" data-gal="-1" aria-label="Previous">‹</button><button class="galnav r" data-gal="1" aria-label="Next">›</button><div class="galdots">${imgs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`; }
+async function fetchMedia(r){
+  if(MED[r.url]) return MED[r.url]; const k = localStorage.getItem("acq_key"); if(!k) return null;
+  try{ const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 58000);
+    const d = await (await fetch(API + "/acq-media?k=" + encodeURIComponent(k) + "&url=" + encodeURIComponent(r.url), {signal:ctl.signal})).json();
+    if(d && d.ok){ MED[r.url] = { video:d.video_url||null, images:d.images||[], stored:false }; return MED[r.url]; } }catch(e){}
+  return null;
+}
+async function refreshMedia(r){
+  const id = r.id, pl = $("pl"); if(!pl) return;
+  const m = await fetchMedia(r);
+  if(!$("pl") || PL.cur !== id) return;
+  if(m){ $("pl").innerHTML = mediaHtml(r); initPlayer(r, true); }
+  else { const th = thumbFor(r); $("pl").innerHTML = galHtml(th ? [th] : []); }
+}
+
 /* ---------- custom player ---------- */
 const PI = { play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15c0 .8.9 1.3 1.6.8l11.5-7.5c.6-.4.6-1.2 0-1.6L8.6 3.7C7.9 3.2 7 3.7 7 4.5z"/></svg>', pause:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></svg>',
   vol:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6M18.7 6.5a7.5 7.5 0 0 1 0 11"/></svg>', mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>' };
 const tfmt = t => { t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); };
 function playerHtml(r){
-  const ctrls = (vol) => `<div class="vclick" id="vclick"><span class="bigplay" id="bigplay" hidden>${PI.play}</span></div>
-    <div class="ctrl"><button class="cb" id="cPlay" aria-label="Play or pause">${PI.pause}</button><span class="ct n" id="cT">0:00</span><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="ct n" id="cD">0:00</span><button class="cb" id="cMute" aria-label="Mute">${PI.vol}</button>${vol?`<input type="range" id="cVol" class="vol" min="0" max="100" value="100" aria-label="Volume">`:""}</div>`;
+  const ctrls = playerHtml.ctrls;
   if(r.platform==="youtube" && ytId(r.url)) return `<div class="vbox yt"><div id="ytp"></div></div>${ctrls(true)}`;
+  return playerHtml2(r);
+}
+playerHtml.ctrls = (vol) => `<div class="vclick" id="vclick"><span class="bigplay" id="bigplay" hidden>${PI.play}</span></div>
+    <div class="ctrl"><button class="cb" id="cPlay" aria-label="Play or pause">${PI.pause}</button><span class="ct n" id="cT">0:00</span><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="ct n" id="cD">0:00</span><button class="cb" id="cMute" aria-label="Mute">${PI.vol}</button>${vol?`<input type="range" id="cVol" class="vol" min="0" max="100" value="100" aria-label="Volume">`:""}</div>`;
+function playerHtml2(r){
+  const ctrls = playerHtml.ctrls;
   const tt = r.platform==="tiktok" && (r.url.match(/video\/(\d+)/)||[])[1];
   if(tt) return `<div class="vbox tt"><iframe id="ttp" src="https://www.tiktok.com/player/v1/${tt}?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0" allow="autoplay; encrypted-media; fullscreen"></iframe></div>${ctrls(false)}`;
-  if(r.platform==="instagram" || r.platform==="meta_ads"){ const th = thumbFor(r); return `<div class="vbox still">${th?`<img referrerpolicy="no-referrer" src="${esc(th)}" alt="">`:""}<a class="openext" href="${esc(r.url)}" target="_blank" rel="noopener">${PI.play}<span>${r.platform==="instagram"?"Play on Instagram":"Open in the Ad Library"}</span></a></div>`; }
+  if(r.platform==="instagram" || r.platform==="meta_ads") return mediaHtml(r);
   return embed(r);
 }
-const PL = { stop(){ clearInterval(this.t); if(this.msg) removeEventListener("message", this.msg); try{ this.yt && this.yt.destroy(); }catch(e){} this.yt = null; this.msg = null; } };
-function initPlayer(r){
-  PL.stop();
+const PL = { stop(){ clearInterval(this.t); try{ this.vid && (this.vid.pause(), this.vid.removeAttribute("src"), this.vid.load()); }catch(e){} this.vid = null; if(this.msg) removeEventListener("message", this.msg); try{ this.yt && this.yt.destroy(); }catch(e){} this.yt = null; this.msg = null; } };
+function initPlayer(r, again){
+  PL.stop(); PL.cur = r.id;
+  if($("mwait")) { refreshMedia(r); return; }
+  if($("gal")){ const g = $("gal"), dots = [...document.querySelectorAll(".galdots i")];
+    g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d,j)=>d.classList.toggle("on", i===j)); };
+    document.querySelectorAll("[data-gal]").forEach(b => b.onclick = ev => { ev.stopPropagation(); g.scrollBy({left:g.clientWidth*Number(b.dataset.gal), behavior:"smooth"}); }); return; }
   const st = { t:0, d:0, playing:true, muted:false, seeking:false };
   const ui = () => { if(!$("cPlay")) return; $("cPlay").innerHTML = st.playing ? PI.pause : PI.play; $("bigplay").hidden = st.playing; $("cMute").innerHTML = st.muted ? PI.mute : PI.vol;
     $("cT").textContent = tfmt(st.t); $("cD").textContent = tfmt(st.d); if(!st.seeking && st.d) { $("cSeek").value = Math.round(st.t/st.d*1000); $("cSeek").style.setProperty("--p", (st.t/st.d*100)+"%"); } };
@@ -830,6 +879,14 @@ function initPlayer(r){
       api = { play:()=>PL.yt.playVideo(), pause:()=>PL.yt.pauseVideo(), seek:s=>PL.yt.seekTo(s,true), mute:()=>PL.yt.mute(), unmute:()=>PL.yt.unMute(), vol:v=>{ PL.yt.setVolume(v); if(v>0) PL.yt.unMute(); } };
       PL.t = setInterval(() => { try{ st.t = PL.yt.getCurrentTime(); st.d = PL.yt.getDuration(); st.muted = PL.yt.isMuted(); ui(); }catch(e){} }, 250); };
     if(window.YT && YT.Player) make(); else { window.onYouTubeIframeAPIReady = make; if(!document.getElementById("ytapi")){ const sc = document.createElement("script"); sc.id = "ytapi"; sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc); } }
+  } else if($("nv")){
+    const v = $("nv"); PL.vid = v;
+    api = { play:()=>v.play().catch(()=>{}), pause:()=>v.pause(), seek:s=>{ v.currentTime = s; }, mute:()=>{ v.muted = true; }, unmute:()=>{ v.muted = false; }, vol:x=>{ v.volume = x/100; if(x>0) v.muted = false; } };
+    v.ontimeupdate = () => { st.t = v.currentTime; st.d = v.duration || 0; ui(); };
+    v.onplay = () => { st.playing = true; ui(); }; v.onpause = () => { st.playing = false; ui(); };
+    v.onerror = () => { if(again || !(r.platform==="instagram" || r.platform==="meta_ads")) return; delete MED[r.url]; MED.__skip = r.url;
+      const th = thumbFor(r); $("pl").innerHTML = `<div class="vbox still" id="mwait">${th?`<img src="${esc(th)}" alt="">`:""}<span class="mload"><span class="sp"></span>Loading the video</span></div>`; refreshMedia(r); };
+    v.play().catch(() => { v.muted = true; st.muted = true; v.play().catch(()=>{}); ui(); });
   } else if($("ttp")){
     const fr = $("ttp"), send = (type, value) => fr.contentWindow && fr.contentWindow.postMessage({ type, value, "x-tiktok-player": true }, "*");
     api = { play:()=>send("play"), pause:()=>send("pause"), seek:s=>send("seekTo", s), mute:()=>{ send("mute"); st.muted = true; ui(); }, unmute:()=>{ send("unMute"); st.muted = false; ui(); } };
