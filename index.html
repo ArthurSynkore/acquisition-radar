@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar d'acquisition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --table:#E6EBEF;      /* fond table lumineuse */
+  --paper:#FBFCFD;      /* tirages */
+  --ink:#16202A;        /* texte */
+  --mute:#5D6B78;       /* texte secondaire */
+  --line:#CBD4DC;       /* filets */
+  --signal:#2346E8;     /* accent unique */
+  --random:#0E8A73;     /* random / organique */
+  --partner:#B8650A;    /* partenaire / payé */
+  --official:#5D6B78;   /* officiel */
+  --cond:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--table);color:var(--ink);font-family:var(--cond);font-variation-settings:"wdth" 100;font-size:15px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+a{color:inherit}
+.num{font-variation-settings:"wdth" 70;font-weight:750;letter-spacing:-.01em}
+
+/* barre du haut */
+header{position:sticky;top:0;z-index:20;background:var(--table);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:19px;font-variation-settings:"wdth" 80;margin-right:6px}
+.brand span{color:var(--signal)}
+.appsel{padding:7px 10px;border:1px solid var(--line);background:var(--paper);border-radius:4px}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:4px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#fff;font-weight:600}
+.btn.primary:hover{background:#1835c4}
+.kpis{display:flex;gap:28px;padding:4px 20px 12px;flex-wrap:wrap;align-items:baseline}
+.kpi b{font-size:26px;display:block;line-height:1.05}
+.kpi small{color:var(--mute)}
+
+/* mise en page */
+.wrap{display:grid;grid-template-columns:310px 1fr;gap:0;min-height:calc(100vh - 130px)}
+aside{border-right:1px solid var(--line);padding:16px 14px 40px;position:sticky;top:118px;height:calc(100vh - 118px);overflow:auto}
+main{padding:16px 20px 60px;min-width:0}
+aside h2,.section-title{font-size:15px;font-weight:700;margin:0 0 4px}
+aside p.hint{color:var(--mute);font-size:13px;margin:0 0 10px}
+.csearch{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin-bottom:10px}
+.creator{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 8px 9px;border-radius:4px;cursor:pointer;position:relative}
+.creator:hover{background:var(--paper)}
+.creator.on{background:var(--paper);box-shadow:inset 3px 0 0 var(--signal)}
+.creator .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creator .vw{font-size:17px;text-align:right}
+.creator .meta{grid-column:1/3;color:var(--mute);font-size:12.5px;display:block}
+.creator .meta .dot{margin-right:5px;vertical-align:1px}
+.bar{grid-column:1/3;height:4px;background:#d7dee4;border-radius:2px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.chip .c{color:var(--mute)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on .c{color:#c7d1da}
+.filters .grow{flex:1}
+.fin{padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.fin.search{min-width:200px}
+.activebar{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:13.5px;margin:4px 0 14px;min-height:22px}
+.activebar button{background:none;border:0;color:var(--signal);cursor:pointer;padding:0;text-decoration:underline}
+
+/* planche contact */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:18px}
+.frame{background:var(--paper);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.frame:hover{border-color:var(--ink)}
+.shot{position:relative;aspect-ratio:4/5;background:#cfd8df;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .txt{position:absolute;inset:0;padding:16px;font-size:14.5px;line-height:1.4;overflow:hidden;background:#dde4ea;color:var(--ink);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical}
+.stamp{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(10,16,22,.78));color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+.stamp .big{font-size:30px;line-height:.95}
+.stamp .lbl{font-size:11.5px;opacity:.85;display:block;font-weight:500;font-variation-settings:"wdth" 100;letter-spacing:0}
+.tagrow{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px}
+.tag{font-size:11.5px;font-weight:650;padding:3px 7px;border-radius:3px;background:rgba(255,255,255,.93);color:var(--ink);white-space:nowrap}
+.tag.t-random{background:var(--random);color:#fff}
+.tag.t-partner{background:var(--partner);color:#fff}
+.tag.t-official{background:#fff;color:var(--official)}
+.cap{padding:9px 10px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.who{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{color:var(--mute);white-space:nowrap}
+.stats{display:flex;gap:10px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+.stats b{color:var(--ink);font-weight:650}
+.excerpt{font-size:13px;color:#33414e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shot .txt[hidden]{display:none}
+.empty{padding:60px 20px;text-align:center;color:var(--mute)}
+.more{display:block;margin:26px auto 0}
+
+/* fenêtre détail */
+dialog{border:0;padding:0;max-width:min(1060px,96vw);width:100%;background:var(--paper);color:var(--ink);border-radius:6px}
+dialog::backdrop{background:rgba(14,22,30,.62)}
+.det{display:grid;grid-template-columns:minmax(0,420px) 1fr;min-height:560px}
+.player{background:#0d141b;display:flex;align-items:center;justify-content:center;min-height:560px}
+.player iframe{width:100%;height:100%;min-height:560px;border:0;background:#0d141b}
+.player img{max-width:100%;max-height:640px}
+.info{padding:22px 24px 24px;overflow:auto;max-height:86vh}
+.info h3{margin:0 0 2px;font-size:22px;font-variation-settings:"wdth" 85}
+.info .sub{color:var(--mute);margin-bottom:16px}
+.bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.bigstats div{border-top:2px solid var(--ink);padding-top:6px}
+.bigstats b{font-size:26px;display:block;line-height:1}
+.bigstats small{color:var(--mute)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px;margin:14px 0}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;word-break:break-word}
+.fulltext{white-space:pre-wrap;font-size:14px;background:var(--table);padding:12px 14px;border-radius:4px;max-height:260px;overflow:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.x{position:absolute;top:8px;right:10px;background:var(--paper);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1;z-index:2}
+
+/* formulaire recherche */
+.form{padding:22px 24px;display:grid;gap:12px;max-width:620px}
+.form h3{margin:0;font-size:21px}
+.form label{display:grid;gap:4px;font-size:14px}
+.form label small{color:var(--mute)}
+.form input[type=text],.form input[type=number],.form input[type=password]{padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.srcs label{display:flex;gap:6px;align-items:center}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:5px;max-width:380px;z-index:50;font-size:14px;display:none}
+.toast.on{display:block}
+
+.runs{font-size:13px;color:var(--mute);margin-top:22px}
+.runs table{border-collapse:collapse;width:100%}
+.runs td,.runs th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);font-weight:500}
+.runs th{color:var(--ink)}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static;height:auto;max-height:340px;border-right:0;border-bottom:1px solid var(--line)}
+  header{position:static}
+  .det{grid-template-columns:1fr}
+  .player,.player iframe{min-height:420px}
+  .bigstats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .stamp .big{font-size:24px}
+  .fin.search{min-width:0;flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:pop .16s ease-out}
+  @keyframes pop{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">Radar<span>.</span> d'acquisition</div>
+    <select class="appsel" id="appSel" aria-label="App ou SaaS analysé"></select>
+    <div class="spacer"></div>
+    <button class="btn" id="btnRuns">Journal des scrapes</button>
+    <button class="btn" id="btnReload">Actualiser</button>
+    <button class="btn primary" id="btnNew">Lancer une recherche</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h2>Créateurs</h2>
+    <p class="hint">Classés par vues cumulées. Clique pour ne voir que ses contenus.</p>
+    <input class="csearch" id="cSearch" type="search" placeholder="Chercher un créateur">
+    <div id="creators"></div>
+  </aside>
+  <main>
+    <div class="filters" id="platChips"></div>
+    <div class="filters" style="margin-top:8px">
+      <span id="typeChips" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+      <span class="grow"></span>
+      <input class="fin search" id="q" type="search" placeholder="Chercher dans les textes">
+      <select class="fin" id="minViews" aria-label="Vues minimum">
+        <option value="0">Toutes les vues</option>
+        <option value="10000">10 k+ vues</option>
+        <option value="100000">100 k+ vues</option>
+        <option value="1000000">1 M+ vues</option>
+      </select>
+      <select class="fin" id="sort" aria-label="Trier">
+        <option value="views">Plus vus</option>
+        <option value="outlier">Plus gros écart vues / abonnés</option>
+        <option value="likes">Plus likés</option>
+        <option value="comments">Plus commentés</option>
+        <option value="shares">Plus partagés</option>
+        <option value="recent">Plus récents</option>
+        <option value="oldest">Plus anciens</option>
+      </select>
+    </div>
+    <div class="activebar" id="activebar"></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn more" id="more" hidden>Afficher plus</button>
+    <div class="runs" id="runs" hidden></div>
+  </main>
+</div>
+
+<dialog id="dlg"><button class="x" id="dlgX" aria-label="Fermer">×</button><div id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const API = "https://n8n.webstorm.fr/webhook";
+const PLAT = {
+  tiktok:{n:"TikTok",c:"#111"}, instagram:{n:"Instagram",c:"#C13584"}, youtube:{n:"YouTube",c:"#E00000"},
+  x:{n:"X",c:"#333"}, facebook:{n:"Facebook",c:"#1877F2"}, meta_ads:{n:"Pubs Meta",c:"#0866FF"}
+};
+const TYPES = {random:{n:"Random",c:"var(--random)"}, partner:{n:"Partenaire / payé",c:"var(--partner)"}, official:{n:"Officiel",c:"var(--official)"}};
+const S = { data:null, app:null, plat:"all", type:"nonofficial", creator:null, q:"", min:0, sort:"views", shown:60, csearch:"" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => { if (n === null || n === undefined || n === "") return "–"; n = Number(n);
+  if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace(".", ",") + " M";
+  if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1).replace(".", ",") + " k";
+  return String(Math.round(n)); };
+const fdate = d => d ? new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}) : "date inconnue";
+const typeOf = r => r.is_official ? "official" : (r.is_paid ? "partner" : "random");
+const ckey = r => (r.platform === "meta_ads" ? "ads:" : r.platform + ":") + (r.author_handle || r.author_name || "?");
+
+function toast(msg, ms){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); if(ms!==0) toast.t=setTimeout(()=>t.classList.remove("on"), ms||5000); }
+
+async function load(){
+  toast("Chargement des données…", 0);
+  try{
+    const r = await fetch(API + "/acq-data", {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    S.data = await r.json();
+    $("toast").classList.remove("on");
+  }catch(e){ toast("Impossible de joindre n8n (" + e.message + "). Vérifie que le flow « API interface » est publié.", 9000); S.data = {apps:[],contents:[],runs:[]}; }
+  const apps = S.data.apps.length ? S.data.apps : ["Lovable"];
+  if(!S.app || !apps.includes(S.app)) S.app = new URLSearchParams(location.search).get("app") || apps[0];
+  $("appSel").innerHTML = apps.map(a => `<option ${a===S.app?"selected":""}>${esc(a)}</option>`).join("");
+  render();
+}
+
+function base(){ return (S.data?.contents || []).filter(r => r.app === S.app); }
+
+function filtered(skip){
+  const q = S.q.toLowerCase();
+  return base().filter(r =>
+    (skip==="plat" || S.plat==="all" || r.platform===S.plat) &&
+    (skip==="type" || S.type==="all" || (S.type==="nonofficial" ? !r.is_official : typeOf(r)===S.type)) &&
+    (!S.creator || ckey(r)===S.creator) &&
+    (!S.min || (r.views||0) >= S.min) &&
+    (!q || (r.text||"").toLowerCase().includes(q) || (r.author_name||"").toLowerCase().includes(q)));
+}
+
+function sorted(list){
+  const v = k => r => Number(r[k]||0);
+  const f = {
+    views: (a,b)=>v("views")(b)-v("views")(a) || v("likes")(b)-v("likes")(a),
+    likes: (a,b)=>v("likes")(b)-v("likes")(a),
+    comments: (a,b)=>v("comments")(b)-v("comments")(a),
+    shares: (a,b)=>v("shares")(b)-v("shares")(a),
+    recent: (a,b)=>new Date(b.posted_at||0)-new Date(a.posted_at||0),
+    oldest: (a,b)=>new Date(a.posted_at||"2999")-new Date(b.posted_at||"2999"),
+    outlier: (a,b)=>ratio(b)-ratio(a)
+  }[S.sort];
+  return list.slice().sort(f);
+}
+const ratio = r => (r.views && r.author_followers) ? r.views / Math.max(r.author_followers, 100) : 0;
+
+function render(){ renderKpis(); renderChips(); renderCreators(); renderGrid(); }
+
+function renderKpis(){
+  const all = base(); const non = all.filter(r => !r.is_official);
+  const creators = new Set(non.map(ckey));
+  const views = all.reduce((s,r)=>s+(r.views||0),0);
+  const nonViews = non.reduce((s,r)=>s+(r.views||0),0);
+  const partners = new Set(all.filter(r=>typeOf(r)==="partner").map(ckey));
+  $("kpis").innerHTML = [
+    [all.length, "contenus trouvés"],
+    [fmt(views), "vues cumulées"],
+    [views ? Math.round(nonViews/views*100)+" %" : "–", "des vues hors comptes officiels"],
+    [creators.size, "créateurs non officiels"],
+    [partners.size, "partenaires ou créateurs payés"]
+  ].map(([b,s]) => `<div class="kpi"><b class="num">${b}</b><small>${s}</small></div>`).join("");
+}
+
+function renderChips(){
+  const pl = filtered("plat"); const cnt = {}; pl.forEach(r => cnt[r.platform]=(cnt[r.platform]||0)+1);
+  $("platChips").innerHTML = `<button class="chip ${S.plat==="all"?"on":""}" data-p="all">Toutes les plateformes <span class="c">${pl.length}</span></button>` +
+    Object.keys(PLAT).filter(p=>cnt[p]).map(p => `<button class="chip ${S.plat===p?"on":""}" data-p="${p}"><span class="dot" style="background:${PLAT[p].c}"></span>${PLAT[p].n} <span class="c">${cnt[p]}</span></button>`).join("");
+  const tl = filtered("type"); const tc = {}; tl.forEach(r => { const t=typeOf(r); tc[t]=(tc[t]||0)+1; });
+  $("typeChips").innerHTML = `<button class="chip ${S.type==="nonofficial"?"on":""}" data-t="nonofficial">Hors officiels <span class="c">${(tc.random||0)+(tc.partner||0)}</span></button><button class="chip ${S.type==="all"?"on":""}" data-t="all">Tous <span class="c">${tl.length}</span></button>` +
+    Object.keys(TYPES).map(t => `<button class="chip ${S.type===t?"on":""}" data-t="${t}"><span class="dot" style="background:${TYPES[t].c}"></span>${TYPES[t].n} <span class="c">${tc[t]||0}</span></button>`).join("");
+}
+
+function creatorsList(){
+  const m = new Map();
+  base().forEach(r => { const k=ckey(r); if(!m.has(k)) m.set(k,{k,name:r.author_name||r.author_handle||"Inconnu",handle:r.author_handle,plat:r.platform,followers:r.author_followers,views:0,n:0,types:new Set()});
+    const c=m.get(k); c.views+=r.views||0; c.n++; c.types.add(typeOf(r)); if(r.author_followers) c.followers=r.author_followers; });
+  return [...m.values()].sort((a,b)=>b.views-a.views || b.n-a.n);
+}
+
+function renderCreators(){
+  const list = creatorsList(); const max = Math.max(1, ...list.map(c=>c.views));
+  const q = S.csearch.toLowerCase();
+  const rows = list.filter(c => !q || c.name.toLowerCase().includes(q) || String(c.handle||"").toLowerCase().includes(q));
+  $("creators").innerHTML = rows.map(c => {
+    const t = c.types.has("official") ? "official" : c.types.has("partner") ? "partner" : "random";
+    const handle = c.handle && !/^[0-9]+$/.test(c.handle) && !String(c.handle).startsWith("UC") ? "@" + c.handle : "";
+    return `<div class="creator ${S.creator===c.k?"on":""}" data-k="${esc(c.k)}" tabindex="0" role="button" aria-pressed="${S.creator===c.k}">
+      <span class="nm">${esc(c.name)}</span><span class="vw num">${c.views?fmt(c.views):"–"}</span>
+      <span class="meta"><span class="dot" style="background:${PLAT[c.plat].c}"></span>${PLAT[c.plat].n}${handle?" "+esc(handle):""} · ${c.n} contenu${c.n>1?"s":""}${c.followers?" · "+fmt(c.followers)+" abonnés":""}</span>
+      <span class="bar"><i style="width:${Math.max(2,c.views/max*100)}%;background:${TYPES[t].c}"></i></span></div>`;
+  }).join("") || `<p class="hint">Aucun créateur.</p>`;
+}
+
+function thumbFor(r){
+  if(r.platform === "youtube"){ const id = ytId(r.url); if(id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }
+  return r.thumbnail || "";
+}
+const ytId = u => (u.match(/[?&]v=([\w-]{11})/)||u.match(/shorts\/([\w-]{11})/)||u.match(/youtu\.be\/([\w-]{11})/)||[])[1];
+const ttId = u => (u.match(/video\/(\d+)/)||[])[1];
+const igCode = u => (u.match(/instagram\.com\/(?:p|reel|reels|tv)\/([\w-]+)/)||[])[1];
+const xId = u => (u.match(/status\/(\d+)/)||[])[1];
+
+function renderGrid(){
+  const list = sorted(filtered());
+  const ab = [];
+  if(S.creator){ const c = creatorsList().find(c=>c.k===S.creator); ab.push(`Créateur : <b>${esc(c?c.name:"?")}</b>`); }
+  ab.push(`${list.length} contenu${list.length>1?"s":""}`);
+  $("activebar").innerHTML = ab.join(" · ") + ((S.creator||S.plat!=="all"||S.type!=="nonofficial"||S.q||S.min) ? ` <button id="reset">Tout réafficher</button>` : "");
+  if(!list.length){ $("grid").innerHTML = `<div class="empty">Aucun contenu ne correspond à ces filtres.<br>Élargis les filtres ou lance une recherche pour cette app.</div>`; $("more").hidden = true; return; }
+  $("grid").innerHTML = list.slice(0, S.shown).map((r,i) => card(r)).join("");
+  $("more").hidden = list.length <= S.shown;
+}
+
+function card(r){
+  const t = typeOf(r); const th = thumbFor(r);
+  const metric = r.views ? ["vues", r.views] : r.likes ? ["likes", r.likes] : r.platform==="meta_ads" ? ["pub", null] : ["", null];
+  const isAd = r.platform === "meta_ads";
+  const adInfo = isAd ? (r.extra?.active ? "Active" : "Terminée") : "";
+  return `<article class="frame" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc((r.author_name||"")+" sur "+PLAT[r.platform].n)}">
+    <div class="shot">
+      ${th ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(th)}" alt="" data-fallback="1">` : ""}
+      <div class="txt" ${th?'hidden':''}>${esc((r.text||"").slice(0,400))}</div>
+      <div class="tagrow"><span class="tag"><span class="dot" style="background:${PLAT[r.platform].c}"></span> ${PLAT[r.platform].n}</span><span class="tag t-${t}">${TYPES[t].n}</span></div>
+      <div class="stamp"><span>${metric[1]!==null?`<span class="big num">${fmt(metric[1])}</span><span class="lbl">${metric[0]}</span>`:isAd?`<span class="big num" style="font-size:22px">${adInfo}</span><span class="lbl">depuis le ${fdate(r.posted_at)}</span>`:""}</span>
+        <span class="lbl" style="text-align:right">${r.posted_at?fdate(r.posted_at):""}</span></div>
+    </div>
+    <div class="cap">
+      <div class="who"><b>${esc(r.author_name||r.author_handle||"Inconnu")}</b><span>${r.author_followers?fmt(r.author_followers)+" abonnés":""}</span></div>
+      <div class="stats">${r.likes!=null?`<span><b>${fmt(r.likes)}</b> likes</span>`:""}${r.comments!=null?`<span><b>${fmt(r.comments)}</b> comm.</span>`:""}${r.shares?`<span><b>${fmt(r.shares)}</b> partages</span>`:""}${ratio(r)>=10?`<span><b>×${Math.round(ratio(r))}</b> vs abonnés</span>`:""}</div>
+      <div class="excerpt">${esc((r.text||"").replace(/\s+/g," ").slice(0,160))}</div>
+    </div></article>`;
+}
+
+function embed(r){
+  const u = r.url;
+  if(r.platform==="youtube"){ const id=ytId(u); if(id) return `<iframe src="https://www.youtube.com/embed/${id}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; }
+  if(r.platform==="tiktok"){ const id=ttId(u); if(id) return `<iframe src="https://www.tiktok.com/embed/v2/${id}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; }
+  if(r.platform==="instagram"){ const c=igCode(u); if(c) return `<iframe src="https://www.instagram.com/p/${c}/embed/captioned/" allowfullscreen></iframe>`; }
+  if(r.platform==="x"){ const id=xId(u); if(id) return `<iframe src="https://platform.twitter.com/embed/Tweet.html?id=${id}&dnt=true&lang=fr" style="background:#fff"></iframe>`; }
+  if(r.platform==="facebook"){ const kind = /\/(reel|videos|watch)/.test(u) ? "video" : "post";
+    return `<iframe src="https://www.facebook.com/plugins/${kind}.php?href=${encodeURIComponent(u)}&show_text=true&width=420" style="background:#fff" allowfullscreen></iframe>`; }
+  const th = thumbFor(r);
+  return th ? `<img referrerpolicy="no-referrer" src="${esc(th)}" alt="Visuel de la publicité">` : `<div style="color:#c7d1da;padding:30px">Aperçu indisponible : ouvre l'original.</div>`;
+}
+
+function openDetail(id){
+  const r = base().find(x => String(x.id)===String(id)); if(!r) return;
+  const t = typeOf(r); const e = r.extra || {};
+  const kv = [];
+  kv.push(["Plateforme", PLAT[r.platform].n + (r.kind ? " · " + r.kind : "")]);
+  kv.push(["Type", TYPES[t].n]);
+  kv.push(["Publié le", fdate(r.posted_at)]);
+  if(r.author_handle && !/^[0-9]+$/.test(r.author_handle)) kv.push(["Compte", esc(r.author_handle)]);
+  if(r.author_followers) kv.push(["Abonnés", fmt(r.author_followers)]);
+  if(ratio(r)) kv.push(["Vues / abonnés", "×" + ratio(r).toFixed(1)]);
+  if(e.duration) kv.push(["Durée", esc(e.duration)]);
+  if(e.music) kv.push(["Son", esc(e.music)]);
+  if(e.collects) kv.push(["Enregistrements", fmt(e.collects)]);
+  if(e.bookmarks) kv.push(["Signets", fmt(e.bookmarks)]);
+  if(e.hashtags && e.hashtags.length) kv.push(["Hashtags", esc(e.hashtags.join(" "))]);
+  if(e.tags && e.tags.length) kv.push(["Tags", esc(e.tags.join(", "))]);
+  if(r.platform==="meta_ads"){
+    kv.push(["Statut", e.active ? "Active" : "Terminée"]);
+    if(e.end) kv.push(["Fin", fdate(e.end)]);
+    if(e.platforms) kv.push(["Diffusée sur", esc([].concat(e.platforms).join(", ").toLowerCase())]);
+    if(e.cta) kv.push(["Bouton", esc(e.cta)]);
+    if(e.variants) kv.push(["Variantes", e.variants]);
+    if(e.link_url) kv.push(["Lien de la pub", `<a href="${esc(e.link_url)}" target="_blank" rel="noopener">${esc(e.link_url)}</a>`]);
+  }
+  kv.push(["Trouvé via", esc(r.matched_query||"")]);
+  kv.push(["Collecté le", fdate(r.collected_at)]);
+  $("dlgBody").innerHTML = `<div class="det"><div class="player">${embed(r)}</div>
+    <div class="info"><h3>${esc(r.author_name||r.author_handle||"Inconnu")}</h3>
+    <div class="sub">${PLAT[r.platform].n} · ${TYPES[t].n}${r.author_verified?" · compte vérifié":""}</div>
+    <div class="bigstats">
+      <div><b class="num">${fmt(r.views)}</b><small>vues</small></div>
+      <div><b class="num">${fmt(r.likes)}</b><small>likes</small></div>
+      <div><b class="num">${fmt(r.comments)}</b><small>commentaires</small></div>
+      <div><b class="num">${fmt(r.shares)}</b><small>partages</small></div>
+    </div>
+    <div class="fulltext">${esc(r.text||"")}</div>
+    <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <div class="actions"><a class="btn primary" href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir l'original</a>
+      <button class="btn" data-creator="${esc(ckey(r))}">Voir tous les contenus de ce créateur</button></div></div></div>`;
+  $("dlg").showModal();
+}
+
+function openSearchForm(){
+  const key = localStorage.getItem("acq_key") || "";
+  $("dlgBody").innerHTML = `<form class="form" id="f">
+    <h3>Lancer une recherche</h3>
+    <p style="margin:0;color:var(--mute)">Le flow cherche les contenus qui parlent de l'app sur les plateformes cochées, puis les ajoute ici. Compte 3 à 6 minutes. Une source déjà scrapée il y a moins de 7 jours n'est pas relancée, sauf si tu forces.</p>
+    <div class="row2"><label>Nom de l'app ou du SaaS<input type="text" name="app" required value="${esc(S.app||"")}"></label>
+    <label>Domaine<input type="text" name="domain" placeholder="lovable.dev"></label></div>
+    <label>Mots-clés de recherche <small>séparés par des virgules</small><input type="text" name="keywords" placeholder="lovable ai, lovable.dev"></label>
+    <div class="row2"><label>Hashtags Instagram<input type="text" name="hashtags" placeholder="lovabledev, lovableai"></label>
+    <label>Comptes officiels<input type="text" name="official_handles" placeholder="lovable, lovable_dev"></label></div>
+    <div class="srcs">${Object.keys(PLAT).map(p=>`<label><input type="checkbox" name="src" value="${p}" checked> ${PLAT[p].n}</label>`).join("")}</div>
+    <div class="row2"><label>Vues minimum<input type="number" name="min_views" value="10000" min="0" step="1000"></label>
+    <label>Résultats par requête<input type="number" name="per_query" value="20" min="5" max="100"></label></div>
+    <div class="srcs"><label><input type="checkbox" name="force"> Forcer même si déjà scrapé cette semaine</label>
+    <label><input type="checkbox" name="ytapi"> YouTube via l'API gratuite (si la connexion est réparée)</label></div>
+    <label>Clé d'accès <small>gardée dans ce navigateur</small><input type="password" name="k" required value="${esc(key)}"></label>
+    <div class="actions"><button class="btn primary" type="submit">Lancer la recherche</button><button class="btn" type="button" id="cancel">Annuler</button></div>
+  </form>`;
+  $("dlg").showModal();
+  $("cancel").onclick = () => $("dlg").close();
+  $("f").onsubmit = async ev => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target); const split = s => String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
+    const body = { k: fd.get("k"), app: String(fd.get("app")).trim(), min_views: Number(fd.get("min_views")), per_query: Number(fd.get("per_query")),
+      sources: fd.getAll("src"), force: !!fd.get("force"), youtube_via: fd.get("ytapi") ? "api" : "apify" };
+    if(fd.get("domain")) body.domain = String(fd.get("domain")).trim();
+    ["keywords","hashtags","official_handles"].forEach(k => { const v = split(fd.get(k)); if(v.length) body[k] = v; });
+    localStorage.setItem("acq_key", body.k);
+    try{
+      const r = await fetch(API + "/acq-discovery", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      $("dlg").close(); S.app = body.app;
+      toast("Recherche lancée pour " + body.app + ". Les contenus arrivent ici dans 3 à 6 minutes.", 8000);
+      poll(body.app);
+    }catch(e){ toast("La recherche n'a pas pu partir : " + e.message + ". Réessaie dans un instant.", 8000); }
+  };
+}
+
+function poll(app){
+  const before = (S.data?.runs||[]).length; let n = 0;
+  clearInterval(poll.t);
+  poll.t = setInterval(async () => {
+    n++;
+    try{ const r = await fetch(API + "/acq-data", {cache:"no-store"}); const d = await r.json();
+      if(d.runs.length > before){ S.data = d; if(!S.data.apps.includes(S.app)) S.data.apps.push(S.app); clearInterval(poll.t);
+        const fresh = d.runs.slice(before).filter(x=>x.app===app);
+        toast(`Recherche terminée : ${fresh.reduce((s,x)=>s+(x.items_kept||0),0)} contenus gardés sur ${fresh.length} source${fresh.length>1?"s":""}.`, 9000);
+        load(); return; }
+      toast(`Recherche en cours pour ${app}… (${n*20} s)`, 0);
+    }catch(e){}
+    if(n >= 45){ clearInterval(poll.t); toast("Pas de résultat après 15 minutes. Si la clé d'accès est fausse, la recherche ne part pas : vérifie-la.", 10000); }
+  }, 20000);
+}
+
+function renderRuns(){
+  const el = $("runs"); el.hidden = !el.hidden; if(el.hidden) return;
+  const runs = (S.data?.runs||[]).filter(r=>r.app===S.app).sort((a,b)=>new Date(b.ran_at)-new Date(a.ran_at));
+  el.innerHTML = `<p class="section-title" style="color:var(--ink)">Journal des scrapes pour ${esc(S.app)}</p><table><tr><th>Date</th><th>Source</th><th>Bruts</th><th>Gardés</th><th>Statut</th></tr>` +
+    runs.map(r=>`<tr><td>${new Date(r.ran_at).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</td><td>${PLAT[r.platform]?.n||esc(r.platform)}</td><td>${r.items_raw}</td><td>${r.items_kept}</td><td>${r.status==="ok"?"OK":"Erreur : "+esc((r.error||"").slice(0,80))}</td></tr>`).join("") + `</table>`;
+  el.scrollIntoView({behavior:"smooth"});
+}
+
+/* événements */
+document.addEventListener("click", ev => {
+  const p = ev.target.closest("[data-p]"); if(p){ S.plat = p.dataset.p; S.shown = 60; render(); return; }
+  const t = ev.target.closest("[data-t]"); if(t){ S.type = t.dataset.t; S.shown = 60; render(); return; }
+  const c = ev.target.closest(".creator"); if(c){ S.creator = S.creator===c.dataset.k ? null : c.dataset.k; S.shown = 60; render(); window.scrollTo({top:0}); return; }
+  const fr = ev.target.closest(".frame"); if(fr){ openDetail(fr.dataset.id); return; }
+  const dc = ev.target.closest("[data-creator]"); if(dc){ S.creator = dc.dataset.creator; $("dlg").close(); render(); window.scrollTo({top:0}); return; }
+  if(ev.target.id === "reset"){ Object.assign(S,{plat:"all",type:"nonofficial",creator:null,q:"",min:0,shown:60}); $("q").value=""; $("minViews").value="0"; render(); }
+});
+document.addEventListener("keydown", ev => { if(ev.key==="Enter" && (ev.target.classList.contains("frame")||ev.target.classList.contains("creator"))) ev.target.click(); });
+document.addEventListener("error", ev => { const img = ev.target; if(img.tagName==="IMG" && img.dataset.fallback){
+  const fr = img.closest(".frame"); const r = fr && base().find(x=>String(x.id)===fr.dataset.id);
+  if(r && r.platform==="tiktok" && !img.dataset.retried){ img.dataset.retried="1"; fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(r.url)).then(x=>x.json()).then(j=>{ if(j.thumbnail_url){ r.thumbnail=j.thumbnail_url; img.src=j.thumbnail_url; } else throw 0; }).catch(()=>{ img.remove(); const tx=fr.querySelector(".txt"); if(tx) tx.hidden=false; }); return; }
+  img.remove(); const tx = img.parentElement?.querySelector(".txt"); if(tx) tx.hidden=false; } }, true);
+$("dlgX").onclick = () => $("dlg").close();
+$("dlg").addEventListener("close", () => { $("dlgBody").innerHTML = ""; });
+$("dlg").addEventListener("click", ev => { if(ev.target === $("dlg")) $("dlg").close(); });
+$("q").oninput = ev => { S.q = ev.target.value; S.shown = 60; renderChips(); renderGrid(); };
+$("cSearch").oninput = ev => { S.csearch = ev.target.value; renderCreators(); };
+$("minViews").onchange = ev => { S.min = Number(ev.target.value); S.shown = 60; render(); };
+$("sort").onchange = ev => { S.sort = ev.target.value; renderGrid(); };
+$("appSel").onchange = ev => { S.app = ev.target.value; Object.assign(S,{plat:"all",type:"nonofficial",creator:null,shown:60}); render(); };
+$("more").onclick = () => { S.shown += 60; renderGrid(); };
+$("btnReload").onclick = load;
+$("btnNew").onclick = openSearchForm;
+$("btnRuns").onclick = renderRuns;
+load();
+</script>
+</body>
+</html>
