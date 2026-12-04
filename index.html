@@ -12,7 +12,7 @@
 <meta name="description" content="Type any app or SaaS. Lemonspy finds the organic posts, creators, affiliate links and tutorials that brought it users.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A0A0A; --body:#3D3B35; --mute:#6F6C63; --soft:#A9A59A; --line:#ECE9E0; --bg:#FFFFFF; --tint:#FBFAF4;
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 .hdr .login:hover{background:rgba(10,10,8,.05)}
 
 /* hero */
-.hero{position:relative;padding:170px 0 40px;overflow:hidden}
+.hero{position:relative;padding:170px 0 40px;overflow-x:clip}
 .hero .wrap{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--g200);color:var(--g700);font-size:13.5px;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill b{background:var(--g600);color:var(--ink);font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
@@ -70,13 +70,15 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .hero .searchbar{padding:8px}
 .hero .searchbar input{font-size:19px;padding:16px 26px}
 .hero .searchbar .btn{padding:16px 30px;font-size:17px}
-.hl{position:relative;display:inline-block;white-space:nowrap;padding:0 .06em}
-.hl-w{position:relative;z-index:1;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;font-size:1.13em;line-height:.9}
-.hl-w i{color:var(--g700);font-style:italic;margin:0 .02em}
-.hl-mark{position:absolute;left:-4%;width:108%;bottom:.02em;height:.42em;z-index:0;overflow:visible}
-.hl-mark path{fill:none;stroke:var(--g600);stroke-width:22;stroke-linecap:round;opacity:.9;stroke-dasharray:320;stroke-dashoffset:320;animation:mark .9s .35s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes mark{to{stroke-dashoffset:0}}
-.explore{display:inline-flex;align-items:center;gap:6px;margin-top:150px;font-size:14px;font-weight:500;color:var(--mute);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s;position:relative;z-index:2}
+.tw{white-space:nowrap}
+.tw-c{display:inline-block;width:.07em;height:.82em;margin-left:.06em;vertical-align:-.06em;background:var(--g600);border-radius:2px;animation:caret 1s steps(1) infinite}
+.tw.typing .tw-c{animation:none}
+@keyframes caret{50%{opacity:0}}
+.stage{position:relative;max-width:1000px;margin:70px auto 0;padding:0 24px}
+.stage:before{content:"";position:absolute;left:50%;top:-260px;bottom:-60px;width:1700px;transform:translateX(-50%);background:radial-gradient(50% 70% at 50% 92%,rgba(255,206,0,.7) 0%,rgba(255,214,10,.42) 32%,rgba(255,232,120,.18) 58%,transparent 80%);filter:blur(24px);z-index:0;pointer-events:none}
+.frame{position:relative;z-index:1;aspect-ratio:16/9;border-radius:28px;background-color:#fff;background-image:linear-gradient(rgba(10,10,8,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,8,.06) 1px,transparent 1px);background-size:44px 44px;border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(140,106,0,.45);overflow:hidden}
+
+.explore{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:500;color:var(--mute);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s;position:relative;z-index:2}
 .explore:hover{color:var(--ink);background:rgba(10,10,8,.04)}
 .explore span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
@@ -282,7 +284,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lockbox{position:relative;margin-top:-170px;padding:200px 24px 56px;background:linear-gradient(rgba(255,255,255,0),#fff 60%);text-align:center}
 .lockbox p{margin:0 auto 14px;color:var(--body);max-width:52ch;font-weight:500}
 
-@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before,.flow path,.hl-mark path,.explore span,.found span,.rgrid .tile{animation:none}.flow circle{display:none}}
+@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before,.flow path,.tw-c,.explore span,.found span,.rgrid .tile{animation:none}.flow circle{display:none}}
 @media (max-width:1100px){.fl.side,.flow{display:none}.logorow{display:flex}.rgrid{grid-template-columns:repeat(4,1fr)}.rgrid .tile:nth-child(n+9){display:none}}
 @media (max-width:900px){
   .links,.hdr .login{display:none}
@@ -308,9 +310,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .tile{width:140px}
   .resin{padding-top:56px}
 }
-@media (prefers-reduced-motion:reduce){.hl-mark path{stroke-dashoffset:0}}
-@media (max-width:1100px){.explore{margin-top:60px}}
-@media (max-width:520px){.searchbar .btn{padding:11px 16px}.hero .searchbar input{font-size:16px;padding:12px 14px}.hero .searchbar .btn{padding:12px 18px;font-size:15px}.hl{white-space:normal}.proof b{font-size:34px}.pill{font-size:12.5px}}
+@media (max-width:900px){.stage{margin-top:48px;padding:0 16px}.frame{border-radius:18px}.stage:before{width:900px;top:-160px}}
+@media (max-width:520px){.searchbar .btn{padding:11px 16px}.hero .searchbar input{font-size:15px;padding:12px 12px}.hero .searchbar .btn{padding:12px 18px;font-size:15px}.proof b{font-size:34px}.pill{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -324,27 +325,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <section class="hero" id="top">
-  <div class="blob b1" style="width:520px;height:520px;left:50%;top:60px;margin-left:-420px"></div>
-  <div class="blob b2" style="width:420px;height:420px;left:50%;top:120px;margin-left:40px"></div>
-  <svg class="flow" id="flow" aria-hidden="true"></svg>
-  <div class="floaters" aria-hidden="true" id="floaters">
-    <div class="fl side" data-p="tiktok" style="left:7%;top:230px;animation-delay:-1s"><div class="app" style="--r:-8deg;--src:url(assets/logos/tiktok.png)"><i></i></div><span>TikTok</span></div>
-    <div class="fl side" data-p="instagram" style="left:14%;top:420px;animation-delay:-3s"><div class="app" style="--r:6deg;--src:url(assets/logos/instagram.png)"><i></i></div><span>Instagram</span></div>
-    <div class="fl side" data-p="x" style="left:5%;top:580px;animation-delay:-5s"><div class="app" style="--r:-4deg;--src:url(assets/logos/x.png)"><i></i></div><span>X</span></div>
-    <div class="fl side" data-p="youtube" style="right:7%;top:220px;animation-delay:-2s"><div class="app pad" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
-    <div class="fl side" data-p="facebook" style="right:14%;top:430px;animation-delay:-4s"><div class="app" style="--r:-6deg;--src:url(assets/logos/facebook.png)"><i></i></div><span>Facebook</span></div>
-    <div class="fl side" data-p="meta" style="right:6%;top:600px;animation-delay:-6s"><div class="app pad" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>Meta ads</span></div>
-  </div>
   <div class="wrap center">
     <span class="pill"><b>New</b> Organic posts, creators and mentions</span>
-    <h1>Grow your <span class="hl"><span class="hl-w">SaaS<i>/</i>App</span><svg class="hl-mark" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 140 30, 210 18 S 290 22, 294 16"/></svg></span> with insights from the best.</h1>
+    <h1>Grow your <span class="tw" aria-label="SaaS or App"><span id="tw" aria-hidden="true">SaaS</span><span class="tw-c" aria-hidden="true"></span></span> with insights from the best.</h1>
     <p class="sub">Discover how successful SaaS companies acquire customers, position their products and drive growth — then put those insights to work.</p>
     <div class="search" id="heroSearch">
       <form class="searchbar" data-search><input name="app" placeholder="Paste your SaaS/app link or describe it" aria-label="Your SaaS or app link, or a description" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form>
     </div>
-    <div class="logorow" aria-hidden="true"><div class="app" style="--src:url(assets/logos/tiktok.png)"><i></i></div><div class="app" style="--src:url(assets/logos/instagram.png)"><i></i></div><div class="app pad" style="--src:url(assets/logos/youtube.png)"><i></i></div><div class="app" style="--src:url(assets/logos/x.png)"><i></i></div><div class="app" style="--src:url(assets/logos/facebook.png)"><i></i></div></div>
+    <a class="explore" href="#how">Or explore what you can do with Lemonspy <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="center"><a class="explore" href="#how">Or explore what you can do with Lemonspy <span aria-hidden="true">↓</span></a></div>
+  <div class="stage"><div class="frame" id="heroVideo"></div></div>
 </section>
 
 <section class="s center" style="padding-top:70px">
@@ -571,6 +561,7 @@ document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { wallMo
 
 /* lignes de flux */
 function drawFlow(){
+  if(!$("flow")) return;
   const svg = $("flow"), hero = document.querySelector(".hero"), bar = $("heroSearch");
   if(getComputedStyle(svg).display === "none") return;
   const H = hero.getBoundingClientRect(), B = bar.getBoundingClientRect();
@@ -588,7 +579,15 @@ function drawFlow(){
   svg.innerHTML = html;
 }
 addEventListener("resize", drawFlow);
-(() => { const i = document.querySelector(".hero [name=app]"), set = () => i.placeholder = innerWidth < 520 ? "Paste your link or describe it" : "Paste your SaaS/app link or describe it"; set(); addEventListener("resize", set); })();
+(() => { const el = $("tw"), box = el.parentNode, words = ["SaaS","App"]; let w = 0;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  (async function loop(){ for(;;){ await wait(2200); box.classList.add("typing");
+    while(el.textContent.length){ el.textContent = el.textContent.slice(0,-1); await wait(85); }
+    w = (w+1) % words.length; await wait(250);
+    for(const ch of words[w]){ el.textContent += ch; await wait(130); }
+    box.classList.remove("typing"); } })(); })();
+(() => { const i = document.querySelector(".hero [name=app]"), set = () => i.placeholder = innerWidth < 520 ? "Paste a link or describe it" : "Paste your SaaS/app link or describe it"; set(); addEventListener("resize", set); })();
 
 const hdr = $("hdr"); const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 8); addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
