@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="assets/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar · Find the creators and posts that send an app its users</title>
-<meta name="description" content="Type any app or SaaS. Radar finds the organic posts, creators, affiliate links and tutorials that brought it users.">
+<title>Lemonspy · Find the creators and posts that send an app its users</title>
+<meta name="description" content="Type any app or SaaS. Lemonspy finds the organic posts, creators, affiliate links and tutorials that brought it users.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0B1A12; --body:#3E4B44; --mute:#6B7A72; --soft:#A3B0A8; --line:#E7ECE9; --bg:#FFFFFF; --tint:#F6FAF7;
-  --g900:#0F3D24; --g700:#15803D; --g600:#16A34A; --g500:#22C55E; --g300:#86EFAC; --g200:#BBF7D0; --g100:#DCFCE7; --g50:#F0FDF4;
-  --teal:#5EEAD4; --lime:#D9F99D;
+  --ink:#0A0A0A; --body:#3D3B35; --mute:#6F6C63; --soft:#A9A59A; --line:#ECE9E0; --bg:#FFFFFF; --tint:#FBFAF4;
+  --g900:#3B2F00; --g700:#8C6A00; --g600:#FFD400; --g500:#FFDB1F; --g300:#FFE97A; --g200:#FFF0A3; --g100:#FFF7CC; --g50:#FFFBE6;
+  --teal:#FFC24D; --lime:#FFF29A;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -27,11 +28,11 @@ a{color:inherit;text-decoration:none}
 .center{text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
 .btn.primary{background:var(--ink);color:#fff}
-.btn.primary:hover{background:#1c3327}
-.btn.green{background:var(--g600);color:#fff}
+.btn.primary:hover{background:#2A2A26}
+.btn.green{background:var(--g600);color:var(--ink)}
 .btn.green:hover{background:var(--g700)}
 .btn.line{background:#fff;border-color:var(--line)}
-.btn.line:hover{border-color:#cfd8d3}
+.btn.line:hover{border-color:#D9D5CA}
 .btn.lg{padding:13px 22px;font-size:16px}
 
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0;animation:drift 22s ease-in-out infinite alternate}
@@ -44,26 +45,26 @@ a{color:inherit;text-decoration:none}
 .hdr{position:fixed;top:12px;left:0;right:0;z-index:40;display:flex;justify-content:center;padding:0 16px;transition:top .3s}
 .bar{width:min(1080px,100%);display:flex;align-items:center;gap:20px;padding:10px 12px 10px 20px;border-radius:999px;border:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
 .hdr.scrolled{top:10px}
-.hdr.scrolled .bar{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-color:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(11,26,18,.04),0 12px 40px -12px rgba(11,26,18,.18)}
+.hdr.scrolled .bar{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-color:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(10,10,8,.04),0 12px 40px -12px rgba(10,10,8,.18)}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.03em}
 .links{display:flex;gap:4px;margin:0 auto}
 .links a{padding:7px 14px;border-radius:999px;color:var(--body);font-size:14.5px;font-weight:500}
-.links a:hover{background:rgba(11,26,18,.05);color:var(--ink)}
+.links a:hover{background:rgba(10,10,8,.05);color:var(--ink)}
 .hdr .right{display:flex;gap:8px;align-items:center}
 .hdr .login{background:none;border:0;cursor:pointer;font-weight:500;font-size:14.5px;padding:8px 12px;color:var(--body);border-radius:999px}
-.hdr .login:hover{background:rgba(11,26,18,.05)}
+.hdr .login:hover{background:rgba(10,10,8,.05)}
 
 /* hero */
 .hero{position:relative;padding:170px 0 40px;overflow:hidden}
 .hero .wrap{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--g200);color:var(--g700);font-size:13.5px;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pill b{background:var(--g600);color:#fff;font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
+.pill b{background:var(--g600);color:var(--ink);font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
 h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:22px auto 0;max-width:17ch}
 .sub{font-size:18px;color:var(--body);max-width:58ch;margin:20px auto 0}
 .search{position:relative;max-width:600px;margin:34px auto 0}
-.search:before{content:"";position:absolute;inset:-14px;border-radius:999px;background:radial-gradient(60% 120% at 50% 50%,rgba(34,197,94,.22),transparent 70%);filter:blur(16px);z-index:-1;animation:glow 6s ease-in-out infinite alternate}
+.search:before{content:"";position:absolute;inset:-14px;border-radius:999px;background:radial-gradient(60% 120% at 50% 50%,rgba(255,212,0,.22),transparent 70%);filter:blur(16px);z-index:-1;animation:glow 6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
-.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(11,26,18,.04),0 16px 40px -16px rgba(22,163,74,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(10,10,8,.04),0 16px 40px -16px rgba(230,180,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .searchbar input{flex:1;border:0;outline:0;background:transparent;padding:10px 18px;font-size:16.5px;min-width:0;color:var(--ink)}
 .searchbar input::placeholder{color:var(--soft)}
 .try{margin-top:14px;color:var(--mute);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -82,37 +83,37 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .fl span{font-size:12px;font-weight:600;color:var(--mute)}
 .fl.minor .app{width:48px;height:48px}
 .fl.minor span{font-size:11px;color:var(--soft)}
-.app{width:64px;height:64px;border-radius:23%;overflow:hidden;position:relative;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 1px 2px rgba(11,26,18,.14),0 6px 0 -2px rgba(11,26,18,.10),0 16px 26px -12px rgba(11,26,18,.38)}
+.app{width:64px;height:64px;border-radius:23%;overflow:hidden;position:relative;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 1px 2px rgba(10,10,8,.14),0 6px 0 -2px rgba(10,10,8,.10),0 16px 26px -12px rgba(10,10,8,.38)}
 .app i{position:absolute;inset:-3%;background:var(--src) center/cover no-repeat}
 .app.pad i{inset:18%;background-size:contain}
-.app.pad{background:linear-gradient(rgba(236,252,241,.6),rgba(236,252,241,.6)),rgba(255,255,255,.4);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+.app.pad{background:linear-gradient(rgba(255,250,222,.6),rgba(255,250,222,.6)),rgba(255,255,255,.4);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
 .app:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 50%);opacity:.55;mix-blend-mode:overlay}
 .app:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 14px rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.16)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .logorow{display:none;justify-content:center;gap:12px;margin:26px 0 0}
-.logorow .app{width:36px;height:36px;box-shadow:0 1px 2px rgba(11,26,18,.14),0 4px 0 -1px rgba(11,26,18,.1),0 8px 14px -6px rgba(11,26,18,.35)}
-.logorow .app:after{box-shadow:inset 0 -2px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(11,26,18,.06)}
+.logorow .app{width:36px;height:36px;box-shadow:0 1px 2px rgba(10,10,8,.14),0 4px 0 -1px rgba(10,10,8,.1),0 8px 14px -6px rgba(10,10,8,.35)}
+.logorow .app:after{box-shadow:inset 0 -2px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(10,10,8,.06)}
 
 /* mur de contenus */
 .wallbar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:66px;position:relative;z-index:2}
 .seg{display:inline-flex;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:550;color:var(--mute);cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,26,18,.12)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(10,10,8,.12)}
 .wallhint{color:var(--mute);font-size:13.5px;padding:0 24px;text-align:center}
 .wall{margin-top:20px;display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .row{display:flex;gap:14px;width:max-content;animation:slide 90s linear infinite}
 .row.rev{animation-direction:reverse;animation-duration:105s}
 .wall:hover .row{animation-play-state:paused}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tile{width:168px;aspect-ratio:9/15;border-radius:16px;overflow:hidden;position:relative;background:var(--g50);flex:none;box-shadow:0 10px 24px -14px rgba(15,61,36,.4);display:block;text-align:left}
+.tile{width:168px;aspect-ratio:9/15;border-radius:16px;overflow:hidden;position:relative;background:var(--g50);flex:none;box-shadow:0 10px 24px -14px rgba(70,52,0,.4);display:block;text-align:left}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,10,.35) 0%,transparent 26%,transparent 42%,rgba(4,16,10,.88) 82%,rgba(4,16,10,.95) 100%);pointer-events:none}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.35) 0%,transparent 26%,transparent 42%,rgba(10,10,8,.88) 82%,rgba(10,10,8,.95) 100%);pointer-events:none}
 .tile .sig{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);white-space:nowrap;line-height:1.5}
 .chip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--g500))}
 .tile .v{position:absolute;left:0;right:0;bottom:0;padding:0 10px 10px;font-size:11.5px;color:rgba(255,255,255,.88);line-height:1.35;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .tile .v b{display:block;font-size:20px;color:#fff;letter-spacing:-.03em}
-.tile .hook{position:absolute;inset:0;z-index:3;background:rgba(4,16,10,.88);color:#fff;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .25s;font-size:13px;line-height:1.4}
+.tile .hook{position:absolute;inset:0;z-index:3;background:rgba(10,10,8,.88);color:#fff;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .25s;font-size:13px;line-height:1.4}
 .tile .hook small{color:var(--g300);font-size:11px;font-weight:600;display:block;margin-bottom:6px}
 .tile .hook p{margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .tile .hook span{font-size:12px;color:rgba(255,255,255,.75)}
@@ -145,7 +146,7 @@ section.s{padding:110px 0;position:relative}
 .feat ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .feat li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--body)}
 .feat li:before{content:"";width:18px;height:18px;border-radius:50%;flex:none;margin-top:3px;background:var(--g100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.shot{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 30px 60px -36px rgba(15,61,36,.35);position:relative}
+.shot{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 30px 60px -36px rgba(70,52,0,.35);position:relative}
 .mini-c{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .mini-c:last-child{border-bottom:0}
 .mini-c .rk{color:var(--soft);font-weight:600}
@@ -167,22 +168,22 @@ section.s{padding:110px 0;position:relative}
 
 .case{position:relative;overflow:hidden;border-radius:32px;padding:64px 40px;background:linear-gradient(180deg,var(--g50),#fff);border:1px solid var(--g200)}
 .case .wrapc{position:relative;z-index:1}
-.case .big{font-size:clamp(72px,11vw,128px);font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--g600);margin:8px 0 4px}
+.case .big{font-size:clamp(72px,11vw,128px);font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--ink);margin:8px 0 4px}
 .case .cap{color:var(--body);font-size:18px;max-width:46ch;margin:0 auto}
 .case .vids{display:flex;gap:12px;justify-content:center;margin:34px 0 30px;flex-wrap:wrap}
 .case p.t{color:var(--body);max-width:62ch;margin:0 auto 24px}
 
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;text-align:left;align-items:stretch}
 .plan{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;background:#fff;position:relative}
-.plan.hl{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,var(--g500),var(--teal),var(--lime)) border-box;border:1.5px solid transparent;box-shadow:0 30px 60px -34px rgba(22,163,74,.55)}
-.plan .tagp{position:absolute;top:-12px;left:28px;background:var(--g600);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.plan.hl{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,var(--g500),var(--teal),var(--lime)) border-box;border:1.5px solid transparent;box-shadow:0 30px 60px -34px rgba(230,180,0,.55)}
+.plan .tagp{position:absolute;top:-12px;left:28px;background:var(--g600);color:var(--ink);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
 .plan h3{margin:0;font-size:18px;font-weight:650}
 .plan .price{font-size:46px;font-weight:700;letter-spacing:-.045em;margin:14px 0 2px}
 .plan .price small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
 .plan .desc{color:var(--mute);margin:0 0 20px;font-size:15px}
 .plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:15px;color:var(--body)}
 .plan li{display:flex;gap:10px}
-.plan li:before{content:"✓";font-weight:700;color:var(--g600)}
+.plan li:before{content:"✓";font-weight:700;color:var(--g700)}
 .plan .btn{margin-top:auto}
 
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
@@ -200,9 +201,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* fenêtres */
-.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(240,253,244,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:20px}
+.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(255,251,232,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:20px}
 .overlay.on{display:flex}
-.card{background:#fff;border:1px solid var(--line);border-radius:26px;width:min(440px,100%);padding:32px;position:relative;box-shadow:0 40px 80px -30px rgba(15,61,36,.35);max-height:calc(100vh - 40px);overflow:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;width:min(440px,100%);padding:32px;position:relative;box-shadow:0 40px 80px -30px rgba(70,52,0,.35);max-height:calc(100vh - 40px);overflow:auto}
 .card h3{margin:0 0 6px;font-size:25px;letter-spacing:-.035em;font-weight:700}
 .card p.m{margin:0 0 22px;color:var(--mute)}
 .card label{display:grid;gap:6px;font-weight:550;font-size:14px;margin-bottom:14px}
@@ -221,12 +222,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .scan{position:fixed;inset:0;z-index:70;background:#fff;display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden}
 .scan.on{display:flex}
 .scanin{position:relative;z-index:1;display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:center;max-width:940px;width:100%}
-.radar{width:300px;height:300px;border-radius:50%;position:relative;background:radial-gradient(circle,var(--g50),#fff 70%);border:1px solid var(--g200);box-shadow:0 30px 70px -30px rgba(22,163,74,.45)}
+.radar{width:300px;height:300px;border-radius:50%;position:relative;background:radial-gradient(circle,var(--g50),#fff 70%);border:1px solid var(--g200);box-shadow:0 30px 70px -30px rgba(230,180,0,.45)}
 .radar:before,.radar:after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid var(--g200)}
 .radar:after{inset:44%}
-.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(34,197,94,.45),transparent 24%);animation:spin 2.6s linear infinite}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,212,0,.45),transparent 24%);animation:spin 2.6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.blip{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--g600);box-shadow:0 0 0 6px rgba(22,163,74,.15);opacity:0;transition:opacity .4s}
+.blip{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--g600);box-shadow:0 0 0 6px rgba(230,180,0,.15);opacity:0;transition:opacity .4s}
 .scan h3{font-size:32px;letter-spacing:-.04em;margin:0 0 6px;font-weight:700}
 .scan .sub2{color:var(--mute);margin:0 0 22px}
 .srcs{display:grid;gap:8px}
@@ -241,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .src.done .st:after{content:"✓";font-size:11px;font-weight:800;color:#fff}
 .src .c{font-weight:650}
 .found{display:flex;gap:6px;margin-top:16px;height:64px;overflow:hidden}
-.found span{width:40px;flex:none;border-radius:8px;overflow:hidden;background:var(--g50);animation:pop .4s ease-out both;box-shadow:0 6px 12px -8px rgba(15,61,36,.5)}
+.found span{width:40px;flex:none;border-radius:8px;overflow:hidden;background:var(--g50);animation:pop .4s ease-out both;box-shadow:0 6px 12px -8px rgba(70,52,0,.5)}
 .found img{width:100%;height:100%;object-fit:cover}
 @keyframes pop{from{transform:translateY(14px) scale(.8);opacity:0}to{transform:none;opacity:1}}
 .total{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -296,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="hdr" id="hdr">
   <div class="bar">
-    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs><circle cx="14" cy="14" r="13" fill="url(#lg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-opacity=".45"/><circle cx="14" cy="14" r="3.4" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M14 14 L23.5 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Radar</a>
+    <a class="logo" href="#top"><img src="assets/lemonspy.png" width="34" height="34" alt="">Lemonspy</a>
     <nav class="links"><a href="#how">How it works</a><a href="#example">Example</a><a href="#pricing">Pricing</a></nav>
     <div class="right"><button class="login" id="navLogin">Log in</button><button class="btn primary" data-start>Start free</button></div>
   </div>
@@ -317,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap center">
     <span class="pill"><b>New</b> Organic posts, creators and mentions</span>
     <h1>Find the creators and posts that send an app its users.</h1>
-    <p class="sub">Type an app or SaaS. Radar finds the TikToks, Reels, YouTube videos and tweets that drove traffic to it: affiliate links, promo codes, tutorials, and creators the brand never reposted.</p>
+    <p class="sub">Type an app or SaaS. Lemonspy finds the TikToks, Reels, YouTube videos and tweets that drove traffic to it: affiliate links, promo codes, tutorials, and creators the brand never reposted.</p>
     <div class="search" id="heroSearch">
       <form class="searchbar" data-search><input name="app" placeholder="App or SaaS name, e.g. Lovable" aria-label="App to analyze" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form>
     </div>
@@ -335,10 +336,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="s center" style="padding-top:70px">
   <div class="wrap">
-    <h2 class="h2">Views are noise. Radar looks for traffic.</h2>
-    <p class="lead">A video with 25K views and an affiliate link can bring more users than a viral clip with 8M. Radar reads every post and flags the signals that send people to the app.</p>
+    <h2 class="h2">Views are noise. Lemonspy looks for traffic.</h2>
+    <p class="lead">A video with 25K views and an affiliate link can bring more users than a viral clip with 8M. Lemonspy reads every post and flags the signals that send people to the app.</p>
     <div class="signals">
-      <span class="chip" style="--c:#16A34A">Link or code</span>
+      <span class="chip" style="--c:#E0B400">Link or code</span>
       <span class="chip" style="--c:#0D9488">Tutorial</span>
       <span class="chip" style="--c:#F59E0B">Paid partner</span>
       <span class="chip" style="--c:#6366F1">Posts about it often</span>
@@ -353,7 +354,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h2">Three steps. A few minutes.</h2>
     <div class="steps">
       <div class="step"><span class="k">1</span><h3>Type an app</h3><p>The name is enough. Add its website or official handles for sharper results.</p></div>
-      <div class="step"><span class="k">2</span><h3>Radar reads every mention</h3><p>TikTok, Instagram, YouTube, X and Facebook, plus hashtags and every other video from each creator it finds.</p></div>
+      <div class="step"><span class="k">2</span><h3>Lemonspy reads every mention</h3><p>TikTok, Instagram, YouTube, X and Facebook, plus hashtags and every other video from each creator it finds.</p></div>
       <div class="step"><span class="k">3</span><h3>See what sent users</h3><p>Posts ranked by intent signals, the creators behind them and when traction started.</p></div>
     </div>
   </div>
@@ -363,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="center"><h2 class="h2">The proof behind an app's growth.</h2></div>
     <div class="feat">
-      <div class="txt"><h3>Hidden gems, not just viral hits</h3><p>Small, focused posts with a link or a tutorial often convert better than the big ones. Radar puts them next to the hits.</p>
+      <div class="txt"><h3>Hidden gems, not just viral hits</h3><p>Small, focused posts with a link or a tutorial often convert better than the big ones. Lemonspy puts them next to the hits.</p>
         <ul><li>Posts under 100K views with strong intent signals</li><li>The hook and the call to action of each one</li><li>A direct link to the post and the creator</li></ul></div>
       <div class="shot"><div style="font-weight:650;margin-bottom:12px" id="gemsTitle">Hidden gems</div><div class="gems" id="featGems"></div></div>
     </div>
@@ -386,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="blob b1" style="width:380px;height:380px;left:-80px;top:-60px;opacity:.45"></div>
       <div class="blob b2" style="width:320px;height:320px;right:-60px;bottom:-80px;opacity:.4"></div>
       <div class="wrapc">
-        <h2 class="h2">What Radar found on Lovable</h2>
+        <h2 class="h2">What Lemonspy found on Lovable</h2>
         <div class="big n" id="caseBig">–</div>
         <p class="cap" id="caseCap"></p>
         <div class="vids" id="caseVids"></div>
@@ -416,9 +417,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <h2 class="h2">Questions</h2>
     <div class="faq">
-      <details><summary>Where does the data come from?</summary><p>Public content only: searches and hashtags on TikTok, Instagram, YouTube, X and Facebook, plus Meta's Ad Library. Radar never logs into private accounts.</p></details>
-      <details><summary>Does Radar know how many users a post brought?</summary><p>No one can without the app's own analytics. Radar flags the signals that usually send traffic: a link or promo code, a tutorial, a paid partnership, a creator who keeps posting, a post that beat its creator's usual reach.</p></details>
-      <details><summary>Does it work for any app?</summary><p>For any app or SaaS people talk about online. Small apps get fewer results, so Radar also shows the creators and posts that mention close competitors.</p></details>
+      <details><summary>Where does the data come from?</summary><p>Public content only: searches and hashtags on TikTok, Instagram, YouTube, X and Facebook, plus Meta's Ad Library. Lemonspy never logs into private accounts.</p></details>
+      <details><summary>Does Lemonspy know how many users a post brought?</summary><p>No one can without the app's own analytics. Lemonspy flags the signals that usually send traffic: a link or promo code, a tutorial, a paid partnership, a creator who keeps posting, a post that beat its creator's usual reach.</p></details>
+      <details><summary>Does it work for any app?</summary><p>For any app or SaaS people talk about online. Small apps get fewer results, so Lemonspy also shows the creators and posts that mention close competitors.</p></details>
       <details><summary>How long does an analysis take?</summary><p>Four to eight minutes depending on the sources. Results land in your dashboard as they come in.</p></details>
     </div>
   </div>
@@ -433,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="search"><form class="searchbar" data-search><input name="app" placeholder="App or SaaS name" aria-label="App to analyze" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form></div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Radar</span><span>Public data only. Made in France.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Lemonspy</span><span>Public data only. Made in France.</span></div></footer>
 
 <!-- analyse -->
 <div class="scan" id="scan" role="dialog" aria-modal="true" aria-labelledby="scT">
@@ -443,7 +444,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="radar" id="radar"><div class="sweep"></div></div>
     <div>
       <h3 id="scT">Analyzing <span id="scApp"></span></h3>
-      <p class="sub2" id="scSub">Radar is reading every mention.</p>
+      <p class="sub2" id="scSub">Lemonspy is reading every mention.</p>
       <div class="srcs" id="srcs"></div>
       <div class="found" id="found"></div>
       <div class="total"><div><b class="n" id="scTotal">0</b><span>posts found</span></div><button class="btn green lg" id="scGo" hidden>See results</button></div>
@@ -468,7 +469,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <button class="x" type="button" data-close aria-label="Close">✕</button>
     <h3 id="suT">Create your account</h3>
     <p class="m" id="suSub">Your first analysis is free. No credit card.</p>
-    <button class="btn line" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#15803D" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</button>
+    <button class="btn line" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8C6A00" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</button>
     <div class="or">or with email</div>
     <label>First name<input name="firstname" required autocomplete="given-name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -482,7 +483,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <form class="card" id="fApp">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
     <h3 id="apT">Which app should we analyze?</h3>
-    <p class="m" id="apHello">Radar will look for everything published about it.</p>
+    <p class="m" id="apHello">Lemonspy will look for everything published about it.</p>
     <label>App or SaaS<input name="app" required placeholder="Lovable"></label>
     <label>Website <small>(optional)</small><input name="domain" placeholder="lovable.dev"></label>
     <label>Official handles <small>(optional)</small><input name="handles" placeholder="@lovable, @lovable_dev"></label>
@@ -494,13 +495,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const API = "https://n8n.webstorm.fr/webhook";
 const PL = { tiktok:"TikTok", instagram:"Instagram", youtube:"YouTube", x:"X", facebook:"Facebook", meta_ads:"Meta ads" };
 const LOGO = { tiktok:"tiktok", instagram:"instagram", youtube:"youtube", x:"x", facebook:"facebook", meta_ads:"meta" };
-const SIGC = { link:"#16A34A", tuto:"#0D9488", partner:"#F59E0B", recur:"#6366F1", beat:"#EC4899" };
+const SIGC = { link:"#E0B400", tuto:"#0D9488", partner:"#F59E0B", recur:"#6366F1", beat:"#EC4899" };
 let DATA = { apps:[], contents:[] }, ALL = { posts:[], ads:[] }, wallMode = "intent";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => { n = Number(n||0); if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1) + "M"; if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1) + "K"; return String(Math.round(n)); };
 const typeOf = r => r.is_official ? "official" : (r.is_paid ? "partner" : "organic");
-const TC = { organic:"#22C55E", partner:"#F59E0B", official:"#C7D0CB" };
+const TC = { organic:"#FFD400", partner:"#F59E0B", official:"#D4D0C6" };
 const ytId = u => (String(u||"").match(/[?&]v=([\w-]{11})/)||String(u||"").match(/shorts\/([\w-]{11})/)||[])[1];
 const thumb = r => { if(r.platform==="youtube"){ const id = ytId(r.url); if(id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } return r.thumbnail || ""; };
 const img = src => `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('[data-tile]')?.remove()">`;
@@ -550,7 +551,7 @@ function renderWall(){
   const r1 = list.slice(0,half).map(r=>tile(r)).join(""), r2 = list.slice(half).map(r=>tile(r)).join("");
   $("row1").innerHTML = r1 + r1; $("row2").innerHTML = r2 + r2;
   $("wallhint").textContent = wallMode === "intent" ? "Posts with a link, a code or a tutorial, big or small. Hover a card to see why it counts." : "The most viewed posts about Lovable. Big reach, not always big traffic.";
-  if(list.length) $("wallcap").textContent = "Real posts Radar found about Lovable";
+  if(list.length) $("wallcap").textContent = "Real posts Lemonspy found about Lovable";
 }
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { wallMode = b.dataset.mode; document.querySelectorAll(".seg button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); renderWall(); });
 
@@ -611,9 +612,9 @@ async function boot(){
   const partners = posts.filter(r => typeOf(r)==="partner");
   const pAcc = new Set(partners.map(r => r.author_handle));
   $("caseBig").textContent = pct(byT.partner) + "%";
-  $("caseCap").textContent = "of the views Radar found came from paid partner creators, not from Lovable's own account.";
+  $("caseCap").textContent = "of the views Lemonspy found came from paid partner creators, not from Lovable's own account.";
   $("caseVids").innerHTML = intentList(partners).slice(0,4).map(r => tile(r)).join("");
-  $("caseText").textContent = `Radar spotted ${pAcc.size} accounts posting with #lovablepartner, often small creators with a few thousand followers, many of them with a link or free credits in the caption. It's the biggest driver of traffic around Lovable, far ahead of the official channel.`;
+  $("caseText").textContent = `Lemonspy spotted ${pAcc.size} accounts posting with #lovablepartner, often small creators with a few thousand followers, many of them with a link or free credits in the caption. It's the biggest driver of traffic around Lovable, far ahead of the official channel.`;
 }
 
 /* parcours : aperçu d'abord, compte ensuite */
@@ -647,7 +648,7 @@ if(user()) $("navLogin").textContent = "Dashboard";
 
 function runScan(app){
   closeAll(); lastApp = app; lock(true);
-  $("scan").classList.add("on"); $("scApp").textContent = app; $("scGo").hidden = true; $("scSub").textContent = "Radar is reading every mention.";
+  $("scan").classList.add("on"); $("scApp").textContent = app; $("scGo").hidden = true; $("scSub").textContent = "Lemonspy is reading every mention.";
   const k = known(app);
   const C = k ? DATA.contents.filter(r => r.app === k) : [];
   const counts = {}; C.forEach(r => counts[r.platform] = (counts[r.platform]||0) + 1);
@@ -670,7 +671,7 @@ function runScan(app){
 }
 function blip(){ const b = document.createElement("i"); b.className = "blip"; const a = Math.random()*Math.PI*2, r = 25 + Math.random()*20; b.style.left = (50 + Math.cos(a)*r) + "%"; b.style.top = (50 + Math.sin(a)*r) + "%"; $("radar").appendChild(b); requestAnimationFrame(() => b.style.opacity = 1); }
 function finish(k, app){
-  $("scSub").textContent = k ? "Done. Your preview is ready." : `${app} isn't in Radar yet. Here's what a finished analysis looks like.`;
+  $("scSub").textContent = k ? "Done. Your preview is ready." : `${app} isn't in Lemonspy yet. Here's what a finished analysis looks like.`;
   $("scGo").textContent = k ? "See results" : "See the Lovable example";
   $("scGo").onclick = () => showRes(k, app);
   $("scGo").hidden = false; $("scGo").focus();
@@ -682,7 +683,7 @@ function showRes(k, app){
   const creators = new Set(P.filter(r=>!r.is_official).map(ckey)).size;
   const links = P.filter(r => r._sig.some(s => s[0]==="link")).length;
   $("reT").textContent = k ? `${k}: ${hi.length} posts that sent traffic` : `Example: Lovable, ${hi.length} posts that sent traffic`;
-  $("reNote").textContent = k ? "The strongest intent signals first, big hits and hidden gems mixed. Hover a card to see why it counts." : `Create a free account and Radar will run ${app} in 4 to 8 minutes. Meanwhile, this is what it found for Lovable.`;
+  $("reNote").textContent = k ? "The strongest intent signals first, big hits and hidden gems mixed. Hover a card to see why it counts." : `Create a free account and Lemonspy will run ${app} in 4 to 8 minutes. Meanwhile, this is what it found for Lovable.`;
   $("reStats").innerHTML = [[hi.length,"high-intent posts"],[links,"with a link or code"],[gems.length,"hidden gems under 100K"],[creators,"creators"]].map(([b,s]) => `<div><b class="n">${b}</b><span>${s}</span></div>`).join("");
   const pick = [...hi.slice(0,6), ...gems.filter(g => !hi.slice(0,6).includes(g)).slice(0,6)].slice(0,12);
   $("reGrid").innerHTML = pick.map((r,i) => tile(r, {delay: i*60})).join("");
