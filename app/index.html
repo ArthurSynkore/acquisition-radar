@@ -476,6 +476,37 @@ dialog.wide{width:min(1180px,96vw)}
 .acct .dev .seg{margin-top:8px}
 @media (max-width:1100px){.cols3{grid-template-columns:1fr}.feed.yt1{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
 @media (max-width:560px){.feed.sh2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+.cols3{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+.feed.sh2{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.feed.yt1{gap:12px}
+.card.sm{border-radius:14px}
+.card.sm .cbody{padding:9px 10px 10px;gap:6px}
+.card.sm .hook{font-size:12.5px;font-weight:600;min-height:0;-webkit-line-clamp:2}
+.card.sm .by .nm{font-size:12px}
+.card.sm .by .av{width:20px;height:20px;font-size:10.5px}
+.card.sm .thumb .met{padding:0 9px 8px}
+.card.sm .thumb .met b{font-size:18px}
+.card.sm .thumb .met small{font-size:10.5px}
+.card.sm .thumb .met .pf{width:18px;height:18px;border-radius:5px}
+.card.sm .thumb .cf{width:24px;height:24px;border-radius:7px;top:7px;right:7px}
+.card.sm .thumb .cf img{width:15px;height:15px}
+.card.sm .tag{font-size:10px}
+.card.sm.lk .lko b{font-size:12px;padding:2px 9px}
+.card.sm.lk .lko i{font-size:10.5px}
+.adv2{position:relative}
+.adv2>summary{list-style:none;cursor:pointer;font-size:13.5px}
+.adv2>summary::-webkit-details-marker{display:none}
+.adv2 .badge{color:var(--g700);font-weight:800}
+.advp{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:280px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 24px 50px -24px rgba(10,10,8,.4);display:grid;gap:12px}
+.advp label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.advp .ck2{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:13.5px;font-weight:550;cursor:pointer}
+.advp .ck2 small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.advp .ck2 input{margin-top:3px;accent-color:#0A0A0A}
+.bigx{display:flex;align-items:center;gap:14px;border-radius:16px;padding:12px 16px;background:var(--g50);border:1px solid var(--g200)}
+.bigx b{font-size:38px;letter-spacing:-.05em;line-height:1;color:var(--g900)}
+.bigx span{font-size:13.5px;color:var(--body);line-height:1.35}
+.bigx.hot{background:#FDF2F8;border-color:#FBCFE8}.bigx.hot b{color:var(--out)}
 </style>
 </head>
 <body>
@@ -669,7 +700,7 @@ function platPills(pc){
 
 
 /* ---------- My market : résultats de l'onboarding, gratuit vs Pro ---------- */
-const MTYPE = { direct:"Direct", audience:"Same audience", alternative:"Alternative" };
+const MTYPE = { direct:"Direct", audience:"Same goal", alternative:"Alternative" };
 const MSIG = { link:"Link", code:"Promo code", tutorial:"Tutorial", paid:"Sponsored", compare:"Comparison" };
 const isPro = () => (LS.get("radar_user", null) || {}).plan === "pro";
 const FREE_COMPS = 5, FREE_LOCK_TOP = 2;
@@ -1010,7 +1041,8 @@ function openDetail(id){
   $("dlg").className = wide ? "wide" : "";
   $("dlgBody").innerHTML = `<div class="det ${wide?"det-wide":""}"><div class="player" id="pl">${playerHtml(r)}</div><div class="dinfo">
     <div class="by">${avatar(r.author_name||r.author_handle)}<div><h3>${esc(r.author_name||r.author_handle||"Unknown")}</h3><span style="color:var(--mute);font-size:13.5px">${PLAT[r.platform].n} · <span class="rel ${rk}">${rn}</span></span></div></div>
-    ${r._tags?.length?`<div style="display:flex;gap:5px;flex-wrap:wrap">${r._tags.map(t=>`<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>`:""}
+    ${PROD && r._x >= 1.5 ? `<div class="bigx ${r._x >= 3 ? "hot" : ""}"><b class="n">${fx(r._x)}</b><span>${r._base === "creator" ? "this creator's usual views" : "the views of a typical post about " + esc(r.app)}</span></div>` : ""}
+    ${r._tags?.filter(t => !PROD || t !== "out").length?`<div style="display:flex;gap:5px;flex-wrap:wrap">${r._tags.filter(t => !PROD || t !== "out").map(t=>`<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>`:""}
     ${isAd?"":`<div class="dst">${[["views",r.views],["likes",r.likes],["comments",r.comments]].map(([k,v])=>`<div title="${k}">${DI[k]}<b class="n">${fmt(v)}</b></div>`).join("")}</div>
     <div class="box green"><h4>Hook · ${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</h4><div class="big">“${esc(r._hook)}”</div></div>`}
     ${mine.length>1?`<button class="more-posts" data-creator="${esc(ckey(r))}"><div class="mp-top"><b class="n">${mine.length}</b><span>posts about ${esc(r.app)} by ${esc(r.author_name||"this creator")}<small>${fmt(mine.reduce((s,x)=>s+(x.views||0),0))} views in total · see them all</small></span><span class="arr">→</span></div><div class="mp-strip">${mine.slice(0,7).map(x=>`<span data-id="${x.id}" class="${x===r?"cur":""} ${x.platform==="youtube"?"w":""}">${img(x)}<i class="n">${fmt(x.views||x.likes)}</i></span>`).join("")}</div></button>`:""}
@@ -1198,19 +1230,18 @@ async function fetchShort(c){
   }
   return { competitor:c, posts:[] };
 }
+const BADGE = ["partner","aff","tuto","cmp"];
 function prodCard(r){
-  const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null;
-  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,400))}</div>
+  const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null, bd = BADGE.find(t => r._tags.includes(t));
+  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
       <span class="cf" title="${esc(r._comp.name)}"><img src="${pfav(r._comp.domain)}" alt="${esc(r._comp.name)}"></span>
-      <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)} avg</span>`:""}</div></div>
+      <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${S.showX && r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)}</span>`:""}</div></div>
     <div class="cbody">
       <div class="by">${avatar(r.author_name)}<span class="nm" style="cursor:default">${esc(r.author_name||"Unknown")}</span></div>
-      <div class="hook">“${esc(r._hook)}”</div>
-      ${r._tags.length ? `<div class="tg2">${r._tags.map(t => `<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>` : ""}
-      <div><span class="angle">${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</span> <span style="color:var(--soft);font-size:12px;margin-left:4px">${fmon(r.posted_at)}</span></div>
-      <div class="acts"><button class="btn" ${r._lock ? "" : `data-id="${r.id}"`}>Watch</button><span style="margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r._comp.name)}</span></div>
+      <div class="hook">${esc(r._hook)}</div>
+      ${bd ? `<div><span class="tag" style="--c:${TAGS[bd].c}">${TAGS[bd].n}</span></div>` : ""}
     </div>`;
-  return `<article class="card ${r.platform === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best posts</b><button class="btn dark" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
+  return `<article class="card sm ${r.platform === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
 }
 function prodRender(){
   const u = LS.get("radar_user", null);
@@ -1221,14 +1252,15 @@ function prodRender(){
   const all = S.data.contents, spied = new Set((OBD.spy||[]).filter(r=>r&&r.competitor).map(r => r.competitor.domain));
   const cnt = d => all.filter(r => r._comp.domain === d).length;
   const vis = pro ? cs : cs.slice(0, 5), hid = pro ? [] : cs.slice(5);
-  const crow = c => `<button class="ci2 ${S.comp===c.domain?"on":""}" ${spied.has(c.domain) ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><span class="f"><img src="${pfav(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span><span class="nm">${esc(c.name)}<small>${({direct:"Direct",audience:"Same audience",alternative:"Alternative"})[c.type]||""} · ${c.overlap}% overlap</small></span><span class="v ${cnt(c.domain)?"y":""}">${cnt(c.domain) || "–"}</span></button>`;
+  const crow = c => `<button class="ci2 ${S.comp===c.domain?"on":""}" ${spied.has(c.domain) ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><span class="f"><img src="${pfav(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span><span class="nm">${esc(c.name)}<small>${({direct:"Direct",audience:"Same goal",alternative:"Alternative"})[c.type]||""} · ${c.overlap}% overlap</small></span><span class="v ${cnt(c.domain)?"y":""}">${cnt(c.domain) || "–"}</span></button>`;
   // filtres
   let L = all.filter(r => S.comp === "all" || r._comp.domain === S.comp);
   const pc = {}; L.forEach(r => pc[r.platform] = (pc[r.platform]||0) + 1);
   if(S.plats.size) L = L.filter(r => S.plats.has(r.platform));
   const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
   if(S.pang !== "all") L = L.filter(r => r._angle === S.pang);
-  const sc = (a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10));
+  if(S.onlyX) L = L.filter(r => r._x >= 2);
+  const sc = { signal:(a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)), views:(a,b) => (b.views||0) - (a.views||0), outlier:(a,b) => b._x - a._x, recent:(a,b) => new Date(b.posted_at||0) - new Date(a.posted_at||0) }[S.psort || "signal"];
   const open_ = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc); L = [];
   while(open_.length || lk.length){ if(open_.length) L.push(open_.shift()); if(lk.length) L.push(lk.shift()); if(open_.length) L.push(open_.shift()); }
   const tv = L.reduce((s,r) => s + (r.views||0), 0), crs = new Set(L.filter(r=>!r.is_official).map(r => r.author_name)).size;
@@ -1246,7 +1278,11 @@ function prodRender(){
     </aside>
     <section>
       <div class="phead"><div><h1>${sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators</p></div></div>
-      <div class="pf2">${pills}</div>
+      <div class="pf2">${pills}
+        <details class="adv2 ml" ${S.advOpen ? "open" : ""}><summary class="btn">Advanced filters${(S.psort && S.psort !== "signal") || S.onlyX || S.showX ? ` <span class="badge">•</span>` : ""}</summary>
+          <div class="advp"><label>Sort by<select class="field" id="pSort">${[["signal","Traffic signals"],["views","Most views"],["outlier","Biggest outliers"],["recent","Most recent"]].map(([k,n]) => `<option value="${k}" ${(S.psort||"signal")===k?"selected":""}>${n}</option>`).join("")}</select></label>
+          <label class="ck2"><input type="checkbox" id="pOnlyX" ${S.onlyX?"checked":""}> Outliers only <small>2× their usual views or more</small></label>
+          <label class="ck2"><input type="checkbox" id="pShowX" ${S.showX?"checked":""}> Show the outlier score on cards</label></div></details></div>
       ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
       ${(() => { const sh = L.filter(r => r.platform !== "youtube"), yt = L.filter(r => r.platform === "youtube");
         const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
@@ -1258,6 +1294,11 @@ function prodRender(){
         </div>`; })()}
     </section></div>`;
 }
+document.addEventListener("change", ev => { const t = ev.target; if(!t.id) return;
+  if(t.id === "pSort"){ S.psort = t.value; S.advOpen = true; prodRender(); }
+  if(t.id === "pOnlyX"){ S.onlyX = t.checked; S.advOpen = true; prodRender(); }
+  if(t.id === "pShowX"){ S.showX = t.checked; S.advOpen = true; prodRender(); } });
+document.addEventListener("toggle", ev => { if(ev.target.classList && ev.target.classList.contains("adv2")) S.advOpen = ev.target.open; }, true);
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp]"); if(!el) return;
   ev.stopImmediatePropagation();

@@ -229,7 +229,7 @@ const LS = { get:(k,d)=>{ try{ const v = JSON.parse(localStorage.getItem(k)); re
 const fav = d => "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128";
 const clean = u => String(u||"").trim().replace(/^https?:\/\//i,"").replace(/^www\./i,"").replace(/[\/?#].*$/,"").toLowerCase();
 const cap = t => { t = String(t||""); return t.charAt(0).toUpperCase() + t.slice(1); };
-const TYPE = { direct:"Direct", audience:"Same audience", alternative:"Alternative" };
+const TYPE = { direct:"Direct", audience:"Same goal", alternative:"Alternative" };
 const SIZE = { leader:"Leader", rising:"Rising", niche:"Niche" };
 let R = null, sel = new Set(), filt = "all", ready = {};
 
