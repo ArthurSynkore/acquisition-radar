@@ -82,14 +82,14 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .fl span{font-size:12px;font-weight:600;color:var(--mute)}
 .fl.minor .app{width:48px;height:48px}
 .fl.minor span{font-size:11px;color:var(--soft)}
-.app{width:64px;height:64px;position:relative;transform:rotate(var(--r,0deg));filter:drop-shadow(0 16px 14px rgba(11,26,18,.22)) drop-shadow(0 3px 4px rgba(11,26,18,.18))}
-.app i{position:absolute;inset:0;background:var(--src) center/contain no-repeat}
-.app i:before,.app i:after{content:"";position:absolute;inset:0;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-.app i:before{background:linear-gradient(165deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,0) 70%,rgba(0,0,0,.18) 100%)}
-.app i:after{background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.45),transparent 60%);mix-blend-mode:screen}
+.app{width:64px;height:64px;border-radius:23%;overflow:hidden;position:relative;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 1px 2px rgba(11,26,18,.14),0 6px 0 -2px rgba(11,26,18,.10),0 16px 26px -12px rgba(11,26,18,.38)}
+.app i{position:absolute;inset:-3%;background:var(--src) center/cover no-repeat}
+.app.pad i{inset:18%;background-size:contain}
+.app:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(11,26,18,.06);pointer-events:none}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .logorow{display:none;justify-content:center;gap:12px;margin:26px 0 0}
-.logorow .app{width:34px;height:34px;filter:drop-shadow(0 6px 6px rgba(11,26,18,.2))}
+.logorow .app{width:36px;height:36px;box-shadow:0 1px 2px rgba(11,26,18,.14),0 4px 0 -1px rgba(11,26,18,.1),0 8px 14px -6px rgba(11,26,18,.35)}
+.logorow .app:after{box-shadow:inset 0 -2px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(11,26,18,.06)}
 
 /* mur de contenus */
 .wallbar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:66px;position:relative;z-index:2}
@@ -308,9 +308,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="fl side" data-p="tiktok" style="left:7%;top:230px;animation-delay:-1s"><div class="app" style="--r:-8deg;--src:url(assets/logos/tiktok.png)"><i></i></div><span>TikTok</span></div>
     <div class="fl side" data-p="instagram" style="left:14%;top:420px;animation-delay:-3s"><div class="app" style="--r:6deg;--src:url(assets/logos/instagram.png)"><i></i></div><span>Instagram</span></div>
     <div class="fl side" data-p="x" style="left:5%;top:580px;animation-delay:-5s"><div class="app" style="--r:-4deg;--src:url(assets/logos/x.png)"><i></i></div><span>X</span></div>
-    <div class="fl side" data-p="youtube" style="right:7%;top:220px;animation-delay:-2s"><div class="app" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
+    <div class="fl side" data-p="youtube" style="right:7%;top:220px;animation-delay:-2s"><div class="app pad" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
     <div class="fl side" data-p="facebook" style="right:14%;top:430px;animation-delay:-4s"><div class="app" style="--r:-6deg;--src:url(assets/logos/facebook.png)"><i></i></div><span>Facebook</span></div>
-    <div class="fl side minor" data-p="meta" style="right:6%;top:600px;animation-delay:-6s"><div class="app" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>+ ads</span></div>
+    <div class="fl side" data-p="meta" style="right:6%;top:600px;animation-delay:-6s"><div class="app pad" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>Meta ads</span></div>
   </div>
   <div class="wrap center">
     <span class="pill"><b>New</b> Organic posts, creators and mentions</span>
@@ -321,7 +321,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="try">Try: <button type="button" class="main" data-try="Lovable">Lovable</button><button type="button" data-try="Bolt">Bolt</button><button type="button" data-try="Cursor">Cursor</button><button type="button" data-try="Framer">Framer</button></div>
     <p class="nosignup">Free preview, no account needed.</p>
-    <div class="logorow" aria-hidden="true"><div class="app" style="--src:url(assets/logos/tiktok.png)"><i></i></div><div class="app" style="--src:url(assets/logos/instagram.png)"><i></i></div><div class="app" style="--src:url(assets/logos/youtube.png)"><i></i></div><div class="app" style="--src:url(assets/logos/x.png)"><i></i></div><div class="app" style="--src:url(assets/logos/facebook.png)"><i></i></div></div>
+    <div class="logorow" aria-hidden="true"><div class="app" style="--src:url(assets/logos/tiktok.png)"><i></i></div><div class="app" style="--src:url(assets/logos/instagram.png)"><i></i></div><div class="app pad" style="--src:url(assets/logos/youtube.png)"><i></i></div><div class="app" style="--src:url(assets/logos/x.png)"><i></i></div><div class="app" style="--src:url(assets/logos/facebook.png)"><i></i></div></div>
   </div>
   <div class="wallbar">
     <div class="seg" role="tablist" aria-label="Sort content"><button class="on" data-mode="intent" role="tab" aria-selected="true">High intent</button><button data-mode="viral" role="tab" aria-selected="false">Biggest hits</button></div>
