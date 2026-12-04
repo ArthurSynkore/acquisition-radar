@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar · Find what made any app take off</title>
-<meta name="description" content="Type any app or SaaS. Radar finds the videos, posts, creators and ads that brought it customers.">
+<title>Radar · Find the creators and posts that send an app its users</title>
+<meta name="description" content="Type any app or SaaS. Radar finds the organic posts, creators, affiliate links and tutorials that brought it users.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
 button,input{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--g600);outline-offset:3px;border-radius:8px}
@@ -39,64 +40,85 @@ a{color:inherit;text-decoration:none}
 .blob.b3{background:radial-gradient(circle,var(--lime),transparent 65%);animation-duration:30s;animation-delay:-12s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.08)}100%{transform:translate(-25px,15px) scale(.95)}}
 
+/* header */
 .hdr{position:fixed;top:12px;left:0;right:0;z-index:40;display:flex;justify-content:center;padding:0 16px;transition:top .3s}
 .bar{width:min(1080px,100%);display:flex;align-items:center;gap:20px;padding:10px 12px 10px 20px;border-radius:999px;border:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
 .hdr.scrolled{top:10px}
 .hdr.scrolled .bar{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border-color:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(11,26,18,.04),0 12px 40px -12px rgba(11,26,18,.18)}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.03em}
 .links{display:flex;gap:4px;margin:0 auto}
-.links a{padding:7px 13px;border-radius:999px;color:var(--body);font-size:14.5px;font-weight:500}
+.links a{padding:7px 14px;border-radius:999px;color:var(--body);font-size:14.5px;font-weight:500}
 .links a:hover{background:rgba(11,26,18,.05);color:var(--ink)}
-.hdr .right{display:flex;gap:8px;align-items:center;margin-left:auto}
-.links + .right{margin-left:0}
+.hdr .right{display:flex;gap:8px;align-items:center}
 .hdr .login{background:none;border:0;cursor:pointer;font-weight:500;font-size:14.5px;padding:8px 12px;color:var(--body);border-radius:999px}
 .hdr .login:hover{background:rgba(11,26,18,.05)}
 
+/* hero */
 .hero{position:relative;padding:170px 0 40px;overflow:hidden}
 .hero .wrap{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--g200);color:var(--g700);font-size:13.5px;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill b{background:var(--g600);color:#fff;font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:22px auto 0;max-width:16ch}
-.sub{font-size:18.5px;color:var(--body);max-width:56ch;margin:20px auto 0}
-.search{position:relative;max-width:600px;margin:36px auto 0}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:22px auto 0;max-width:17ch}
+.sub{font-size:18px;color:var(--body);max-width:58ch;margin:20px auto 0}
+.search{position:relative;max-width:600px;margin:34px auto 0}
 .search:before{content:"";position:absolute;inset:-14px;border-radius:999px;background:radial-gradient(60% 120% at 50% 50%,rgba(34,197,94,.22),transparent 70%);filter:blur(16px);z-index:-1;animation:glow 6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
-.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(11,26,18,.04),0 16px 40px -16px rgba(22,163,74,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(11,26,18,.04),0 16px 40px -16px rgba(22,163,74,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .searchbar input{flex:1;border:0;outline:0;background:transparent;padding:10px 18px;font-size:16.5px;min-width:0;color:var(--ink)}
 .searchbar input::placeholder{color:var(--soft)}
 .try{margin-top:14px;color:var(--mute);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
-.try button{background:var(--g50);border:1px solid var(--g200);color:var(--g700);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13.5px;font-weight:500}
-.try button:hover{background:var(--g100)}
+.try button{background:#fff;border:1px solid var(--line);color:var(--body);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13.5px;font-weight:500;transition:border-color .2s,background .2s}
+.try button:hover{border-color:var(--g300);background:var(--g50)}
+.try button.main{background:var(--g50);border-color:var(--g200);color:var(--g700)}
+.nosignup{margin-top:10px;font-size:13px;color:var(--soft)}
 
+/* logos qui flottent + flux vers la barre */
 .floaters{position:absolute;inset:0;z-index:1;pointer-events:none}
+.flow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.flow path{fill:none;stroke:var(--g300);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round;opacity:.9;animation:dash 1.6s linear infinite}
+.flow circle{fill:var(--g500)}
+@keyframes dash{to{stroke-dashoffset:-18}}
 .fl{position:absolute;display:flex;flex-direction:column;align-items:center;gap:7px;animation:float 7s ease-in-out infinite}
 .fl span{font-size:12px;font-weight:600;color:var(--mute)}
-.app{width:66px;height:66px;position:relative;transform:rotate(var(--r,0deg));filter:drop-shadow(0 16px 14px rgba(11,26,18,.22)) drop-shadow(0 3px 4px rgba(11,26,18,.18))}
+.fl.minor .app{width:48px;height:48px}
+.fl.minor span{font-size:11px;color:var(--soft)}
+.app{width:64px;height:64px;position:relative;transform:rotate(var(--r,0deg));filter:drop-shadow(0 16px 14px rgba(11,26,18,.22)) drop-shadow(0 3px 4px rgba(11,26,18,.18))}
 .app i{position:absolute;inset:0;background:var(--src) center/contain no-repeat}
 .app i:before,.app i:after{content:"";position:absolute;inset:0;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
 .app i:before{background:linear-gradient(165deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,0) 70%,rgba(0,0,0,.18) 100%)}
 .app i:after{background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.45),transparent 60%);mix-blend-mode:screen}
-.glass{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;position:relative;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(236,252,241,.75));
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:inset 0 1px 0 #fff,inset 0 -6px 14px rgba(22,163,74,.10),0 18px 30px -14px rgba(15,61,36,.35),0 4px 10px -6px rgba(15,61,36,.2);
-  transform:rotate(var(--r,0deg))}
-.glass:after{content:"";position:absolute;inset:4px 4px auto 4px;height:42%;border-radius:16px 16px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
-.glass img{width:44px;height:44px;object-fit:contain;border-radius:11px;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(15,61,36,.25))}
-.glass svg{position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(15,61,36,.25))}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.logorow{display:none;justify-content:center;gap:12px;margin:26px 0 0}
+.logorow .app{width:34px;height:34px;filter:drop-shadow(0 6px 6px rgba(11,26,18,.2))}
 
-.wall{margin-top:72px;display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.row{display:flex;gap:14px;width:max-content;animation:slide 80s linear infinite}
-.row.rev{animation-direction:reverse;animation-duration:95s}
+/* mur de contenus */
+.wallbar{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:66px;position:relative;z-index:2}
+.seg{display:inline-flex;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:550;color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,26,18,.12)}
+.wallhint{color:var(--mute);font-size:13.5px;padding:0 24px;text-align:center}
+.wall{margin-top:20px;display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.row{display:flex;gap:14px;width:max-content;animation:slide 90s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:105s}
+.wall:hover .row{animation-play-state:paused}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tile{width:150px;aspect-ratio:9/14;border-radius:16px;overflow:hidden;position:relative;background:var(--g50);flex:none;box-shadow:0 10px 24px -14px rgba(15,61,36,.4)}
-.tile img{width:100%;height:100%;object-fit:cover}
-.tile .v{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 9px;background:linear-gradient(transparent,rgba(4,16,10,.82));font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.35;text-align:left}
+.tile{width:168px;aspect-ratio:9/15;border-radius:16px;overflow:hidden;position:relative;background:var(--g50);flex:none;box-shadow:0 10px 24px -14px rgba(15,61,36,.4);display:block;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,10,.35) 0%,transparent 26%,transparent 42%,rgba(4,16,10,.88) 82%,rgba(4,16,10,.95) 100%);pointer-events:none}
+.tile .sig{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);white-space:nowrap;line-height:1.5}
+.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--g500))}
+.tile .v{position:absolute;left:0;right:0;bottom:0;padding:0 10px 10px;font-size:11.5px;color:rgba(255,255,255,.88);line-height:1.35;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .tile .v b{display:block;font-size:20px;color:#fff;letter-spacing:-.03em}
-.tile .tag{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--g700)}
+.tile .hook{position:absolute;inset:0;z-index:3;background:rgba(4,16,10,.88);color:#fff;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .25s;font-size:13px;line-height:1.4}
+.tile .hook small{color:var(--g300);font-size:11px;font-weight:600;display:block;margin-bottom:6px}
+.tile .hook p{margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.tile .hook span{font-size:12px;color:rgba(255,255,255,.75)}
+.tile .hook em{font-style:normal;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tile:hover .hook,.tile:focus-visible .hook{opacity:1}
 .wallcap{color:var(--soft);font-size:13px;margin-top:16px}
 
+/* sections */
 section.s{padding:110px 0;position:relative}
 .h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.04em;margin:0 auto 14px;font-weight:700;max-width:22ch}
 .lead{font-size:18px;color:var(--body);max-width:60ch;margin:0 auto}
@@ -104,6 +126,9 @@ section.s{padding:110px 0;position:relative}
 .proof div{padding:26px 18px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
 .proof b{display:block;font-size:42px;letter-spacing:-.045em;line-height:1;font-weight:700;color:var(--g900)}
 .proof span{color:var(--mute);font-size:14.5px;display:block;margin-top:10px}
+.signals{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.signals .chip{font-size:13px;padding:5px 12px 5px 10px;background:#fff;border:1px solid var(--line)}
+.signals .chip:before{width:8px;height:8px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;text-align:left}
 .step{border:1px solid var(--line);border-radius:22px;padding:28px;background:#fff}
@@ -123,22 +148,20 @@ section.s{padding:110px 0;position:relative}
 .mini-c:last-child{border-bottom:0}
 .mini-c .rk{color:var(--soft);font-weight:600}
 .mini-c .nm{font-weight:650}
-.mini-c .hd{font-size:13px;color:var(--mute)}
+.mini-c .hd{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini-c .hd .chip{background:var(--tint);border:1px solid var(--line)}
 .mini-c .strip{display:flex;gap:5px;margin-top:8px}
 .mini-c .strip span{width:32px;aspect-ratio:9/14;border-radius:6px;overflow:hidden;background:var(--g50)}
 .mini-c .strip img{width:100%;height:100%;object-fit:cover}
 .mini-c .vw{font-weight:700;font-size:18px;letter-spacing:-.03em;text-align:right;min-width:62px;color:var(--g900)}
-.badge{display:inline-block;font-size:11.5px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:0 7px}
 .stack{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--g50);margin:12px 0 20px}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .legend b{display:block;font-size:30px;letter-spacing:-.04em;font-weight:700}
 .legend span{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center}
 .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
-.adsg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.adsg div{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--g50);position:relative}
-.adsg img{width:100%;height:100%;object-fit:cover}
-.adsg span{position:absolute;top:7px;left:7px;font-size:11px;font-weight:600;background:#fff;border-radius:999px;padding:1px 8px}
-.adsg span.on{background:var(--g600);color:#fff}
+.gems{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gems .tile{width:auto}
+.gems .tile .v b{font-size:17px}
 
 .case{position:relative;overflow:hidden;border-radius:32px;padding:64px 40px;background:linear-gradient(180deg,var(--g50),#fff);border:1px solid var(--g200)}
 .case .wrapc{position:relative;z-index:1}
@@ -174,9 +197,10 @@ details p{color:var(--mute);margin:12px 0 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-.overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(240,253,244,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:20px}
+/* fenêtres */
+.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(240,253,244,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:20px}
 .overlay.on{display:flex}
-.card{background:#fff;border:1px solid var(--line);border-radius:26px;width:min(440px,100%);padding:32px;position:relative;box-shadow:0 40px 80px -30px rgba(15,61,36,.35)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;width:min(440px,100%);padding:32px;position:relative;box-shadow:0 40px 80px -30px rgba(15,61,36,.35);max-height:calc(100vh - 40px);overflow:auto}
 .card h3{margin:0 0 6px;font-size:25px;letter-spacing:-.035em;font-weight:700}
 .card p.m{margin:0 0 22px;color:var(--mute)}
 .card label{display:grid;gap:6px;font-weight:550;font-size:14px;margin-bottom:14px}
@@ -184,16 +208,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .card input{border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:400;background:#fff}
 .card input:focus{outline:2px solid var(--g300);border-color:var(--g500)}
 .card .btn{width:100%;margin-top:6px}
-.card .x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--mute);width:34px;height:34px;border-radius:50%}
-.card .x:hover{background:var(--tint)}
+.x{position:absolute;top:14px;right:14px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--mute);width:34px;height:34px;border-radius:50%;z-index:2}
+.x:hover{background:var(--tint)}
 .or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin:14px 0}
 .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .small{font-size:13.5px;color:var(--mute);text-align:center;margin:14px 0 0}
 .small button{background:none;border:0;padding:0;font-weight:600;text-decoration:underline;cursor:pointer;color:var(--ink)}
-.prog{display:flex;gap:6px;margin-bottom:22px}
-.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
-.prog i.on{background:var(--g600)}
 
+/* écran d'analyse */
 .scan{position:fixed;inset:0;z-index:70;background:#fff;display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden}
 .scan.on{display:flex}
 .scanin{position:relative;z-index:1;display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:center;max-width:940px;width:100%}
@@ -204,38 +226,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @keyframes spin{to{transform:rotate(360deg)}}
 .blip{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--g600);box-shadow:0 0 0 6px rgba(22,163,74,.15);opacity:0;transition:opacity .4s}
 .scan h3{font-size:32px;letter-spacing:-.04em;margin:0 0 6px;font-weight:700}
-.scan .sub2{color:var(--mute);margin:0 0 24px}
-.srcs{display:grid;gap:9px}
-.src{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;color:var(--soft);transition:color .3s,border-color .3s,background .3s}
-.src.run{color:var(--ink);border-color:var(--g300);background:var(--g50)}
-.src.done{color:var(--ink)}
+.scan .sub2{color:var(--mute);margin:0 0 22px}
+.srcs{display:grid;gap:8px}
+.src{display:grid;grid-template-columns:22px 24px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;color:var(--soft);transition:color .3s,border-color .3s,background .3s}
+.src .ic{width:24px;height:24px;background:var(--src) center/contain no-repeat;opacity:.35;transition:opacity .3s}
+.src.run,.src.done{color:var(--ink)}
+.src.run{border-color:var(--g300);background:var(--g50)}
+.src.run .ic,.src.done .ic{opacity:1}
 .src .st{width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
 .src.run .st{border-color:var(--g600);border-top-color:transparent;animation:spin .8s linear infinite}
 .src.done .st{border:0;background:var(--g600);display:grid;place-items:center}
 .src.done .st:after{content:"✓";font-size:11px;font-weight:800;color:#fff}
 .src .c{font-weight:650}
-.total{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.total b{font-size:40px;letter-spacing:-.045em;font-weight:700;color:var(--g900)}
+.found{display:flex;gap:6px;margin-top:16px;height:64px;overflow:hidden}
+.found span{width:40px;flex:none;border-radius:8px;overflow:hidden;background:var(--g50);animation:pop .4s ease-out both;box-shadow:0 6px 12px -8px rgba(15,61,36,.5)}
+.found img{width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{transform:translateY(14px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.total{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.total b{font-size:40px;letter-spacing:-.045em;font-weight:700;color:var(--g900);line-height:1}
 .total span{color:var(--mute);font-size:14px;display:block}
 
-@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before{animation:none}}
-@media (max-width:1100px){.fl.side{display:none}}
+/* aperçu des résultats */
+.res{position:fixed;inset:0;z-index:75;background:#fff;display:none;overflow:auto}
+.res.on{display:block}
+.resin{max-width:1080px;margin:0 auto;padding:56px 24px 0;position:relative}
+.res h3{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1.1;margin:0 0 8px;font-weight:700}
+.res .note{color:var(--mute);margin:0 0 26px;max-width:62ch}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.rstats div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--tint)}
+.rstats b{display:block;font-size:30px;letter-spacing:-.04em;font-weight:700;line-height:1;color:var(--g900)}
+.rstats span{font-size:13.5px;color:var(--mute);display:block;margin-top:6px}
+.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.rgrid .tile{width:auto;animation:pop .45s ease-out both}
+.lockbox{position:relative;margin-top:-170px;padding:200px 24px 56px;background:linear-gradient(rgba(255,255,255,0),#fff 60%);text-align:center}
+.lockbox p{margin:0 auto 14px;color:var(--body);max-width:52ch;font-weight:500}
+
+@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before,.flow path,.found span,.rgrid .tile{animation:none}.flow circle{display:none}}
+@media (max-width:1100px){.fl.side,.flow{display:none}.logorow{display:flex}.rgrid{grid-template-columns:repeat(4,1fr)}.rgrid .tile:nth-child(n+9){display:none}}
 @media (max-width:900px){
   .links,.hdr .login{display:none}
-  .links + .right{margin-left:auto}
-  .pill{font-size:12.5px}
+  .hdr .right{margin-left:auto}
   .bar{padding:8px 8px 8px 16px}
-  .hero{padding-top:130px}
-  .proof{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:124px}
+  .proof,.rstats{grid-template-columns:repeat(2,1fr)}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .rgrid .tile:nth-child(n+7){display:none}
   .steps,.plans{grid-template-columns:1fr}
   .feat{grid-template-columns:1fr;gap:28px}
   .feat.flip .txt{order:0}
   .case{padding:44px 22px}
-  .scanin{grid-template-columns:1fr;gap:28px;justify-items:center}
-  .radar{width:190px;height:190px}
+  .scan{align-items:flex-start;padding-top:48px}
+  .scanin{grid-template-columns:1fr;gap:22px;justify-items:center}
+  .scanin > div:last-child{width:100%}
+  .radar{width:150px;height:150px}
+  .scan h3{font-size:26px;text-align:center}
+  .scan .sub2{text-align:center;margin-bottom:16px}
+  .src{padding:8px 12px}
+  .total b{font-size:34px}
   section.s{padding:80px 0}
+  .tile{width:140px}
+  .resin{padding-top:56px}
 }
-@media (max-width:520px){.searchbar .btn{padding:11px 16px}.proof b{font-size:34px}}
+@media (max-width:520px){.searchbar .btn{padding:11px 16px}.proof b{font-size:34px}.pill{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -243,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="hdr" id="hdr">
   <div class="bar">
     <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs><circle cx="14" cy="14" r="13" fill="url(#lg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-opacity=".45"/><circle cx="14" cy="14" r="3.4" fill="none" stroke="#fff" stroke-opacity=".7"/><path d="M14 14 L23.5 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Radar</a>
-    <nav class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#example">Example</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav class="links"><a href="#how">How it works</a><a href="#example">Example</a><a href="#pricing">Pricing</a></nav>
     <div class="right"><button class="login" id="navLogin">Log in</button><button class="btn primary" data-start>Start free</button></div>
   </div>
 </header>
@@ -251,31 +303,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero" id="top">
   <div class="blob b1" style="width:520px;height:520px;left:50%;top:60px;margin-left:-420px"></div>
   <div class="blob b2" style="width:420px;height:420px;left:50%;top:120px;margin-left:40px"></div>
-  <div class="floaters" aria-hidden="true">
-    <div class="fl side" style="left:7%;top:230px;animation-delay:-1s"><div class="app" style="--r:-8deg;--src:url(assets/logos/tiktok.png)"><i></i></div><span>TikTok</span></div>
-    <div class="fl side" style="left:14%;top:420px;animation-delay:-3s"><div class="app" style="--r:6deg;--src:url(assets/logos/instagram.png)"><i></i></div><span>Instagram</span></div>
-    <div class="fl side" style="left:4%;top:580px;animation-delay:-5s"><div class="app" style="--r:-4deg;--src:url(assets/logos/x.png)"><i></i></div><span>X</span></div>
-    <div class="fl side" style="right:7%;top:220px;animation-delay:-2s"><div class="app" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
-    <div class="fl side" style="right:14%;top:430px;animation-delay:-4s"><div class="app" style="--r:-6deg;--src:url(assets/logos/facebook.png)"><i></i></div><span>Facebook</span></div>
-    <div class="fl side" style="right:5%;top:590px;animation-delay:-6s"><div class="app" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>Meta ads</span></div>
+  <svg class="flow" id="flow" aria-hidden="true"></svg>
+  <div class="floaters" aria-hidden="true" id="floaters">
+    <div class="fl side" data-p="tiktok" style="left:7%;top:230px;animation-delay:-1s"><div class="app" style="--r:-8deg;--src:url(assets/logos/tiktok.png)"><i></i></div><span>TikTok</span></div>
+    <div class="fl side" data-p="instagram" style="left:14%;top:420px;animation-delay:-3s"><div class="app" style="--r:6deg;--src:url(assets/logos/instagram.png)"><i></i></div><span>Instagram</span></div>
+    <div class="fl side" data-p="x" style="left:5%;top:580px;animation-delay:-5s"><div class="app" style="--r:-4deg;--src:url(assets/logos/x.png)"><i></i></div><span>X</span></div>
+    <div class="fl side" data-p="youtube" style="right:7%;top:220px;animation-delay:-2s"><div class="app" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
+    <div class="fl side" data-p="facebook" style="right:14%;top:430px;animation-delay:-4s"><div class="app" style="--r:-6deg;--src:url(assets/logos/facebook.png)"><i></i></div><span>Facebook</span></div>
+    <div class="fl side minor" data-p="meta" style="right:6%;top:600px;animation-delay:-6s"><div class="app" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>+ ads</span></div>
   </div>
   <div class="wrap center">
-    <span class="pill"><b>New</b> Every video from every creator</span>
-    <h1>Find the videos that made any app take off.</h1>
-    <p class="sub">Type an app or SaaS. Radar finds the TikToks, Reels, YouTube videos, tweets and ads that brought it customers, including the creators and partners the brand never reposted.</p>
-    <div class="search">
+    <span class="pill"><b>New</b> Organic posts, creators and mentions</span>
+    <h1>Find the creators and posts that send an app its users.</h1>
+    <p class="sub">Type an app or SaaS. Radar finds the TikToks, Reels, YouTube videos and tweets that drove traffic to it: affiliate links, promo codes, tutorials, and creators the brand never reposted.</p>
+    <div class="search" id="heroSearch">
       <form class="searchbar" data-search><input name="app" placeholder="App or SaaS name, e.g. Lovable" aria-label="App to analyze" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form>
     </div>
-    <div class="try">No idea? <button type="button" data-try="Lovable">Try with Lovable</button></div>
+    <div class="try">Try: <button type="button" class="main" data-try="Lovable">Lovable</button><button type="button" data-try="Bolt">Bolt</button><button type="button" data-try="Cursor">Cursor</button><button type="button" data-try="Framer">Framer</button></div>
+    <p class="nosignup">Free preview, no account needed.</p>
+    <div class="logorow" aria-hidden="true"><div class="app" style="--src:url(assets/logos/tiktok.png)"><i></i></div><div class="app" style="--src:url(assets/logos/instagram.png)"><i></i></div><div class="app" style="--src:url(assets/logos/youtube.png)"><i></i></div><div class="app" style="--src:url(assets/logos/x.png)"><i></i></div><div class="app" style="--src:url(assets/logos/facebook.png)"><i></i></div></div>
   </div>
-  <div class="wall" id="wall" aria-hidden="true"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div>
+  <div class="wallbar">
+    <div class="seg" role="tablist" aria-label="Sort content"><button class="on" data-mode="intent" role="tab" aria-selected="true">High intent</button><button data-mode="viral" role="tab" aria-selected="false">Biggest hits</button></div>
+    <span class="wallhint" id="wallhint">Posts with a link, a code or a tutorial, big or small. Hover a card to see why it counts.</span>
+  </div>
+  <div class="wall" id="wall"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div>
   <p class="wallcap center" id="wallcap"></p>
 </section>
 
 <section class="s center" style="padding-top:70px">
   <div class="wrap">
-    <h2 class="h2">Most traction doesn't come from the official account.</h2>
-    <p class="lead">Ad spy tools only look at a brand's own ads and pages. Radar follows the app's name everywhere it's mentioned, then tags every piece of content as organic, paid partner or official.</p>
+    <h2 class="h2">Views are noise. Radar looks for traffic.</h2>
+    <p class="lead">A video with 25K views and an affiliate link can bring more users than a viral clip with 8M. Radar reads every post and flags the signals that send people to the app.</p>
+    <div class="signals">
+      <span class="chip" style="--c:#16A34A">Link or code</span>
+      <span class="chip" style="--c:#0D9488">Tutorial</span>
+      <span class="chip" style="--c:#F59E0B">Paid partner</span>
+      <span class="chip" style="--c:#6366F1">Posts about it often</span>
+      <span class="chip" style="--c:#EC4899">Beat its own audience</span>
+    </div>
     <div class="proof" id="proof"></div>
   </div>
 </section>
@@ -285,29 +351,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h2">Three steps. A few minutes.</h2>
     <div class="steps">
       <div class="step"><span class="k">1</span><h3>Type an app</h3><p>The name is enough. Add its website or official handles for sharper results.</p></div>
-      <div class="step"><span class="k">2</span><h3>Radar searches six sources</h3><p>TikTok, Instagram, YouTube, X, Facebook and the Meta Ad Library, plus hashtags and every other video from each creator it finds.</p></div>
-      <div class="step"><span class="k">3</span><h3>See what worked</h3><p>The content that broke through, the creators behind it, when traction started and which ads are still running.</p></div>
+      <div class="step"><span class="k">2</span><h3>Radar reads every mention</h3><p>TikTok, Instagram, YouTube, X and Facebook, plus hashtags and every other video from each creator it finds.</p></div>
+      <div class="step"><span class="k">3</span><h3>See what sent users</h3><p>Posts ranked by intent signals, the creators behind them and when traction started.</p></div>
     </div>
   </div>
 </section>
 
 <section class="s" id="features" style="padding-top:0">
   <div class="wrap">
-    <div class="center"><h2 class="h2">Everything that drove attention, in one place.</h2></div>
+    <div class="center"><h2 class="h2">The proof behind an app's growth.</h2></div>
     <div class="feat">
-      <div class="txt"><h3>The creators who actually drive views</h3><p>Every creator with all their videos about the app, total views, and how far each video outperformed their audience.</p>
-        <ul><li>Spot tiny accounts pulling millions of views</li><li>See who's paid: #partner tags, promo codes, affiliate links</li><li>Open all their other videos in one click</li></ul></div>
-      <div class="shot" id="featCreators"></div>
+      <div class="txt"><h3>Hidden gems, not just viral hits</h3><p>Small, focused posts with a link or a tutorial often convert better than the big ones. Radar puts them next to the hits.</p>
+        <ul><li>Posts under 100K views with strong intent signals</li><li>The hook and the call to action of each one</li><li>A direct link to the post and the creator</li></ul></div>
+      <div class="shot"><div style="font-weight:650;margin-bottom:12px" id="gemsTitle">Hidden gems</div><div class="gems" id="featGems"></div></div>
     </div>
     <div class="feat flip">
-      <div class="txt"><h3>Where attention comes from, at a glance</h3><p>The share of views from organic creators, partners and the brand, by platform and by month.</p>
-        <ul><li>Find the channel that started the growth</li><li>See when a partner program kicked in</li><li>Compare apps in the same market</li></ul></div>
-      <div class="shot" id="featSplit"></div>
+      <div class="txt"><h3>The creators who keep coming back</h3><p>Every creator with all their posts about the app, their views, and whether they're paid.</p>
+        <ul><li>Spot affiliates who post about the app every week</li><li>See who's paid: #partner tags, promo codes, affiliate links</li><li>Open all their other videos in one click</li></ul></div>
+      <div class="shot" id="featCreators"></div>
     </div>
     <div class="feat">
-      <div class="txt"><h3>Ads that have been running for weeks</h3><p>Every Meta ad that mentions the app, from the brand and from other advertisers, with how long it has run. An ad that keeps running is almost always an ad that pays.</p>
-        <ul><li>Creatives, copy, buttons and landing links</li><li>Active or ended, number of variants</li><li>Media outlets paid to tell the app's story</li></ul></div>
-      <div class="shot" id="featAds"></div>
+      <div class="txt"><h3>Where users come from, at a glance</h3><p>The share of views from organic creators, partners and the brand itself.</p>
+        <ul><li>Find the channel that started the growth</li><li>See when a partner program kicked in</li><li>Meta ads included, for the full picture</li></ul></div>
+      <div class="shot" id="featSplit"></div>
     </div>
   </div>
 </section>
@@ -323,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <p class="cap" id="caseCap"></p>
         <div class="vids" id="caseVids"></div>
         <p class="t" id="caseText">Loading data…</p>
-        <button class="btn green lg" data-try="Lovable">See the full analysis</button>
+        <button class="btn green lg" data-try="Lovable">Preview the analysis</button>
       </div>
     </div>
   </div>
@@ -335,11 +401,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="lead">One full analysis on us. No credit card.</p>
     <div class="plans">
       <div class="plan"><h3>Starter</h3><div class="price">$0</div><p class="desc">Try it on one app.</p>
-        <ul><li>1 full analysis</li><li>6 sources</li><li>Creators and timeline</li></ul><button class="btn line" data-start>Get started</button></div>
+        <ul><li>1 full analysis</li><li>All sources</li><li>Intent signals and creators</li></ul><button class="btn line" data-start>Get started</button></div>
       <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price">$49<small> / month</small></div><p class="desc">Track your market every week.</p>
-        <ul><li>20 analyses per month</li><li>Creator deep-dive</li><li>Meta ads and how long they run</li><li>CSV export</li></ul><button class="btn green" data-start>Try Pro</button></div>
+        <ul><li>20 analyses per month</li><li>Creator deep-dive</li><li>Hidden gems and hooks</li><li>CSV export</li></ul><button class="btn green" data-start>Try Pro</button></div>
       <div class="plan"><h3>Agency</h3><div class="price">$149<small> / month</small></div><p class="desc">Map your clients' markets.</p>
-        <ul><li>Unlimited analyses</li><li>Multiple client workspaces</li><li>Alerts on new content</li><li>Priority support</li></ul><button class="btn line" data-start>Talk to us</button></div>
+        <ul><li>Unlimited analyses</li><li>Multiple client workspaces</li><li>Alerts on new posts</li><li>Priority support</li></ul><button class="btn line" data-start>Talk to us</button></div>
     </div>
   </div>
 </section>
@@ -349,8 +415,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h2">Questions</h2>
     <div class="faq">
       <details><summary>Where does the data come from?</summary><p>Public content only: searches and hashtags on TikTok, Instagram, YouTube, X and Facebook, plus Meta's Ad Library. Radar never logs into private accounts.</p></details>
-      <details><summary>Does Radar know how many customers a video brought?</summary><p>No one can without the app's own analytics. Radar surfaces the content most likely to have mattered: videos that broke far beyond the creator's audience, mention the app clearly and line up with spikes in attention.</p></details>
-      <details><summary>Does it work for any app?</summary><p>For any app or SaaS people talk about online. If the name is a common word, add the website or official handles so Radar can filter out unrelated content.</p></details>
+      <details><summary>Does Radar know how many users a post brought?</summary><p>No one can without the app's own analytics. Radar flags the signals that usually send traffic: a link or promo code, a tutorial, a paid partnership, a creator who keeps posting, a post that beat its creator's usual reach.</p></details>
+      <details><summary>Does it work for any app?</summary><p>For any app or SaaS people talk about online. Small apps get fewer results, so Radar also shows the creators and posts that mention close competitors.</p></details>
       <details><summary>How long does an analysis take?</summary><p>Four to eight minutes depending on the sources. Results land in your dashboard as they come in.</p></details>
     </div>
   </div>
@@ -361,16 +427,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="blob b3" style="width:380px;height:380px;left:50%;top:60px;margin-left:-20px"></div>
   <div class="wrap">
     <h2 class="h2">Which app do you want to take apart?</h2>
-    <p class="lead">Your first analysis is free.</p>
+    <p class="lead">Free preview, no account needed.</p>
     <div class="search"><form class="searchbar" data-search><input name="app" placeholder="App or SaaS name" aria-label="App to analyze" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form></div>
   </div>
 </section>
 <footer><div class="wrap"><span>© 2026 Radar</span><span>Public data only. Made in France.</span></div></footer>
 
+<!-- analyse -->
+<div class="scan" id="scan" role="dialog" aria-modal="true" aria-labelledby="scT">
+  <div class="blob b1" style="width:420px;height:420px;left:-80px;top:-60px;opacity:.4"></div>
+  <div class="blob b2" style="width:380px;height:380px;right:-60px;bottom:-60px;opacity:.35"></div>
+  <div class="scanin">
+    <div class="radar" id="radar"><div class="sweep"></div></div>
+    <div>
+      <h3 id="scT">Analyzing <span id="scApp"></span></h3>
+      <p class="sub2" id="scSub">Radar is reading every mention.</p>
+      <div class="srcs" id="srcs"></div>
+      <div class="found" id="found"></div>
+      <div class="total"><div><b class="n" id="scTotal">0</b><span>posts found</span></div><button class="btn green lg" id="scGo" hidden>See results</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- aperçu -->
+<div class="res" id="res" role="dialog" aria-modal="true" aria-labelledby="reT">
+  <button class="x" type="button" id="resClose" aria-label="Close" style="position:fixed;top:18px;right:18px">✕</button>
+  <div class="resin">
+    <h3 id="reT"></h3>
+    <p class="note" id="reNote"></p>
+    <div class="rstats" id="reStats"></div>
+    <div class="rgrid" id="reGrid"></div>
+    <div class="lockbox"><p id="reLock"></p><button class="btn primary lg" id="reCta">Create a free account</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="ovSignup" role="dialog" aria-modal="true" aria-labelledby="suT">
   <form class="card" id="fSignup">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
-    <div class="prog"><i class="on"></i><i></i><i></i></div>
     <h3 id="suT">Create your account</h3>
     <p class="m" id="suSub">Your first analysis is free. No credit card.</p>
     <button class="btn line" type="button" id="googleBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#15803D" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Continue with Google</button>
@@ -386,7 +479,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="overlay" id="ovApp" role="dialog" aria-modal="true" aria-labelledby="apT">
   <form class="card" id="fApp">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
-    <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
     <h3 id="apT">Which app should we analyze?</h3>
     <p class="m" id="apHello">Radar will look for everything published about it.</p>
     <label>App or SaaS<input name="app" required placeholder="Lovable"></label>
@@ -396,24 +488,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </form>
 </div>
 
-<div class="scan" id="scan" role="dialog" aria-modal="true" aria-labelledby="scT">
-  <div class="blob b1" style="width:420px;height:420px;left:-80px;top:-60px;opacity:.4"></div>
-  <div class="blob b2" style="width:380px;height:380px;right:-60px;bottom:-60px;opacity:.35"></div>
-  <div class="scanin">
-    <div class="radar" id="radar"><div class="sweep"></div></div>
-    <div>
-      <h3 id="scT">Analyzing <span id="scApp"></span></h3>
-      <p class="sub2" id="scSub">Radar is searching the networks. Keep this page open.</p>
-      <div class="srcs" id="srcs"></div>
-      <div class="total"><div><b class="n" id="scTotal">0</b><span>pieces of content found</span></div><button class="btn green lg" id="scGo" hidden>See results</button></div>
-    </div>
-  </div>
-</div>
-
 <script>
 const API = "https://n8n.webstorm.fr/webhook";
 const PL = { tiktok:"TikTok", instagram:"Instagram", youtube:"YouTube", x:"X", facebook:"Facebook", meta_ads:"Meta ads" };
-let DATA = { apps:[], contents:[] };
+const LOGO = { tiktok:"tiktok", instagram:"instagram", youtube:"youtube", x:"x", facebook:"facebook", meta_ads:"meta" };
+const SIGC = { link:"#16A34A", tuto:"#0D9488", partner:"#F59E0B", recur:"#6366F1", beat:"#EC4899" };
+let DATA = { apps:[], contents:[] }, ALL = { posts:[], ads:[] }, wallMode = "intent";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => { n = Number(n||0); if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1) + "M"; if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1) + "K"; return String(Math.round(n)); };
@@ -423,98 +503,195 @@ const ytId = u => (String(u||"").match(/[?&]v=([\w-]{11})/)||String(u||"").match
 const thumb = r => { if(r.platform==="youtube"){ const id = ytId(r.url); if(id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } return r.thumbnail || ""; };
 const img = src => `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('[data-tile]')?.remove()">`;
 const user = () => { try { return JSON.parse(localStorage.getItem("radar_user")||"null"); } catch(e){ return null; } };
+const ckey = r => r.platform + ":" + (r.author_handle || r.author_name);
+const lock = on => document.body.classList.toggle("lock", on);
+
+/* signaux d'intention */
+function enrich(posts){
+  const cnt = {}; posts.forEach(r => cnt[ckey(r)] = (cnt[ckey(r)]||0) + 1);
+  posts.forEach(r => {
+    const t = (r.text || "").toLowerCase(), s = [];
+    const hasLink = /https?:\/\/|link in (my )?bio|lien en bio|promo ?code|coupon|discount|% off|free credits|use (my )?code|code [a-z0-9]{3,}/.test(t);
+    const isTuto = /how to|tutorial|tuto|step by step|step-by-step|workflow|walkthrough|guide|prompt|build (a|an|your|my)|i built|in \d+ minutes/.test(t);
+    if(r.is_paid) s.push(["partner","Paid partner"]);
+    if(hasLink) s.push(["link","Link or code"]);
+    if(isTuto) s.push(["tuto","Tutorial"]);
+    if(!r.is_official && cnt[ckey(r)] >= 3) s.push(["recur", cnt[ckey(r)] + " posts about it"]);
+    const ratio = r.author_followers ? (r.views||0) / r.author_followers : 0;
+    if(ratio >= 3 && r.views >= 20000) s.push(["beat", "x" + Math.min(99, Math.round(ratio)) + " its audience"]);
+    r._sig = s; r._score = s.filter(x => x[0] !== "beat").length + (s.some(x => x[0] === "beat") ? .5 : 0);
+    r._hook = (r.text || "").split(/\n| — /)[0].replace(/#\w+/g, "").trim().slice(0, 180) || "No caption";
+  });
+}
+const why = r => {
+  const out = [];
+  if(r._sig.some(s => s[0]==="link")) out.push("sends viewers to a link or code");
+  if(r._sig.some(s => s[0]==="tuto")) out.push("shows how to use the app");
+  if(r._sig.some(s => s[0]==="partner")) out.push("is a paid partnership");
+  if(r._sig.some(s => s[0]==="recur")) out.push("comes from a creator who posts about it often");
+  if(r._sig.some(s => s[0]==="beat")) out.push("reached far beyond the creator's audience");
+  return out.length ? "This post " + out.slice(0,2).join(" and ") + "." : "Mentions the app clearly.";
+};
+const tile = (r, opts = {}) => `<a class="tile" data-tile href="${esc(r.url)}" target="_blank" rel="noopener" style="${opts.delay ? `animation-delay:${opts.delay}ms` : ""}">${img(thumb(r))}
+  <div class="sig">${r._sig.slice(0,2).map(([k,l]) => `<span class="chip" style="--c:${SIGC[k]}">${esc(l)}</span>`).join("")}</div>
+  <div class="v"><b class="n">${fmt(r.views)}</b>${esc(PL[r.platform])} · ${esc((r.author_name||"").slice(0,18))}</div>
+  <div class="hook"><div><small>Why it counts</small>${esc(why(r))}<p style="margin-top:10px;color:rgba(255,255,255,.8)">“${esc(r._hook)}”</p></div><span>@${esc(r.author_handle||r.author_name)} · <em>Open post</em></span></div></a>`;
+
+function intentList(posts){
+  return posts.filter(r => !r.is_official && thumb(r) && r._score >= 2 && (r.views||0) >= 3000)
+    .sort((a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)));
+}
+function renderWall(){
+  const P = ALL.posts;
+  const list = wallMode === "intent" ? intentList(P).slice(0,32) : P.filter(r => !r.is_official && thumb(r) && r.views).sort((a,b)=>b.views-a.views).slice(0,32);
+  const half = Math.ceil(list.length/2);
+  const r1 = list.slice(0,half).map(r=>tile(r)).join(""), r2 = list.slice(half).map(r=>tile(r)).join("");
+  $("row1").innerHTML = r1 + r1; $("row2").innerHTML = r2 + r2;
+  $("wallhint").textContent = wallMode === "intent" ? "Posts with a link, a code or a tutorial, big or small. Hover a card to see why it counts." : "The most viewed posts about Lovable. Big reach, not always big traffic.";
+  if(list.length) $("wallcap").textContent = "Real posts Radar found about Lovable";
+}
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { wallMode = b.dataset.mode; document.querySelectorAll(".seg button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); renderWall(); });
+
+/* lignes de flux */
+function drawFlow(){
+  const svg = $("flow"), hero = document.querySelector(".hero"), bar = $("heroSearch");
+  if(getComputedStyle(svg).display === "none") return;
+  const H = hero.getBoundingClientRect(), B = bar.getBoundingClientRect();
+  const by = B.top - H.top + B.height/2;
+  let html = "";
+  document.querySelectorAll("#floaters .fl").forEach((f, i) => {
+    const a = f.querySelector(".app").getBoundingClientRect();
+    const x1 = a.left - H.left + a.width/2, y1 = a.top - H.top + a.height/2;
+    const left = x1 < (B.left - H.left);
+    const x2 = left ? B.left - H.left + 4 : B.right - H.left - 4, y2 = by;
+    const sx = x1 + (left ? a.width/2 + 6 : -a.width/2 - 6);
+    const d = `M${sx},${y1} C${(sx+x2)/2},${y1} ${(sx+x2)/2},${y2} ${x2},${y2}`;
+    html += `<path d="${d}"/><circle r="3"><animateMotion dur="${2.6 + i*.3}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  });
+  svg.innerHTML = html;
+}
+addEventListener("resize", drawFlow);
 
 const hdr = $("hdr"); const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 8); addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
 async function boot(){
+  drawFlow();
   try { DATA = await (await fetch(API + "/acq-data?app=Lovable", {cache:"no-store"})).json(); } catch(e){}
   const C = (DATA.contents||[]).filter(r => r.app === "Lovable");
   const posts = C.filter(r => r.platform !== "meta_ads"), ads = C.filter(r => r.platform === "meta_ads");
-  const top = posts.filter(r => !r.is_official && thumb(r) && r.views).sort((a,b)=>b.views-a.views).slice(0,32);
-  const tile = r => `<div class="tile" data-tile>${img(thumb(r))}${typeOf(r)==="partner"?`<span class="tag">Partner</span>`:""}<div class="v"><b class="n">${fmt(r.views)}</b>${esc(PL[r.platform])} · ${esc((r.author_name||"").slice(0,16))}</div></div>`;
-  const half = Math.ceil(top.length/2);
-  const r1 = top.slice(0,half).map(tile).join(""), r2 = top.slice(half).map(tile).join("");
-  $("row1").innerHTML = r1 + r1; $("row2").innerHTML = r2 + r2;
-  if(top.length) $("wallcap").textContent = "Real content Radar found about Lovable, with view counts";
+  enrich(posts); ALL = { posts, ads };
+  renderWall();
 
   const tv = posts.reduce((s,r)=>s+(r.views||0),0);
   const byT = {organic:0,partner:0,official:0}; posts.forEach(r => byT[typeOf(r)] += r.views||0);
   const pct = v => tv ? Math.round(v/tv*100) : 0;
-  const cr = {}; posts.filter(r=>!r.is_official).forEach(r => { const k = r.platform+":"+(r.author_handle||r.author_name); (cr[k] = cr[k] || {name:r.author_name||r.author_handle, plat:r.platform, v:0, items:[], paid:false}); cr[k].v += r.views||0; cr[k].items.push(r); if(r.is_paid) cr[k].paid = true; });
-  const CL = Object.values(cr).sort((a,b)=>b.v-a.v);
+  const cr = {}; posts.filter(r=>!r.is_official).forEach(r => { const k = ckey(r); (cr[k] = cr[k] || {name:r.author_name||r.author_handle, plat:r.platform, v:0, items:[], paid:false, link:false}); cr[k].v += r.views||0; cr[k].items.push(r); if(r.is_paid) cr[k].paid = true; if(r._sig.some(s=>s[0]==="link")) cr[k].link = true; });
+  const CL = Object.values(cr);
+  const withLink = posts.filter(r => r._sig.some(s => s[0]==="link")).length;
+  const hi = intentList(posts);
+  const gems = hi.filter(r => r.views < 100000);
   if(posts.length) $("proof").innerHTML = [
-    [posts.length + ads.length, "videos, posts and ads found about Lovable"],
-    [fmt(tv), "total views"],
-    [pct(byT.organic+byT.partner) + "%", "of views came from accounts other than the brand"],
-    [CL.length, "creators found, " + CL.filter(c=>c.paid).length + " of them paid partners"]
+    [hi.length, "high-intent posts out of " + posts.length + " found about Lovable"],
+    [withLink, "posts with a link, promo code or free credits"],
+    [gems.length, "hidden gems under 100K views with strong signals"],
+    [pct(byT.organic+byT.partner) + "%", "of views from accounts other than the brand"]
   ].map(([b,s]) => `<div><b class="n">${b}</b><span>${s}</span></div>`).join("");
 
-  $("featCreators").innerHTML = CL.slice(0,4).map((c,i) => { c.items.sort((a,b)=>(b.views||0)-(a.views||0)); return `<div class="mini-c"><span class="rk">${i+1}</span><div><div class="nm">${esc(c.name)}</div><div class="hd">${esc(PL[c.plat])} · ${c.items.length} video${c.items.length>1?"s":""} ${c.paid?'<span class="badge">Partner</span>':""}</div><div class="strip">${c.items.slice(0,7).filter(thumb).map(r=>`<span data-tile>${img(thumb(r))}</span>`).join("")}</div></div><span class="vw n">${fmt(c.v)}</span></div>`; }).join("");
-  $("featSplit").innerHTML = `<div style="font-weight:650">Who drives Lovable's views</div><div style="color:var(--mute);font-size:14px">${posts.length} pieces of content, ${fmt(tv)} views</div>
+  $("gemsTitle").textContent = `Hidden gems: ${gems.length} posts under 100K views`;
+  $("featGems").innerHTML = gems.slice(0,6).map(r => tile(r)).join("");
+
+  const regulars = CL.filter(c => c.items.length >= 2).sort((a,b) => b.items.length - a.items.length || b.v - a.v);
+  $("featCreators").innerHTML = regulars.slice(0,4).map((c,i) => { c.items.sort((a,b)=>(b.views||0)-(a.views||0)); return `<div class="mini-c"><span class="rk">${i+1}</span><div><div class="nm">${esc(c.name)}</div><div class="hd">${esc(PL[c.plat])} · ${c.items.length} posts ${c.paid?`<span class="chip" style="--c:${SIGC.partner}">Paid partner</span>`:""}${c.link?`<span class="chip" style="--c:${SIGC.link}">Link or code</span>`:""}</div><div class="strip">${c.items.slice(0,7).filter(thumb).map(r=>`<span data-tile>${img(thumb(r))}</span>`).join("")}</div></div><span class="vw n">${fmt(c.v)}</span></div>`; }).join("");
+  $("featSplit").innerHTML = `<div style="font-weight:650">Who drives Lovable's views</div><div style="color:var(--mute);font-size:14px">${posts.length} posts, ${fmt(tv)} views, plus ${ads.length} Meta ads</div>
     <div class="stack">${["organic","partner","official"].map(t=>`<i style="display:block;width:${pct(byT[t])}%;background:${TC[t]}"></i>`).join("")}</div>
     <div class="legend">${[["organic","Organic"],["partner","Partners"],["official","Official"]].map(([t,n])=>`<div><b class="n">${pct(byT[t])}%</b><span><i class="sw" style="background:${TC[t]}"></i>${n}</span></div>`).join("")}</div>`;
-  const adsShown = ads.filter(thumb).sort((a,b)=>(b.extra?.active?1:0)-(a.extra?.active?1:0)).slice(0,6);
-  $("featAds").innerHTML = `<div style="font-weight:650;margin-bottom:12px">${ads.length} Meta ads mention Lovable, ${ads.filter(r=>r.extra?.active).length} still running</div><div class="adsg">${adsShown.map(r=>`<div data-tile>${img(thumb(r))}<span class="${r.extra?.active?"on":""}">${r.extra?.active?"Active":"Ended"}</span></div>`).join("")}</div>`;
 
   const partners = posts.filter(r => typeOf(r)==="partner");
   const pAcc = new Set(partners.map(r => r.author_handle));
   $("caseBig").textContent = pct(byT.partner) + "%";
-  $("caseCap").textContent = "of the views Radar found came from partner creators, not from Lovable's own account.";
-  $("caseVids").innerHTML = partners.filter(thumb).sort((a,b)=>b.views-a.views).slice(0,4).map(tile).join("");
-  $("caseText").textContent = `Radar spotted ${pAcc.size} accounts posting with #lovablepartner, often small accounts with a few thousand followers. Several of their videos passed a million views. It's the biggest driver of attention around Lovable, far ahead of the official channel.`;
+  $("caseCap").textContent = "of the views Radar found came from paid partner creators, not from Lovable's own account.";
+  $("caseVids").innerHTML = intentList(partners).slice(0,4).map(r => tile(r)).join("");
+  $("caseText").textContent = `Radar spotted ${pAcc.size} accounts posting with #lovablepartner, often small creators with a few thousand followers, many of them with a link or free credits in the caption. It's the biggest driver of traffic around Lovable, far ahead of the official channel.`;
 }
 
-let pendingApp = "";
+/* parcours : aperçu d'abord, compte ensuite */
+let pendingApp = "", lastApp = "";
 const open = id => { document.querySelectorAll(".overlay").forEach(o => o.classList.remove("on")); $(id).classList.add("on"); setTimeout(() => $(id).querySelector("label:not([hidden]) input")?.focus(), 50); };
 const closeAll = () => document.querySelectorAll(".overlay").forEach(o => o.classList.remove("on"));
 function signupMode(login){
   $("suT").textContent = login ? "Welcome back" : "Create your account";
-  $("suSub").textContent = login ? "Log in to see your analyses." : "Your first analysis is free. No credit card.";
+  $("suSub").textContent = login ? "Log in to see your analyses." : (lastApp ? `See all of ${lastApp}'s results. Your first analysis is free.` : "Your first analysis is free. No credit card.");
   $("suBtn").textContent = login ? "Log in" : "Create account";
   $("suSwitch").hidden = login;
   const fn = $("fSignup").firstname; fn.closest("label").hidden = login; fn.required = !login;
 }
-function start(app){ pendingApp = (app||"").trim(); if(user()) return toApp(); signupMode(false); open("ovSignup"); }
-function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", r" : "R") + "adar will look for everything published about it."; $("fApp").app.value = pendingApp; open("ovApp"); }
-document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(""));
-document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => start(b.dataset.try));
-document.querySelectorAll("[data-search]").forEach(f => f.onsubmit = e => { e.preventDefault(); start(f.app.value); });
+const known = app => (DATA.apps||[]).find(a => String(a).toLowerCase() === String(app).toLowerCase());
+const toDash = () => { location.href = "app/?app=" + encodeURIComponent(known(lastApp) || "Lovable"); };
+function afterAuth(){ if(lastApp) return toDash(); if(pendingApp === "__dash") { location.href = "app/"; return; } toApp(); }
+function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", r" : "R") + "adar will look for everything published about it."; $("fApp").app.value = ""; open("ovApp"); }
+function startAnalyze(app){ app = (app||"").trim(); if(!app) { document.querySelector(".hero [name=app]").focus(); return; } runScan(app); }
+document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { lastApp = ""; if(user()) return toApp(); signupMode(false); open("ovSignup"); });
+document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => startAnalyze(b.dataset.try));
+document.querySelectorAll("[data-search]").forEach(f => f.onsubmit = e => { e.preventDefault(); startAnalyze(f.app.value); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);
 document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e => { if(e.target === o) closeAll(); }));
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeAll(); });
-$("navLogin").onclick = () => { if(user()) { location.href = "app/"; return; } pendingApp = ""; signupMode(true); open("ovSignup"); };
-$("toLogin").onclick = $("navLogin").onclick;
-$("googleBtn").onclick = () => { localStorage.setItem("radar_user", JSON.stringify({name:"", email:"Google account", plan:"starter"})); if(!pendingApp && $("suBtn").textContent === "Log in") { location.href = "app/"; return; } toApp(); };
-$("fSignup").onsubmit = e => { e.preventDefault(); const f = e.target; localStorage.setItem("radar_user", JSON.stringify({name:f.firstname.value.trim(), email:f.email.value.trim(), plan:"starter"})); if($("suBtn").textContent === "Log in" && !pendingApp) { location.href = "app/"; return; } toApp(); };
-$("fApp").onsubmit = e => { e.preventDefault(); runScan(e.target.app.value.trim()); };
+document.addEventListener("keydown", e => { if(e.key === "Escape") { if(document.querySelector(".overlay.on")) closeAll(); else if($("res").classList.contains("on")) closeRes(); } });
+$("navLogin").onclick = () => { if(user()) { location.href = "app/"; return; } lastApp = ""; pendingApp = "__dash"; signupMode(true); open("ovSignup"); };
+$("toLogin").onclick = () => { signupMode(true); };
+$("googleBtn").onclick = () => { localStorage.setItem("radar_user", JSON.stringify({name:"", email:"Google account", plan:"starter"})); afterAuth(); };
+$("fSignup").onsubmit = e => { e.preventDefault(); const f = e.target; localStorage.setItem("radar_user", JSON.stringify({name:f.firstname.value.trim(), email:f.email.value.trim(), plan:"starter"})); afterAuth(); };
+$("fApp").onsubmit = e => { e.preventDefault(); closeAll(); runScan(e.target.app.value.trim()); };
 if(user()) $("navLogin").textContent = "Dashboard";
 
 function runScan(app){
-  closeAll(); $("scan").classList.add("on"); $("scApp").textContent = app; $("scGo").hidden = true; $("scSub").textContent = "Radar is searching the networks. Keep this page open.";
-  const known = (DATA.apps||[]).find(a => String(a).toLowerCase() === app.toLowerCase());
-  const C = known ? DATA.contents.filter(r => r.app === known) : [];
+  closeAll(); lastApp = app; lock(true);
+  $("scan").classList.add("on"); $("scApp").textContent = app; $("scGo").hidden = true; $("scSub").textContent = "Radar is reading every mention.";
+  const k = known(app);
+  const C = k ? DATA.contents.filter(r => r.app === k) : [];
   const counts = {}; C.forEach(r => counts[r.platform] = (counts[r.platform]||0) + 1);
-  const steps = Object.keys(PL).map(p => ({p, n: counts[p] || 0}));
-  $("srcs").innerHTML = steps.map(s => `<div class="src" id="src-${s.p}"><span class="st"></span><span>${PL[s.p]}</span><span class="c n">–</span></div>`).join("");
+  const steps = Object.keys(PL).map(p => ({p, n: counts[p] || 0, pics: C.filter(r => r.platform === p && thumb(r)).sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,4)}));
+  $("srcs").innerHTML = steps.map(s => `<div class="src" id="src-${s.p}"><span class="st"></span><span class="ic" style="--src:url(assets/logos/${LOGO[s.p]}.png)"></span><span>${PL[s.p]}</span><span class="c n">–</span></div>`).join("");
+  $("found").innerHTML = "";
   document.querySelectorAll(".blip").forEach(b => b.remove());
   let total = 0, i = 0;
   const next = () => {
-    if(i > 0){ const prev = steps[i-1], el = $("src-"+prev.p); el.className = "src done"; el.querySelector(".c").textContent = known ? prev.n : "queued"; }
-    if(i >= steps.length) return finish(known, app);
+    if(i > 0){ const prev = steps[i-1], el = $("src-"+prev.p); el.className = "src done"; el.querySelector(".c").textContent = k ? prev.n : "queued"; }
+    if(i >= steps.length) return finish(k, app);
     const s = steps[i], el = $("src-"+s.p); el.className = "src run";
-    const target = known ? s.n : 0, t0 = performance.now(), dur = 1100 + Math.random()*500, base = total;
-    const tick = now => { const k = Math.min(1,(now-t0)/dur); el.querySelector(".c").textContent = known ? Math.round(target*k) : "…"; $("scTotal").textContent = base + Math.round(target*k);
-      if(known && Math.random() < .035 && document.querySelectorAll(".blip").length < 22) blip(); if(k < 1) requestAnimationFrame(tick); else { total = base + target; i++; next(); } };
+    s.pics.forEach((r, j) => setTimeout(() => { const f = $("found"); f.insertAdjacentHTML("afterbegin", `<span data-tile>${img(thumb(r))}</span>`); while(f.children.length > 14) f.lastElementChild.remove(); }, 200 + j*220));
+    const target = k ? s.n : 0, t0 = performance.now(), dur = 900 + Math.random()*400, base = total;
+    const tick = now => { const q = Math.min(1,(now-t0)/dur); el.querySelector(".c").textContent = k ? Math.round(target*q) : "…"; $("scTotal").textContent = base + Math.round(target*q);
+      if(k && Math.random() < .04 && document.querySelectorAll(".blip").length < 22) blip(); if(q < 1) requestAnimationFrame(tick); else { total = base + target; i++; next(); } };
     requestAnimationFrame(tick);
   };
   $("scTotal").textContent = "0"; next();
 }
 function blip(){ const b = document.createElement("i"); b.className = "blip"; const a = Math.random()*Math.PI*2, r = 25 + Math.random()*20; b.style.left = (50 + Math.cos(a)*r) + "%"; b.style.top = (50 + Math.sin(a)*r) + "%"; $("radar").appendChild(b); requestAnimationFrame(() => b.style.opacity = 1); }
-function finish(known, app){
-  if(known){ $("scSub").textContent = "Done. Your results are ready."; $("scGo").textContent = "See results"; $("scGo").onclick = () => location.href = "app/?app=" + encodeURIComponent(known); }
-  else { $("scSub").textContent = `${app} is queued: results will show up in your dashboard in a few minutes. Meanwhile, explore the full Lovable example.`; $("scGo").textContent = "See the Lovable example"; $("scGo").onclick = () => location.href = "app/?app=Lovable"; }
+function finish(k, app){
+  $("scSub").textContent = k ? "Done. Your preview is ready." : `${app} isn't in Radar yet. Here's what a finished analysis looks like.`;
+  $("scGo").textContent = k ? "See results" : "See the Lovable example";
+  $("scGo").onclick = () => showRes(k, app);
   $("scGo").hidden = false; $("scGo").focus();
 }
+function showRes(k, app){
+  $("scan").classList.remove("on");
+  const P = ALL.posts, hi = intentList(P);
+  const gems = hi.filter(r => r.views < 100000);
+  const creators = new Set(P.filter(r=>!r.is_official).map(ckey)).size;
+  const links = P.filter(r => r._sig.some(s => s[0]==="link")).length;
+  $("reT").textContent = k ? `${k}: ${hi.length} posts that sent traffic` : `Example: Lovable, ${hi.length} posts that sent traffic`;
+  $("reNote").textContent = k ? "The strongest intent signals first, big hits and hidden gems mixed. Hover a card to see why it counts." : `Create a free account and Radar will run ${app} in 4 to 8 minutes. Meanwhile, this is what it found for Lovable.`;
+  $("reStats").innerHTML = [[hi.length,"high-intent posts"],[links,"with a link or code"],[gems.length,"hidden gems under 100K"],[creators,"creators"]].map(([b,s]) => `<div><b class="n">${b}</b><span>${s}</span></div>`).join("");
+  const pick = [...hi.slice(0,6), ...gems.filter(g => !hi.slice(0,6).includes(g)).slice(0,6)].slice(0,12);
+  $("reGrid").innerHTML = pick.map((r,i) => tile(r, {delay: i*60})).join("");
+  const u = user();
+  $("reLock").textContent = u ? `Open the dashboard to see all ${P.length + ALL.ads.length} posts and ads, every creator and the timeline.` : (k ? `Create a free account to see all ${P.length + ALL.ads.length} posts and ads, every creator and the timeline.` : `Create a free account to run ${app}. Your first analysis is free.`);
+  $("reCta").textContent = u ? "Open the dashboard" : (k ? "See all results, free" : `Analyze ${app} for free`);
+  $("reCta").onclick = () => { if(user()) return toDash(); signupMode(false); open("ovSignup"); };
+  $("res").classList.add("on"); $("res").scrollTop = 0;
+}
+function closeRes(){ $("res").classList.remove("on"); lock(false); }
+$("resClose").onclick = closeRes;
 boot();
 </script>
 </body>
