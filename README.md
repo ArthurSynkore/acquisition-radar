@@ -1,7 +1,10 @@
-# Radar d'acquisition
+# Radar
 
-Interface qui affiche les contenus (vidéos TikTok, Reels, YouTube, tweets, posts Facebook, pubs Meta) qui parlent d'une app ou d'un SaaS, avec leurs vues, likes, commentaires, partages et les créateurs derrière.
+Trouve les vidéos, créateurs et pubs qui ont fait décoller n'importe quelle app ou SaaS.
 
-- Site : https://arthursynkore.github.io/acquisition-radar/
-- Données : lues sur `GET https://n8n.webstorm.fr/webhook/acq-data` (flow n8n « Acquisition Discovery — API interface »)
-- Recherche : le bouton « Lancer une recherche » appelle `POST https://n8n.webstorm.fr/webhook/acq-discovery` (flow « Acquisition Discovery — Collecte (partie 1) »), protégé par une clé d'accès saisie dans l'interface et gardée dans le navigateur.
+- Landing : https://arthursynkore.github.io/acquisition-radar/
+- Tableau de bord : https://arthursynkore.github.io/acquisition-radar/app/
+- Données : `GET https://n8n.webstorm.fr/webhook/acq-data` (flow n8n « Acquisition Discovery — API interface »)
+- Recherche réelle : `POST https://n8n.webstorm.fr/webhook/acq-discovery` (flow « Acquisition Discovery — Collecte »), protégée par une clé d'accès saisie dans le tableau de bord.
+
+Le parcours de la landing (inscription, choix de l'app, analyse) est une démo : le compte est gardé dans le navigateur et l'analyse affiche les données déjà collectées.
