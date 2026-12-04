@@ -71,6 +71,11 @@ h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.045em;font-w
 .floaters{position:absolute;inset:0;z-index:1;pointer-events:none}
 .fl{position:absolute;display:flex;flex-direction:column;align-items:center;gap:7px;animation:float 7s ease-in-out infinite}
 .fl span{font-size:12px;font-weight:600;color:var(--mute)}
+.app{width:66px;height:66px;position:relative;transform:rotate(var(--r,0deg));filter:drop-shadow(0 16px 14px rgba(11,26,18,.22)) drop-shadow(0 3px 4px rgba(11,26,18,.18))}
+.app i{position:absolute;inset:0;background:var(--src) center/contain no-repeat}
+.app i:before,.app i:after{content:"";position:absolute;inset:0;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.app i:before{background:linear-gradient(165deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,0) 70%,rgba(0,0,0,.18) 100%)}
+.app i:after{background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.45),transparent 60%);mix-blend-mode:screen}
 .glass{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;position:relative;
   background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(236,252,241,.75));
   border:1px solid rgba(255,255,255,.9);
@@ -247,12 +252,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="blob b1" style="width:520px;height:520px;left:50%;top:60px;margin-left:-420px"></div>
   <div class="blob b2" style="width:420px;height:420px;left:50%;top:120px;margin-left:40px"></div>
   <div class="floaters" aria-hidden="true">
-    <div class="fl side" style="left:7%;top:230px;animation-delay:-1s"><div class="glass" style="--r:-8deg"><img src="assets/logos/tiktok.png" alt=""></div><span>TikTok</span></div>
-    <div class="fl side" style="left:14%;top:420px;animation-delay:-3s"><div class="glass" style="--r:6deg"><img src="assets/logos/instagram.png" alt=""></div><span>Instagram</span></div>
-    <div class="fl side" style="left:4%;top:580px;animation-delay:-5s"><div class="glass" style="--r:-4deg"><img src="assets/logos/x.png" alt=""></div><span>X</span></div>
-    <div class="fl side" style="right:7%;top:220px;animation-delay:-2s"><div class="glass" style="--r:7deg"><img src="assets/logos/youtube.png" alt=""></div><span>YouTube</span></div>
-    <div class="fl side" style="right:14%;top:430px;animation-delay:-4s"><div class="glass" style="--r:-6deg"><img src="assets/logos/facebook.png" alt=""></div><span>Facebook</span></div>
-    <div class="fl side" style="right:5%;top:590px;animation-delay:-6s"><div class="glass" style="--r:5deg"><img src="assets/logos/meta.png" alt=""></div><span>Meta ads</span></div>
+    <div class="fl side" style="left:7%;top:230px;animation-delay:-1s"><div class="app" style="--r:-8deg;--src:url(assets/logos/tiktok.png)"><i></i></div><span>TikTok</span></div>
+    <div class="fl side" style="left:14%;top:420px;animation-delay:-3s"><div class="app" style="--r:6deg;--src:url(assets/logos/instagram.png)"><i></i></div><span>Instagram</span></div>
+    <div class="fl side" style="left:4%;top:580px;animation-delay:-5s"><div class="app" style="--r:-4deg;--src:url(assets/logos/x.png)"><i></i></div><span>X</span></div>
+    <div class="fl side" style="right:7%;top:220px;animation-delay:-2s"><div class="app" style="--r:7deg;--src:url(assets/logos/youtube.png)"><i></i></div><span>YouTube</span></div>
+    <div class="fl side" style="right:14%;top:430px;animation-delay:-4s"><div class="app" style="--r:-6deg;--src:url(assets/logos/facebook.png)"><i></i></div><span>Facebook</span></div>
+    <div class="fl side" style="right:5%;top:590px;animation-delay:-6s"><div class="app" style="--r:5deg;--src:url(assets/logos/meta.png)"><i></i></div><span>Meta ads</span></div>
   </div>
   <div class="wrap center">
     <span class="pill"><b>New</b> Every video from every creator</span>
