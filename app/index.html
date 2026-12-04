@@ -507,7 +507,18 @@ dialog.wide{width:min(1180px,96vw)}
 .bigx b{font-size:38px;letter-spacing:-.05em;line-height:1;color:var(--g900)}
 .bigx span{font-size:13.5px;color:var(--body);line-height:1.35}
 .bigx.hot{background:#FDF2F8;border-color:#FBCFE8}.bigx.hot b{color:var(--out)}
+.upg{position:fixed;inset:0;background:rgba(10,10,10,.45);display:grid;place-items:center;z-index:300;padding:20px}
+.upgc{background:#fff;border-radius:18px;padding:28px;max-width:460px;width:100%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.upgc h3{margin:0 0 6px;font-size:22px}.upgc p{margin:0 0 16px;color:var(--mute,#666);font-size:14px;line-height:1.45}
+.upgc .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:#888}
+.upgp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.upgp button{border:1.5px solid #e6e6e6;border-radius:14px;background:#fff;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit}
+.upgp button:hover{border-color:#0A0A0A}.upgp b{font-size:15px}.upgp span{font-size:22px;font-weight:700}.upgp small{font-size:12px;font-weight:400;color:#888}.upgp em{font-style:normal;font-size:12px;color:#888}
+.upgc .fine{font-size:12px;margin:0}.upgc form{display:grid;gap:12px}.upgc label{display:grid;gap:6px;font-size:13px}.upgc input{padding:10px 12px;border:1px solid #ddd;border-radius:10px;font:inherit}
+.appfoot{display:flex;gap:16px;justify-content:center;padding:30px 0 40px;font-size:12px;color:#999}.appfoot a{color:inherit}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/auth.js"></script>
 </head>
 <body>
 <header class="top">
@@ -702,7 +713,7 @@ function platPills(pc){
 /* ---------- My market : résultats de l'onboarding, gratuit vs Pro ---------- */
 const MTYPE = { direct:"Direct", audience:"Same goal", alternative:"Alternative" };
 const MSIG = { link:"Link", code:"Promo code", tutorial:"Tutorial", paid:"Sponsored", compare:"Comparison" };
-const isPro = () => (LS.get("radar_user", null) || {}).plan === "pro";
+const isPro = () => ["pro","agency"].includes((LS.get("radar_user", null) || {}).plan);
 const FREE_COMPS = 5, FREE_LOCK_TOP = 2;
 const MANG = [
   ["tuto","Step-by-step tutorials","🎓",/tutorial|how to|how-to|step.by.step|beginners?|guide|basics|getting started|walkthrough/i],
@@ -759,7 +770,7 @@ function viewMarket(){
         </div>
       </div>
     </div></div>`;
-  document.querySelectorAll("[data-upgrade]").forEach(b => b.onclick = () => { location.href = "../#pricing"; });
+  document.querySelectorAll("[data-upgrade]").forEach(b => b.onclick = () => upgrade());
 }
 
 /* ---------- signal feed ---------- */
@@ -1200,7 +1211,7 @@ function openScan(prefill){
 /* ================= VERSION PROD : le marché du client (résultats du scan) ================= */
 const PROD = true;
 const pfav = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
-const PRO = () => (LS.get("radar_user", null) || {}).plan === "pro";
+const PRO = () => ["pro","agency"].includes((LS.get("radar_user", null) || {}).plan);
 const SOON = ["x","meta_ads"];
 let OBD = null; S.comp = "all"; S.pang = "all";
 function prodLoad(){
@@ -1302,7 +1313,7 @@ document.addEventListener("toggle", ev => { if(ev.target.classList && ev.target.
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp]"); if(!el) return;
   ev.stopImmediatePropagation();
-  if(el.dataset.upgrade !== undefined){ location.href = "../#pricing"; return; }
+  if(el.dataset.upgrade !== undefined){ upgrade(); return; }
   if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
   if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; prodRender(); scrollTo({top:0}); return; }
   if(el.dataset.pang){ S.pang = el.dataset.pang; prodRender(); }
@@ -1347,32 +1358,77 @@ $("btnProduct").onclick = () => setProduct();
 $("runhide").onclick = () => { $("runbar").hidden = true; };
 /* compte : profil, scan sauvegardé, déconnexion ; outils dev (plan) avec ?dev */
 if(/[?&]dev\b/.test(location.search)) localStorage.setItem("ls_dev", "1");
-const isDev = () => localStorage.getItem("ls_dev") === "1" || /@signorel\.com$|^snrl\./i.test((LS.get("radar_user", null) || {}).email || "");
+const isDev = () => { const u = LS.get("radar_user", null) || {}; return u.real ? !!u.dev : (localStorage.getItem("ls_dev") === "1" || /@signorel\.com$|^snrl\./i.test(u.email || "")); };
 function acctBtn(){ const u = LS.get("radar_user", null), b = $("btnUser");
   if(!u){ b.textContent = "→"; b.title = "Log in"; b.style.background = ""; b.style.color = ""; return; }
   b.textContent = (u.name || u.email || "?").charAt(0).toUpperCase(); b.style.background = "#0A0A0A"; b.style.color = "#fff"; b.title = u.name || u.email; }
 function acctMenu(){
   const open = $("acct"); if(open){ open.remove(); return; }
   const u = LS.get("radar_user", null); if(!u){ location.href = "../"; return; }
-  const o = LS.get("radar_onboard", null), p = o && o.product, pro = u.plan === "pro";
+  const o = LS.get("radar_onboard", null), p = o && o.product, pro = ["pro","agency"].includes(u.plan), planN = u.plan === "agency" ? "Agency" : pro ? "Pro" : "Free";
   document.body.insertAdjacentHTML("beforeend", `<div class="acct" id="acct" role="dialog" aria-label="Account">
-    <div class="who">${avatar(u.name || u.email)}<div><b>${esc(u.name || "Your account")}</b><small>${esc(u.email || "")} · <span class="plan ${pro ? "pro" : ""}" style="padding:1px 8px">${pro ? "Pro" : "Free"}</span></small></div></div>
+    <div class="who">${avatar(u.name || u.email)}<div><b>${esc(u.name || "Your account")}</b><small>${esc(u.email || "")} · <span class="plan ${pro ? "pro" : ""}" style="padding:1px 8px">${planN}</span></small></div></div>
     <form id="acctF"><label>First name<input name="n" value="${esc(u.name || "")}" autocomplete="given-name"></label><label>Email<input name="e" type="email" value="${esc(u.email || "")}" autocomplete="email"></label>
-    <div class="row2"><button class="btn dark" type="submit">Save</button>${pro ? "" : `<button class="btn" type="button" data-upgrade>Go Pro</button>`}</div></form>
+    <div class="row2"><button class="btn dark" type="submit">Save</button>${pro ? (u.real ? `<button class="btn" type="button" id="acctBill">Manage subscription</button>` : "") : `<button class="btn" type="button" data-upgrade>Go Pro</button>`}</div></form>
     ${p ? `<hr><div class="ph" style="margin:0 0 8px">Saved scan</div><div class="sc"><img src="${pfav(p.domain)}" alt=""><div><b>${esc(p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product")}</b><br><small style="color:var(--mute)">${(o.competitors||[]).length} competitors${o.at ? " · " + new Date(o.at).toLocaleDateString() : ""}</small></div><a class="btn sm ml" href="../">New scan</a></div>` : ""}
-    ${isDev() ? `<div class="dev"><b>Dev mode</b><div class="seg" id="devPlan">${["free","pro"].map(k => `<button type="button" data-devplan="${k}" class="${(u.plan||"free")===k?"on":""}">${k === "pro" ? "Pro" : "Free"}</button>`).join("")}</div>
+    ${isDev() ? `<div class="dev"><b>Dev mode</b><div class="seg" id="devPlan">${["free","pro","agency"].map(k => `<button type="button" data-devplan="${k}" class="${(u.plan||"free")===k?"on":""}">${k.charAt(0).toUpperCase() + k.slice(1)}</button>`).join("")}</div>
       <div class="row2"><button class="btn sm" type="button" id="devShort">Refetch TikTok/IG</button><button class="btn sm" type="button" id="devClear">Clear scan</button></div></div>` : ""}
     <hr><button class="link" type="button" id="acctOut">Log out</button></div>`);
-  $("acctF").onsubmit = e => { e.preventDefault(); const f = e.target, nu = Object.assign({}, u, { name:f.n.value.trim(), email:f.e.value.trim() }); LS.set("radar_user", nu); acctBtn(); toast("Account saved"); $("acct").remove();
-    if(!u.test && nu.email && nu.email !== u.email) fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email:nu.email, first_name:nu.name, source:"account-update", product:p && p.name, domain:p && p.domain }) }).catch(() => {}); };
-  $("acctOut").onclick = () => { localStorage.removeItem("radar_user"); location.href = "../"; };
-  document.querySelectorAll("[data-devplan]").forEach(x => x.onclick = () => { LS.set("radar_user", Object.assign({}, LS.get("radar_user", {}), { plan:x.dataset.devplan })); $("acct").remove(); prodLoad(); toast("Plan: " + (x.dataset.devplan === "pro" ? "Pro" : "Free")); });
+  $("acctF").onsubmit = async e => { e.preventDefault(); const f = e.target, name = f.n.value.trim(), email = f.e.value.trim();
+    if(!u.real){ LS.set("radar_user", Object.assign({}, u, { name, email })); acctBtn(); toast("Account saved"); $("acct").remove(); return; }
+    try{ if(name !== (u.name || "")) await LSAuth.setName(name);
+      if(email && email !== u.email){ await LSAuth.setEmail(email); toast("Check both inboxes to confirm your new email.", 5000); } else toast("Account saved");
+    }catch(err){ toast(err.message, 5000); }
+    acctBtn(); if($("acct")) $("acct").remove(); };
+  if($("acctBill")) $("acctBill").onclick = () => LSAuth.portal();
+  $("acctOut").onclick = async () => { if(u.real) await LSAuth.signOut(); else localStorage.removeItem("radar_user"); localStorage.removeItem("radar_onboard"); location.href = "../"; };
+  document.querySelectorAll("[data-devplan]").forEach(x => x.onclick = async () => { const pl = x.dataset.devplan;
+    if(u.real){ try{ await LSAuth.devPlan(pl); }catch(err){ toast(err.message, 5000); return; } } else LS.set("radar_user", Object.assign({}, LS.get("radar_user", {}), { plan:pl }));
+    $("acct").remove(); acctBtn(); prodLoad(); toast("Plan: " + pl.charAt(0).toUpperCase() + pl.slice(1)); });
   if($("devShort")) $("devShort").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.short; LS.set("radar_onboard", o2); } $("acct").remove(); prodLoad(); };
   if($("devClear")) $("devClear").onclick = () => { localStorage.removeItem("radar_onboard"); $("acct").remove(); prodLoad(); };
 }
 acctBtn(); $("btnUser").onclick = acctMenu;
 document.addEventListener("click", e => { const m = $("acct"); if(m && !m.contains(e.target) && e.target !== $("btnUser")) m.remove(); });
-if(PROD) prodLoad(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
+/* ---------- vrais comptes : session Supabase, scan sauvegardé, paiement ---------- */
+function upgrade(){
+  const u = LS.get("radar_user", null) || {}; if($("upg")) $("upg").remove();
+  let cur = "$"; try{ const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if(tz === "Europe/London") cur = "£"; else if(/^Europe\//.test(tz)) cur = "€"; }catch(e){}
+  const pr = cur === "£" ? [45,129] : [49,149], fmt = n => cur === "€" ? n + " €" : cur + n;
+  document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="upg" role="dialog" aria-label="Upgrade"><div class="upgc">
+    <button class="x" type="button" aria-label="Close" id="upgX">×</button><h3>Unlock everything</h3><p>Every competitor, all their best posts, TikTok, Instagram and the full feed. Cancel anytime.</p>
+    <div class="upgp"><button type="button" data-plan="pro"><b>Pro</b><span>${fmt(pr[0])}<small> / month</small></span><em>For your product</em></button>
+    <button type="button" data-plan="agency"><b>Agency</b><span>${fmt(pr[1])}<small> / month</small></span><em>For several clients</em></button></div>
+    <p class="fine">Secure payment with Stripe. ${u.test ? "<b>Test mode: no payment.</b>" : ""}</p></div></div>`);
+  $("upgX").onclick = () => $("upg").remove(); $("upg").onclick = e => { if(e.target.id === "upg") $("upg").remove(); };
+  document.querySelectorAll("#upg [data-plan]").forEach(b => b.onclick = async () => {
+    if(!u.real){ toast(u.test ? "Test mode: payment skipped." : "Log in first."); if(!u.test) location.href = "../?login=1"; return; }
+    b.disabled = true; b.querySelector("em").textContent = "Opening Stripe…"; await LSAuth.checkout(b.dataset.plan); });
+}
+async function boot(){
+  const qs = new URLSearchParams(location.search), local = LS.get("radar_user", null);
+  if(local && local.test){ acctBtn(); prodLoad(); return; }
+  let u = null; try{ u = await LSAuth.user(); }catch(e){}
+  if(!u){ localStorage.removeItem("radar_user"); location.replace("../?login=1"); return; }
+  await LSAuth.profile(true); acctBtn();
+  if(qs.get("reset")){ newPassword(); }
+  const o = LS.get("radar_onboard", null);
+  if(o && !o.test && !o.scan_id){ const id = await LSAuth.saveScan(o).catch(() => null); if(id){ o.scan_id = id; LS.set("radar_onboard", o); } }
+  if(!o){ const last = await LSAuth.latestScan().catch(() => null); if(last) LS.set("radar_onboard", last); }
+  prodLoad();
+  if(qs.get("paid")){ history.replaceState(null, "", location.pathname); toast("Payment received. Activating your plan…", 4000);
+    for(let i = 0; i < 15; i++){ await new Promise(r => setTimeout(r, 2000)); const p = await LSAuth.profile(true);
+      if(p && p.plan !== "free"){ acctBtn(); prodLoad(); toast("Welcome to " + (p.plan === "agency" ? "Agency" : "Pro") + ". Everything is unlocked.", 5000); return; } }
+    toast("Your payment is being confirmed. Refresh in a minute.", 6000); }
+}
+function newPassword(){
+  document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="npw"><div class="upgc"><h3>Set a new password</h3>
+    <form id="npwF"><label>New password<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label><button class="btn dark" type="submit">Save password</button></form></div></div>`);
+  $("npwF").onsubmit = async e => { e.preventDefault(); const { error } = await LSAuth.sb.auth.updateUser({ password:e.target.pw.value });
+    if(error){ toast(error.message, 5000); return; } $("npw").remove(); history.replaceState(null, "", location.pathname); toast("Password updated"); };
+}
+if(PROD) boot(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>
+<footer class="appfoot"><a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/notice.html">Legal notice</a><a href="mailto:arthur@signorel.com">Contact</a></footer>
 </body>
 </html>
