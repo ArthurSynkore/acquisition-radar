@@ -399,11 +399,12 @@ const thumbFor = r => { if(r.platform==="youtube"){ const id = ytId(r.url); if(i
 const img = r => { const th = thumbFor(r); return th ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(th)}" alt="" data-fb="1">` : ""; };
 
 const CTX = ["build","built","building","coding","vibe coding","vibecoding","vibe code","prompt","saas","website","web app","webapp","landing page","no-code","nocode","no code","mvp","startup","supabase","cursor","replit","chatgpt","claude","gpt","ai agent","tutorial","developer","full-stack","full stack","fullstack","deploy","github","figma","n8n","automation","app builder","ai app","ai tool","ai tools","ai coding","frontend","backend","lovable","bolt.new","v0","windsurf","prototype","indie hacker","side project"];
+const APP_ALIASES = { lovable:["gpt engineer","gptengineer","gpt-engineer","gptengineer.app"], bolt:["bolt.new","stackblitz"] };
 function relevant(r){
   if(r.platform === "meta_ads") return true;
   const a = String(r.app).toLowerCase(), slug = a.replace(/[^a-z0-9]/g,""), t = (r.text || "").toLowerCase();
   const strong = [slug+".dev", slug+".new", slug+".app", slug+".ai", slug+".so", slug+".io", "@"+slug, slug+"partner", slug+"ai", a+" ai", a+" ia", a+".dev", a+" dev"];
-  if(strong.some(x => reW(x).test(t))) return true;
+  if(strong.concat(APP_ALIASES[slug]||[]).some(x => reW(x).test(t))) return true;
   if(!reW(a).test(t)) return false;
   return CTX.filter(c => c !== a && !c.startsWith(a) && reW(c).test(t.slice(0,700))).length >= 2;
 }
