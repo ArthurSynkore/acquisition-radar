@@ -92,6 +92,7 @@ h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:700}
 .colh span{color:var(--soft)}
 .feed.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card.yt .thumb{aspect-ratio:16/9}
+.card.yt .thumb img{object-fit:cover}
 .card.yt .thumb:after{background:linear-gradient(180deg,rgba(4,16,10,.35) 0%,transparent 30%,transparent 50%,rgba(4,16,10,.85) 100%)}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:block;cursor:pointer;transition:border-color .2s,box-shadow .2s;text-align:left}
 .kpi:hover{box-shadow:0 12px 30px -20px rgba(15,61,36,.4)}
@@ -131,10 +132,9 @@ h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:700}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
 .card:hover{box-shadow:0 18px 40px -24px rgba(15,61,36,.4);border-color:#D3DCD7}
-.thumb{position:relative;aspect-ratio:9/12;background:#DCE4DF;cursor:pointer;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.card:hover .thumb img{transform:scale(1.03)}
-.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,10,.38) 0%,transparent 24%,transparent 55%,rgba(4,16,10,.88) 100%);pointer-events:none}
+.thumb{position:relative;aspect-ratio:9/16;background:#0B120E;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 70%,rgba(4,16,10,.8) 100%);pointer-events:none}
 .thumb .txt{position:absolute;inset:0;padding:16px;font-size:14px;line-height:1.45;color:var(--ink);background:linear-gradient(160deg,#EEF5F0,#DCE8E0);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
 .thumb .tags{position:absolute;top:10px;left:10px;right:44px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
 .thumb .pf{position:absolute;top:9px;right:9px;width:28px;height:28px;border-radius:8px;background:var(--src) center/cover;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.3)}
@@ -519,12 +519,11 @@ function card(r){
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null;
   return `<article class="card ${r.platform==="youtube"&&thumbFor(r)?"yt":""}">
     <div class="thumb" data-id="${r.id}">${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,400))}</div>
-      <div class="tags">${r._tags.slice(0,3).map(t=>`<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>
       ${logo(r.platform,"pf")}
       <div class="met">${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:"<div></div>"}${r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}" title="Compared with ${r._base==="creator"?"this creator's other posts":"the typical post about this app"}">${fx(r._x)} ${r._base==="creator"?"their avg":"avg"}</span>`:""}</div>
     </div>
     <div class="cbody">
-      <div class="by">${avatar(r.author_name||r.author_handle)}<span class="nm" data-creator="${esc(ckey(r))}">${esc(r.author_name||r.author_handle||"Unknown")}</span><span class="rel ${rk}">${rn}</span></div>
+      <div class="by">${avatar(r.author_name||r.author_handle)}<span class="nm" data-creator="${esc(ckey(r))}">${esc(r.author_name||r.author_handle||"Unknown")}</span></div>
       <div class="hook">“${esc(r._hook)}”</div>
       <div><span class="angle">${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</span> <span style="color:var(--soft);font-size:12px;margin-left:4px">${fmon(r.posted_at)}</span></div>
       <div class="acts"><button class="btn" data-id="${r.id}">Details</button><button class="btn" data-gen="${r.id}">✨ 3 hooks</button><button class="btn sv ${saved?"on":""}" data-save="${esc(r.url)}" aria-label="Save" title="${saved?"Saved":"Save"}"><svg width="15" height="15" viewBox="0 0 24 24" fill="${saved?"currentColor":"none"}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
