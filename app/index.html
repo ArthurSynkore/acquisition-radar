@@ -29,6 +29,7 @@ a{color:inherit}
 .apps button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;font-weight:600;white-space:nowrap}
 .apps button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
 .apps .c{color:var(--soft);font-weight:500;font-size:13px}
+.apps button.pend{opacity:.6;cursor:default;border-style:dashed}
 .btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .btn:hover{border-color:#D9D5CA}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -480,7 +481,9 @@ async function load(keep){
   render();
 }
 function chrome(){
-  $("apps").innerHTML = S.apps.map(a => `<button data-app="${esc(a)}" class="${a===S.app?"on":""}">${appLogo(a)}${esc(a)} <span class="c">${all(a).filter(r=>r.platform!=="meta_ads").length}</span></button>`).join("");
+  const run = LS.get("radar_run", null), pend = run && Date.now()-new Date(run.since) < 45*6e4 ? (run.apps||[run.app]).filter(a => !S.apps.includes(a)) : [];
+  $("apps").innerHTML = S.apps.map(a => `<button data-app="${esc(a)}" class="${a===S.app?"on":""}">${appLogo(a)}${esc(a)} <span class="c">${all(a).filter(r=>r.platform!=="meta_ads").length}</span></button>`).join("")
+    + pend.map(a => `<button class="pend" disabled title="Scan in progress">${appLogo(a)}${esc(a)} <span class="c">scanning</span></button>`).join("");
   $("period").innerHTML = PERIODS.map(([k,n]) => `<button data-period="${k}" class="${S.period===k?"on":""}">${n}</button>`).join("");
   const saved = LS.get("radar_saved",[]).length + LS.get("radar_contacts",[]).length;
   const T = [["feed","Signal feed"],["creators","Creators & partners",creators().length],["angles","Angles & hooks"],["compare","Compare"],["ads","Ads",ads().length],["saved","Saved",saved]];
@@ -493,6 +496,8 @@ const DOMAINS = {lovable:"lovable.dev", bolt:"bolt.new", cursor:"cursor.com", re
 const domCache = {};
 function appDomain(a){
   if(domCache[a]) return domCache[a];
+  const oc = LS.get("radar_competitors",[]).concat((LS.get("radar_onboard",null)||{}).competitors||[]).find(c => c.name && c.name.toLowerCase() === String(a).toLowerCase());
+  if(oc && oc.domain) return domCache[a] = oc.domain;
   const k = String(a).toLowerCase().replace(/[^a-z0-9]/g,"");
   if(DOMAINS[k]) return domCache[a] = DOMAINS[k];
   const cnt = {}, re = new RegExp("\\b" + k + "\\.(dev|new|com|ai|app|so|io|co)\\b", "g");
@@ -857,17 +862,20 @@ async function launch(app, extra){
   }catch(e){ toast("The scan didn't start: " + e.message, 8000); }
 }
 function track(run){
-  const bar = $("runbar"); bar.hidden = false; clearInterval(track.t); bar.querySelector(".spin").hidden = false;
+  const bar = $("runbar"), apps = run.apps || [run.app]; bar.hidden = false; clearInterval(track.t); bar.querySelector(".spin").hidden = false;
+  const names = apps.length > 2 ? apps.slice(0,2).join(", ") + " and " + (apps.length-2) + " more" : apps.join(" and ");
+  let known = new Set();
   const tick = async () => {
     const min = Math.round((Date.now() - new Date(run.since)) / 6e4);
-    $("runtext").textContent = `Scanning ${run.app}: ${min} min. A full scan takes 8 to 20 minutes. Keep working, results appear here.`;
     try{ const d = await (await fetch(API + "/acq-data", {cache:"no-store"})).json();
-      const fresh = (d.runs||[]).filter(x => x.app === run.app && new Date(x.ran_at) >= new Date(run.since));
-      if(fresh.length){ clearInterval(track.t); localStorage.removeItem("radar_run"); bar.querySelector(".spin").hidden = true;
-        $("runtext").innerHTML = `${esc(run.app)} is ready: ${fresh.reduce((s,x)=>s+(x.items_kept||0),0)} posts from ${fresh.length} searches. <button class="link" id="runopen">Open ${esc(run.app)}</button>`;
-        await load(true); $("runopen").onclick = () => { S.app = run.app; S.tab = "feed"; render(); bar.hidden = true; }; return; }
-    }catch(e){}
-    if(min > 45){ clearInterval(track.t); localStorage.removeItem("radar_run"); bar.querySelector(".spin").hidden = true; $("runtext").textContent = `Nothing came back for ${run.app} after 45 minutes. Check the access key and try again.`; }
+      const doneApps = apps.filter(a => (d.runs||[]).some(x => x.app === a && new Date(x.ran_at) >= new Date(run.since)));
+      if(doneApps.some(a => !known.has(a))){ known = new Set(doneApps); await load(true); }
+      if(doneApps.length === apps.length){ clearInterval(track.t); localStorage.removeItem("radar_run"); bar.querySelector(".spin").hidden = true;
+        $("runtext").innerHTML = `${esc(names)} ${apps.length>1?"are":"is"} ready. <button class="link" id="runopen">Open ${esc(apps[0])}</button>`;
+        $("runopen").onclick = () => { S.app = apps[0]; S.tab = "feed"; render(); bar.hidden = true; }; chrome(); return; }
+      $("runtext").textContent = `Scanning ${names}: ${min} min${doneApps.length ? `, ${doneApps.length} of ${apps.length} done` : ""}. Takes 10 to 20 minutes. Results appear here as they land.`;
+    }catch(e){ $("runtext").textContent = `Scanning ${names}: ${min} min.`; }
+    if(min > 45){ clearInterval(track.t); localStorage.removeItem("radar_run"); bar.querySelector(".spin").hidden = true; $("runtext").textContent = `Some scans didn't come back after 45 minutes. Check the access key and try again.`; chrome(); }
   };
   tick(); track.t = setInterval(tick, 20000);
 }

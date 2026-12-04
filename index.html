@@ -630,10 +630,10 @@ function signupMode(login){
 }
 const known = app => (DATA.apps||[]).find(a => String(a).toLowerCase() === String(app).toLowerCase());
 const toDash = () => { location.href = "app/?app=" + encodeURIComponent(known(lastApp) || "Lovable"); };
-function afterAuth(){ if(lastApp) return toDash(); if(pendingApp === "__dash") { location.href = "app/"; return; } toApp(); }
-function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", r" : "R") + "adar will look for everything published about it."; $("fApp").app.value = ""; open("ovApp"); }
+function afterAuth(){ if(lastApp) return toDash(); if(pendingApp === "__dash") { location.href = "app/"; return; } location.href = "start/"; }
+function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", L" : "L") + "emonspy will look for everything published about it."; $("fApp").app.value = ""; open("ovApp"); }
 function startAnalyze(app){ app = (app||"").trim(); if(!app) { document.querySelector(".hero [name=app]").focus(); return; } runScan(app); }
-document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { lastApp = ""; if(user()) return toApp(); signupMode(false); open("ovSignup"); });
+document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { lastApp = ""; if(user()) { location.href = "start/"; return; } signupMode(false); open("ovSignup"); });
 document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => startAnalyze(b.dataset.try));
 document.querySelectorAll("[data-search]").forEach(f => f.onsubmit = e => { e.preventDefault(); startAnalyze(f.app.value); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);
