@@ -333,6 +333,61 @@ dialog.wide{width:min(1180px,96vw)}
   .tscroll{overflow:auto}
 }
 @media (prefers-reduced-motion:reduce){.thumb img{transition:none}.spin{animation:none}}
+
+/* My market (résultats de l'onboarding) */
+.mk{padding:26px 0 80px}
+.mkhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.mkhead img.f{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.mkhead h1{font-size:30px}
+.plan{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--g100);color:var(--g900);border:1px solid var(--g200)}
+.plan.pro{background:var(--ink);color:var(--g600);border-color:var(--ink)}
+.mkgrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+.mkgrid>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{font-size:18px;letter-spacing:-.02em;margin:0 0 4px}
+.panel .sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.panel h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 8px;font-weight:600}
+.chipsm{display:flex;flex-wrap:wrap;gap:6px}
+.chipsm span{background:var(--g50);border:1px solid var(--g200);color:var(--g900);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
+.dots{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--body)}
+.dots li{display:flex;gap:8px}.dots li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g600);margin-top:8px;flex:none}
+.sticky{position:sticky;top:190px;display:grid;gap:14px}
+.crows{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:38px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:11px 14px 11px 11px;border:1px solid var(--line);border-radius:14px;background:#fff;position:relative}
+.cr .fv{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;background:#fff;font-weight:700;color:var(--mute)}
+.cr .fv img{width:22px;height:22px}
+.cr b{font-size:15px}.cr .dm{color:var(--soft);font-size:12.5px;margin-left:6px}
+.cr .why{color:var(--body);font-size:13.5px;line-height:1.4;margin-top:2px}
+.ty{font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--mute);margin-left:6px}
+.ov{text-align:right}.ov b{font-size:18px;letter-spacing:-.03em}.ov small{display:block;color:var(--mute);font-size:11.5px}
+.ov .m{height:5px;border-radius:999px;background:#F1EFE9;margin-top:5px;overflow:hidden}.ov .m i{display:block;height:100%;background:linear-gradient(90deg,var(--g300),var(--g600))}
+.locked{position:relative}
+.locked>.blurme{filter:blur(10px);opacity:.85;pointer-events:none;user-select:none}
+.lockcta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;z-index:2}
+.lockcta b{font-size:14.5px;background:#fff;border-radius:999px;padding:3px 12px;box-shadow:0 4px 14px -6px rgba(10,10,8,.25)}
+.lockcta span{font-size:12px;color:var(--body);background:rgba(255,255,255,.9);border-radius:8px;padding:1px 8px}
+.lockcta .btn{font-size:13px;padding:6px 12px}
+.ribbon{position:absolute;top:8px;left:8px;z-index:3;background:var(--ink);color:var(--g600);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.spyblk{margin-top:14px}
+.spyblk .hd{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.spyblk .hd img{width:30px;height:30px;border-radius:9px;box-shadow:0 0 0 1px var(--line);background:#fff;padding:4px}
+.spyblk .hd b{font-size:16px}.spyblk .hd small{color:var(--mute);font-size:13px;margin-left:4px}
+.ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.yc{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;position:relative;transition:box-shadow .15s,transform .15s}
+.yc:hover{box-shadow:0 14px 28px -18px rgba(70,52,0,.5);transform:translateY(-2px)}
+.yc .th{aspect-ratio:16/9;position:relative;background:var(--g50)}
+.yc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.yc .th em{position:absolute;right:6px;bottom:6px;background:rgba(10,10,8,.82);color:#fff;font-style:normal;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px}
+.yc .tx{padding:9px 11px 11px}
+.yc .tt{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yc .ch{font-size:12px;color:var(--mute);margin-top:3px}
+.yc .sg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.yc .sg span{font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 7px;background:var(--g100);color:var(--g900)}
+.upsell{background:var(--ink);color:#fff;border-radius:20px;padding:20px}
+.upsell b{font-size:17px;display:block;margin-bottom:4px}
+.upsell p{color:#C9C5BA;font-size:13.5px;margin:0 0 14px}
+.upsell .btn{background:var(--g600);border-color:var(--g600);color:var(--ink)}
+@media (max-width:980px){.mkgrid{grid-template-columns:1fr}.sticky{position:static}.ygrid{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:38px minmax(0,1fr)}.cr .ov{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
@@ -390,7 +445,7 @@ const ICONS = {
   link:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
 };
 const PERIODS = [["7","7d"],["30","30d"],["90","90d"],["365","1y"],["all","All"]];
-const S = { data:null, app:null, tab:"feed", period:"all", plats:new Set(), sig:"all", angle:"all", sort:"signal", q:"", shown:36, rel:"all", csort:"mentions", cmp:null };
+const S = { data:null, app:null, tab:(new URLSearchParams(location.search).get("from")==="onboard" && localStorage.getItem("radar_onboard")) ? "market" : "feed", period:"all", plats:new Set(), sig:"all", angle:"all", sort:"signal", q:"", shown:36, rel:"all", csort:"mentions", cmp:null };
 const LS = { get:(k,d)=>{ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }, set:(k,v)=>localStorage.setItem(k, JSON.stringify(v)) };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -497,11 +552,12 @@ function chrome(){
     + pend.map(a => `<button class="pend" disabled title="Scan in progress">${appLogo(a)}${esc(a)} <span class="c">scanning</span></button>`).join("");
   $("period").innerHTML = PERIODS.map(([k,n]) => `<button data-period="${k}" class="${S.period===k?"on":""}">${n}</button>`).join("");
   const saved = LS.get("radar_saved",[]).length + LS.get("radar_contacts",[]).length;
-  const T = [["feed","Signal feed"],["creators","Creators & partners",creators().length],["angles","Angles & hooks"],["compare","Compare"],["ads","Ads",ads().length],["saved","Saved",saved]];
+  const OBD = LS.get("radar_onboard", null);
+  const T = [...(OBD && (OBD.competitors||[]).length ? [["market","My market",OBD.competitors.length]] : []), ["feed","Signal feed"],["creators","Creators & partners",creators().length],["angles","Angles & hooks"],["compare","Compare"],["ads","Ads",ads().length],["saved","Saved",saved]];
   $("tabs").innerHTML = T.map(([k,n,c]) => `<button data-tab="${k}" class="${S.tab===k?"on":""}">${n}${c!==undefined?` <span class="c">${c}</span>`:""}</button>`).join("");
   const p = LS.get("radar_product", null); $("btnProduct").innerHTML = p?.name ? `My product: <b>${esc(p.name)}</b>` : "Set my product";
 }
-function render(){ chrome(); ({feed:viewFeed, creators:viewCreators, angles:viewAngles, compare:viewCompare, ads:viewAds, saved:viewSaved})[S.tab](); }
+function render(){ chrome(); ({market:viewMarket, feed:viewFeed, creators:viewCreators, angles:viewAngles, compare:viewCompare, ads:viewAds, saved:viewSaved})[S.tab](); }
 
 const DOMAINS = {lovable:"lovable.dev", bolt:"bolt.new", cursor:"cursor.com", replit:"replit.com", base44:"base44.com", v0:"v0.dev", windsurf:"windsurf.com", framer:"framer.com", notion:"notion.so", webflow:"webflow.com", bubble:"bubble.io", canva:"canva.com", figma:"figma.com"};
 const domCache = {};
@@ -520,6 +576,50 @@ const appLogo = (a, cls) => `<span class="alogo ${cls||""}"><img src="https://ww
 function platPills(pc){
   const keys = Object.keys(PLAT).filter(p=>pc[p]);
   return `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all" aria-pressed="${!S.plats.size}"><span class="ck"></span>All networks</button>`].concat(keys.map(p=>{ const on = S.plats.has(p); return `<button class="pill chk ${on?"sel":""}" data-plat="${p}" aria-pressed="${on}"><span class="ck"></span>${logo(p,"lg")}${PLAT[p].n}<span class="c">${pc[p]}</span></button>`; })).join("")}</div>`;
+}
+
+
+/* ---------- My market : résultats de l'onboarding, gratuit vs Pro ---------- */
+const MTYPE = { direct:"Direct", audience:"Same audience", alternative:"Alternative" };
+const MSIG = { link:"Link", code:"Promo code", tutorial:"Tutorial", paid:"Sponsored", compare:"Comparison" };
+const isPro = () => (LS.get("radar_user", null) || {}).plan === "pro";
+const FREE_COMPS = 5, FREE_LOCK_TOP = 2;
+const mfav = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
+const lockCta = (t, s) => `<div class="lockcta"><b>${t}</b>${s ? `<span>${s}</span>` : ""}<button class="btn dark" data-upgrade>Unlock with Pro</button></div>`;
+function viewMarket(){
+  const O = LS.get("radar_onboard", null); if(!O){ S.tab = "feed"; return render(); }
+  const p = Object.assign({}, O.product || {}), cs = O.competitors || [], spy = (O.spy || []).filter(r => r && r.competitor), pro = isPro();
+  p.name = p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product";
+  const knows = p.tagline || (p.icp||[]).length || (p.value||[]).length;
+  const allPosts = spy.flatMap(r => r.posts || []), withSig = allPosts.filter(x => x.signals.some(s => s === "link" || s === "code")).length;
+  const shown = pro ? cs : cs.slice(0, FREE_COMPS), hid = pro ? [] : cs.slice(FREE_COMPS);
+  const row = c => `<div class="cr"><span class="fv"><img src="${mfav(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span>
+    <div><div><b>${esc(c.name)}</b><span class="dm">${esc(c.domain)}</span><span class="ty">${MTYPE[c.type]||""}</span></div><div class="why">${esc(c.why)}</div></div>
+    <div class="ov"><b class="n">${c.overlap}%</b><small>overlap</small><div class="m"><i style="width:${c.overlap}%"></i></div></div></div>`;
+  const card = (x, lock) => { const inner = `<div class="th"><img src="${esc(x.thumb)}" alt="" loading="lazy"><em>${fmt(x.views)} views</em></div><div class="tx"><div class="tt">${esc(x.title)}</div><div class="ch">${esc(x.channel)}</div>${x.signals.length ? `<div class="sg">${x.signals.map(s => `<span>${MSIG[s]||s}</span>`).join("")}</div>` : ""}</div>`;
+    return lock ? `<div class="yc locked"><span class="ribbon">Top performer</span><div class="blurme">${inner}</div>${lockCta("One of their best", "The post sending them the most users")}</div>` : `<a class="yc" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>`; };
+  $("view").innerHTML = `<div class="mk">
+    <div class="mkhead"><img class="f" src="${mfav(p.domain)}" alt=""><div><h1>${p.domain ? esc(p.name) + "'s market" : "Your market"}</h1><p class="lead">${cs.length} competitors · ${allPosts.length} posts spied · ${withSig} with a link or code${O.at ? " · scanned " + new Date(O.at).toLocaleDateString() : ""}</p></div><span class="plan ${pro ? "pro" : ""} ml">${pro ? "Pro" : "Free plan"}</span></div>
+    <div class="mkgrid">
+      <div class="sticky">
+        ${knows ? `<div class="panel"><h2>What Lemonspy understood</h2><p class="sub">${esc(p.tagline || "")}</p>
+          ${(p.icp||[]).length ? `<h4>Built for</h4><div class="chipsm">${p.icp.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+          ${(p.value||[]).length ? `<h4>What you promise</h4><ul class="dots">${p.value.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${p.category ? `<h4>Category</h4><div class="chipsm"><span>${esc(p.category)}</span></div>` : ""}</div>` : ""}
+        ${pro ? `<div class="upsell"><b>Go deeper</b><p>Scan competitors on TikTok, Instagram, X and Meta ads.</p><a class="btn" href="../start/#results">Run a full scan</a></div>`
+              : `<div class="upsell"><b>You're seeing the light scan</b><p>Pro unlocks every competitor, their best posts, TikTok, Instagram, X and Meta ads, and weekly alerts.</p><button class="btn" data-upgrade>Unlock with Pro</button></div>`}
+      </div>
+      <div>
+        <div class="panel"><h2>${cs.length} apps chasing your customers</h2><p class="sub">Same buyer, same promise or another way to get the same result. Sorted by overlap.</p>
+          <div class="crows">${shown.map(row).join("")}</div>
+          ${hid.length ? `<div class="crows locked" style="margin-top:8px"><div class="blurme crows">${hid.slice(0,3).map(row).join("")}</div>${lockCta(`+${hid.length} more competitors`, "Including niche and rising players")}</div>` : ""}</div>
+        <div class="panel" style="margin-top:16px"><h2>What sends them users</h2><p class="sub">The closest ${spy.length} competitors, YouTube only in the light scan. Ranked by traffic signals: links, codes, tutorials.</p>
+          ${spy.map(r => { const ps = r.posts || []; return `<div class="spyblk"><div class="hd"><img src="${mfav(r.competitor.domain)}" alt=""><b>${esc(r.competitor.name)}</b><small>${r.total||0} videos · ${fmt(r.views||0)} views · ${r.creators||0} creators</small></div>
+            ${ps.length ? `<div class="ygrid">${ps.map((x,i) => card(x, !pro && i < FREE_LOCK_TOP)).join("")}</div>` : `<p class="sub">Not much on YouTube for ${esc(r.competitor.name)}. The full scan checks TikTok, Instagram and X.</p>`}</div>`; }).join("") || `<p class="sub">No posts yet.</p>`}
+        </div>
+      </div>
+    </div></div>`;
+  document.querySelectorAll("[data-upgrade]").forEach(b => b.onclick = () => { location.href = "../#pricing"; });
 }
 
 /* ---------- signal feed ---------- */
@@ -994,8 +1094,9 @@ $("btnProduct").onclick = () => setProduct();
 $("runhide").onclick = () => { $("runbar").hidden = true; };
 (function(){ const u = LS.get("radar_user", null), b=$("btnUser");
   if(!u){ b.textContent="→"; b.title="Log in"; b.onclick=()=>location.href="../"; return; }
-  b.textContent=(u.name||u.email||"?").charAt(0).toUpperCase(); b.style.background="#0A0A0A"; b.style.color="#fff"; b.title = (u.name||u.email) + " · Pro";
-  b.onclick=()=>{ if(confirm("Logged in as "+(u.name||u.email)+" (Pro plan). Log out?")){ localStorage.removeItem("radar_user"); location.href="../"; } }; })();
+  const pl = u.plan === "pro" ? "Pro" : "Free";
+  b.textContent=(u.name||u.email||"?").charAt(0).toUpperCase(); b.style.background="#0A0A0A"; b.style.color="#fff"; b.title = (u.name||u.email) + " · " + pl;
+  b.onclick=()=>{ if(confirm("Logged in as "+(u.name||u.email)+" ("+pl+" plan). Log out?")){ localStorage.removeItem("radar_user"); location.href="../"; } }; })();
 load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>
 </body>

@@ -417,6 +417,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .crow .ovl .m{flex:1;margin:0}
 }
 @media (prefers-reduced-motion:reduce){.mascot img,.ob-sec,.crow,.spyc,.ob-end{animation:none}}
+
+/* trouvailles en direct + popup compte */
+.live{border:1px solid var(--line);border-radius:24px;padding:20px;background:linear-gradient(180deg,var(--g50),#fff 55%);animation:rise .45s ease-out both}
+.live h3{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px;font-weight:650}
+.live h3:before{content:"";width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.15);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.lnum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lnum div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lnum b{display:block;font-size:30px;letter-spacing:-.045em;line-height:1;font-weight:700}
+.lnum span{font-size:12.5px;color:var(--mute)}
+.lnum div.bump b{color:var(--g700)}
+.lrow{margin-top:16px}
+.lrow small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:8px;font-weight:550}
+.lfav{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.lfav span{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(70,52,0,.4);display:grid;place-items:center;animation:pop .4s cubic-bezier(.3,1.5,.6,1) both}
+.lfav img{width:24px;height:24px}
+.lthumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;min-height:20px}
+.lthumbs span{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--g100);position:relative;animation:pop .4s ease-out both}
+.lthumbs img{width:100%;height:100%;object-fit:cover;filter:blur(5px) saturate(1.1);transform:scale(1.15)}
+.lthumbs span.sig:after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--g600);box-shadow:0 0 0 3px rgba(255,212,0,.35)}
+.gate{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gate.on{display:flex}
+.gcard{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 40px 90px -30px rgba(70,52,0,.45);animation:rise .4s ease-out both}
+.gfav{display:flex;margin-bottom:16px}
+.gfav span{width:38px;height:38px;border-radius:11px;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line);display:grid;place-items:center;margin-left:-8px}
+.gfav span:first-child{margin-left:0}
+.gfav img{width:22px;height:22px}
+.gfav em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute);margin-left:8px;align-self:center}
+.gcard h3{font-size:25px;letter-spacing:-.035em;line-height:1.15;margin:0 0 8px}
+.gcard p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.gcard label{display:block;font-size:13.5px;font-weight:550;margin:10px 0 0}
+.gcard input{width:100%;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:0;font-size:15px}
+.gcard input:focus{border-color:var(--g500);box-shadow:0 0 0 3px rgba(255,212,0,.25)}
+.gcard .btn{width:100%;margin-top:14px}
+.gcard .fine{font-size:12.5px;color:var(--soft);text-align:center;margin:12px 0 0}
+.gcard .live-mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:0 0 14px}
+.gcard .live-mini:before{content:"";width:7px;height:7px;border-radius:50%;background:#16A34A;animation:blink 1.4s infinite}
+@media (max-width:900px){.lnum{grid-template-columns:repeat(2,1fr)}.lthumbs{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -556,13 +594,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <span class="ob-kick">Light scan · free</span>
       <h2 id="obT"></h2>
       <ol class="ob-steps" id="obSteps"></ol>
-      <div id="obProduct"></div>
-      <div id="obComps"></div>
-      <div id="obSpy"></div>
+      <div id="obLive"></div>
       <div id="obEnd"></div>
     </div>
   </div>
 </div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="gcard" id="gCard"></div></div>
 
 <!-- aperçu -->
 <div class="res" id="res" role="dialog" aria-modal="true" aria-labelledby="reT">
@@ -798,7 +836,7 @@ function runScan(input){
   lastApp = dom || "your product";
   $("ob").classList.add("on"); $("ob").scrollTop = 0; mascot(true);
   $("obT").textContent = url ? `Spying on ${dom}'s market` : "Spying on your market";
-  ["obProduct","obComps","obSpy","obEnd"].forEach(k => $(k).innerHTML = "");
+  ["obLive","obEnd"].forEach(k => $(k).innerHTML = ""); liveBox(); $("gate").classList.remove("on");
   steps([url ? `Reading ${esc(dom)}` : "Reading your description", "Working out who you sell to and what you promise", "Finding apps chasing the same customers", "Spying on the 3 closest", "Ranking the posts that send them users"]);
   stepAt(0, "run"); say(url ? `Reading <b>${esc(dom)}</b>…` : "Reading your description…");
   const t1 = setTimeout(() => { if(id !== OB) return; stepAt(0, "ok"); stepAt(1, "run"); say("Figuring out who you sell to…"); }, 2600);
@@ -807,12 +845,12 @@ function runScan(input){
     .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
       if(!d.ok || !(d.competitors||[]).length) throw new Error("empty");
-      OBR = d; d.note = url ? "" : input;
+      OBR = d; d.note = url ? "" : input; d.input = input;
       try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
-      stepAt(0, "ok"); stepAt(1, "ok"); renderProduct(d.product);
-      stepAt(2, "run"); say(`Found <b>${d.competitors.length}</b> apps after the same customers.`);
-      renderComps(true);
-      setTimeout(() => { if(id !== OB) return; stepAt(2, "ok", d.competitors.length + " found"); spy(id); }, 400 + Math.min(d.competitors.length, 8) * 170);
+      stepAt(0, "ok"); stepAt(1, "ok"); stepAt(2, "run"); say(`Found <b>${d.competitors.length}</b> apps after the same customers.`);
+      const dur = popComps(id);
+      setTimeout(() => { if(id !== OB) return; stepAt(2, "ok", d.competitors.length + " found"); spy(id); }, dur + 200);
+      setTimeout(() => { if(id === OB && !user()) gate(); }, dur + 1800);
     })
     .catch(() => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
       [...$("obSteps").children].forEach(li => li.className = "");
@@ -820,54 +858,71 @@ function runScan(input){
       $("obEnd").innerHTML = `<p class="ob-err">We couldn't read that one. Try your website (like yourapp.com) or one sentence about what you sell and who it's for.</p><button class="btn primary lg" type="button" id="obRetry">Try again</button>`;
       $("obRetry").onclick = closeOb; });
 }
-function renderProduct(p){
-  const own = p.domain ? p.domain : "From your description";
-  $("obProduct").innerHTML = `<section class="ob-sec"><h3>What Lemonspy understood</h3><p class="hint">This is what it uses to find who you're up against.</p>
-    <div class="pcard"><div class="hd"><img src="${favi(p.domain)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(own)}${p.category ? " · " + esc(p.category) : ""}</small></div></div>
-    <div><h4>Built for</h4><div class="chips">${(p.icp||[]).map(x => `<span>${esc(x)}</span>`).join("")}</div>${p.tagline ? `<h4>Offer</h4><ul><li>${esc(p.tagline)}</li></ul>` : ""}</div>
-    <div><h4>What you promise</h4><ul>${(p.value||[]).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></section>`;
+/* trouvailles en direct (on montre que ça trouve, sans tout dévoiler) */
+const L = { comp:0, posts:0, sig:0, cr:0 };
+function liveBox(){
+  $("obLive").innerHTML = `<section class="live"><h3>Found so far</h3>
+    <div class="lnum">${[["comp","apps after your customers"],["posts","posts spied"],["sig","with a link or code"],["cr","creators pushing them"]].map(([k,t]) => `<div id="ln-${k}"><b class="n">0</b><span>${t}</span></div>`).join("")}</div>
+    <div class="lrow"><small>Competitors</small><div class="lfav" id="lfav"></div></div>
+    <div class="lrow"><small>Posts sending them users</small><div class="lthumbs" id="lthumbs"></div></div></section>`;
+  Object.keys(L).forEach(k => L[k] = 0);
+}
+function bump(k, to){ const el = $("ln-" + k); if(!el) return; const from = L[k]; L[k] = to; const b = el.querySelector("b"), t0 = performance.now();
+  el.classList.add("bump"); const tick = now => { const q = Math.min(1, (now - t0) / 700); b.textContent = Math.round(from + (to - from) * q); if(q < 1) requestAnimationFrame(tick); else setTimeout(() => el.classList.remove("bump"), 300); }; requestAnimationFrame(tick); }
+function renderProduct(){}
+function popComps(id){
+  const cs = OBR.competitors; cs.forEach((c,i) => setTimeout(() => { if(id !== OB) return;
+    $("lfav").insertAdjacentHTML("beforeend", `<span title=""><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); bump("comp", i + 1); }, i * 160));
+  return cs.length * 160;
 }
 function spyList(){ const c = OBR.competitors; const d = c.filter(x => x.type === "direct"); return (d.length >= 3 ? d : c).slice(0, 3); }
-function renderComps(first){
-  const cs = OBR.competitors, spyD = new Set(spyList().map(c => c.domain));
-  const cnt = t => cs.filter(c => t === "all" || c.type === t).length;
-  const list = cs.filter(c => obFilt === "all" || c.type === obFilt), shown = obAll ? list : list.slice(0, 8);
-  $("obComps").innerHTML = `<section class="ob-sec"><h3>${cs.length} apps are chasing the same customers</h3><p class="hint">Same buyer, same promise or another way to get the same result. Sorted by how much they overlap with you.</p>
-    <div class="vtabs">${["all","direct","audience","alternative"].filter(t => t === "all" || cnt(t)).map(t => `<button type="button" data-of="${t}" class="${obFilt===t?"on":""}">${t==="all"?"All":TYPEL[t]}<span>${cnt(t)}</span></button>`).join("")}</div>
-    <div class="clist">${shown.map((c,i) => `<div class="crow ${spyD.has(c.domain)?"spy":""}" style="animation-delay:${first ? i*.17 : 0}s">
-      <span class="fv"><img src="${favi(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span>
-      <div><div class="l1"><b>${esc(c.name)}</b><span class="dm">${esc(c.domain)}</span><span class="tag">${TYPEL[c.type]}</span>${spyD.has(c.domain) ? `<span class="tag spy">Spied</span>` : ""}</div><div class="why">${esc(c.why)}</div></div>
-      <div class="ovl"><b class="n">${c.overlap}%</b><small>overlap</small><div class="m"><i style="width:${c.overlap}%"></i></div></div></div>`).join("")}</div>
-    ${list.length > 8 && !obAll ? `<button class="more" type="button" id="obMore">Show ${list.length - 8} more</button>` : ""}</section>`;
-  $("obComps").querySelectorAll("[data-of]").forEach(b => b.onclick = () => { obFilt = b.dataset.of; renderComps(false); });
-  if($("obMore")) $("obMore").onclick = () => { obAll = true; renderComps(false); };
-}
 async function spy(id){
   const targets = spyList(), hint = OBR.product.category || "";
   stepAt(3, "run"); say(`Spying on <b>${esc(targets.map(c => c.name).join(", "))}</b>…`);
-  $("obSpy").innerHTML = `<section class="ob-sec"><h3>What sends them users</h3><p class="hint">Light scan: YouTube only, a few posts each. The full scan reads TikTok, Instagram, X and Meta ads for every competitor.</p>${targets.map((c,i) => `<div class="spyc" id="spy${i}"><div class="hd"><span class="fv"><img src="${favi(c.domain)}" alt=""></span><div><b>${esc(c.name)}</b><small>${esc(c.domain)}</small></div></div><div class="wait">Looking for videos about ${esc(c.name)}…</div></div>`).join("")}</section>`;
-  const res = await Promise.all(targets.map((c,i) => fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) })
+  let cr = 0;
+  const res = await Promise.all(targets.map(c => fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) })
     .then(r => r.json()).catch(() => ({ posts:[] }))
-    .then(r => { if(id === OB) renderSpy(i, c, r); return r; })));
+    .then(r => { if(id !== OB) return r; r.competitor = c;
+      (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; const t = $("lthumbs"); if(!t) return;
+        t.insertAdjacentHTML("beforeend", `<span class="${p.signals.some(s => s==="link"||s==="code") ? "sig" : ""}"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer"></span>`);
+        bump("posts", L.posts + 1); if(p.signals.some(s => s==="link"||s==="code")) bump("sig", L.sig + 1); }, j * 260));
+      cr += r.creators || 0; setTimeout(() => { if(id === OB) bump("cr", cr); }, 600);
+      return r; })));
   if(id !== OB) return;
-  stepAt(3, "ok"); stepAt(4, "run"); say("Sorting the posts that actually send traffic…");
-  const posts = res.flatMap(r => r.posts || []), withSig = posts.filter(p => p.signals.some(s => s === "link" || s === "code")).length;
   OBR.spy = res; try{ localStorage.setItem("radar_onboard", JSON.stringify(OBR)); }catch(e){}
-  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); say("Done. Here's your market."); end(posts.length, withSig, res.reduce((s,r) => s + (r.creators||0), 0)); }, 900);
+  setTimeout(() => { if(id !== OB) return; stepAt(3, "ok"); stepAt(4, "run"); say("Ranking the posts that actually send traffic…"); }, 1700);
+  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); say("Done. Your market is ready."); OBR.done = true; end(); }, 3000);
 }
-function renderSpy(i, c, r){
-  const el = $("spy" + i); if(!el) return; const ps = r.posts || [];
-  el.querySelector(".hd small").textContent = ps.length ? `${r.total} videos · ${fmt(r.views)} views · ${r.creators} creators` : c.domain;
-  el.querySelector(".wait").outerHTML = ps.length ? `<div class="vgrid">${ps.slice(0,6).map(p => `<a class="vid" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="th"><img src="${esc(p.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><em>${fmt(p.views)} views</em></div><div class="tx"><div class="tt">${esc(p.title)}</div><div class="ch">${esc(p.channel)}${p.official ? " · official" : ""}</div>${p.signals.length ? `<div class="sg">${p.signals.map(s => `<span>${SIGL[s]||s}</span>`).join("")}</div>` : ""}</div></a>`).join("")}</div>` : `<p class="hint" style="margin:0">Not much on YouTube for ${esc(c.name)}. The full scan checks TikTok, Instagram and X.</p>`;
-}
-function end(n, sig, cr){
+function end(){
   const u = user();
-  $("obEnd").innerHTML = `<div class="ob-end"><div class="st"><div><b class="n">${OBR.competitors.length}</b><span>competitors found</span></div><div><b class="n">${n}</b><span>posts spied</span></div><div><b class="n">${sig}</b><span>with a link or code</span></div><div><b class="n">${cr}</b><span>creators</span></div></div>
-    <p>This was the light scan: 3 competitors, YouTube only. The full scan follows every competitor on TikTok, Instagram, X, YouTube and Meta ads, and keeps watching.</p>
-    <button class="btn green lg" type="button" id="obGo">${u ? "Pick competitors for the full scan" : "Unlock the full scan, free"}</button></div>`;
-  $("obGo").onclick = () => { if(user()){ location.href = "start/#results"; return; } pendingApp = "__onboard"; signupMode(false); open("ovSignup"); };
+  $("obEnd").innerHTML = `<div class="ob-end"><p style="color:#fff;font-size:20px;font-weight:650;margin:0 0 6px">Your market is ready.</p>
+    <p>${OBR.competitors.length} competitors, ${L.posts} posts and ${L.cr} creators. The best ones are waiting in your dashboard.</p>
+    <button class="btn green lg" type="button" id="obGo">${u ? "See my results" : "Create my free account to see them"}</button></div>`;
+  $("obGo").onclick = () => user() ? toResults() : gate();
+  if(u && OBR.joined) setTimeout(() => { if($("ob").classList.contains("on")) toResults(); }, 1600);
 }
-function closeOb(){ OB++; $("ob").classList.remove("on"); mascot(false); lock(false); }
+const toResults = () => { location.href = "app/?from=onboard"; };
+
+/* popup : créer son compte pour continuer gratuitement */
+function gate(){
+  if(user()) return; const cs = OBR.competitors, n = cs.length, pn = OBR.product.name ? OBR.product.name.charAt(0).toUpperCase() + OBR.product.name.slice(1) : "";
+  $("gCard").innerHTML = `<div class="gfav">${cs.slice(0,5).map(c => `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`).join("")}${n > 5 ? `<em>+${n - 5}</em>` : ""}</div>
+    <p class="live-mini">${OBR.done ? "Your scan is done" : "Still scanning in the background"}</p>
+    <h3 id="gT">We found ${n} apps chasing ${OBR.product.domain && pn ? esc(pn) + "'s" : "your"} customers.</h3>
+    <p>Create your free account to see who they are and the posts sending them users. We'll email you the report too.</p>
+    <form id="gForm" autocomplete="on"><label>First name<input name="fn" required autocomplete="given-name"></label>
+    <label>Work email<input name="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+    <button class="btn primary lg" type="submit">Continue for free</button></form>
+    <p class="fine">Free forever plan. No credit card.</p>`;
+  $("gate").classList.add("on"); setTimeout(() => $("gForm").fn.focus(), 60);
+  $("gForm").onsubmit = e => { e.preventDefault(); const f = e.target, name = f.fn.value.trim(), email = f.em.value.trim();
+    localStorage.setItem("radar_user", JSON.stringify({ name, email, plan:"free" })); OBR.joined = true;
+    fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" }) }).catch(() => {});
+    $("gCard").innerHTML = `<h3 id="gT">You're in, ${esc(name)}.</h3><p>${OBR.done ? "Opening your results…" : "Finishing your scan. Your results open as soon as it's done."}</p>`;
+    if(OBR.done) setTimeout(toResults, 900); else setTimeout(() => $("gate").classList.remove("on"), 1500);
+    if($("obGo")) $("obGo").textContent = "See my results"; };
+}
+function closeOb(){ OB++; $("ob").classList.remove("on"); $("gate").classList.remove("on"); mascot(false); lock(false); }
 $("obClose").onclick = closeOb; $("obHome").onclick = e => { e.preventDefault(); closeOb(); };
 function closeRes(){ $("res").classList.remove("on"); lock(false); }
 $("resClose").onclick = closeRes;
