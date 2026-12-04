@@ -65,14 +65,41 @@ h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:700}
 .vr{width:1px;height:24px;background:var(--line);margin:0 4px}
 .field{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:550}
 .field.search{min-width:200px;font-weight:400}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s;text-align:left}
+.apphead{display:flex;align-items:center;gap:16px;margin:4px 0 0}
+.alogo{width:24px;height:24px;border-radius:7px;background:#fff;display:inline-grid;place-items:center;overflow:hidden;flex:none;font-weight:700;font-size:12px;color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.alogo img{width:100%;height:100%;object-fit:cover}
+.alogo.big{width:64px;height:64px;border-radius:18px;font-size:26px;box-shadow:0 1px 2px rgba(11,26,18,.14),0 6px 0 -2px rgba(11,26,18,.08),0 16px 26px -12px rgba(11,26,18,.35);position:relative}
+.alogo.big:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(11,26,18,.06)}
+.appname{font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1.05}
+.appmeta{color:var(--mute);font-size:14px;margin-top:3px}
+.kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin:18px 0 4px}
+.kpi.hero{background:linear-gradient(160deg,#F0FDF4,#fff 70%);border-color:var(--g200)}
+.kt{display:flex;align-items:center;gap:10px}
+.ki{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px var(--c2)}
+.kl{font-size:13px;font-weight:650;color:var(--mute)}
+.kb{display:block;font-size:30px;line-height:1.05;letter-spacing:-.04em;font-weight:750;margin-top:12px}
+.kb small{font-size:16px;color:var(--soft);font-weight:600;letter-spacing:0}
+.kpi.hero .kb{font-size:24px;letter-spacing:-.03em}
+.ks{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.pill.chk .ck{width:15px;height:15px;border-radius:4px;border:1.5px solid #C6D2CB;display:grid;place-items:center;font-size:10px;font-weight:800;line-height:1;flex:none}
+.pill.chk.sel{border-color:var(--ink);background:#fff;color:var(--ink)}
+.pill.chk.sel .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:20px}
+.divider{background:var(--line)}
+.colh{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:14px}
+.colh b{margin-left:4px}
+.colh span{color:var(--soft)}
+.feed.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card.yt .thumb{aspect-ratio:16/9}
+.card.yt .thumb:after{background:linear-gradient(180deg,rgba(4,16,10,.35) 0%,transparent 30%,transparent 50%,rgba(4,16,10,.85) 100%)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:block;cursor:pointer;transition:border-color .2s,box-shadow .2s;text-align:left}
+.kpi:hover{box-shadow:0 12px 30px -20px rgba(15,61,36,.4)}
 .kpi:hover{border-color:#C6D2CB}
 .kpi .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--bgc);color:var(--fg)}
 .kpi b{display:block;font-size:28px;line-height:1.05;letter-spacing:-.04em;font-weight:700}
 .kpi b small{font-size:15px;color:var(--soft);font-weight:600;letter-spacing:0}
 .kpi span.l{color:var(--mute);font-size:13px;display:block;margin-top:2px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
 .side{position:sticky;top:180px;display:grid;gap:14px;max-height:calc(100vh - 196px);overflow:auto;scrollbar-width:thin;padding-bottom:6px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .panel h3{margin:0;font-size:15px;font-weight:700}
@@ -208,15 +235,19 @@ dialog::backdrop{background:rgba(6,20,12,.5);backdrop-filter:blur(4px)}
 .checks label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:500;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:90;display:none;max-width:92vw}
 .toast.on{display:block}
-@media (max-width:1180px){ .split{grid-template-columns:1fr} .side{position:static;max-height:none;grid-template-columns:repeat(2,1fr)} .crow{grid-template-columns:minmax(200px,1fr) repeat(2,auto) auto} .crow .hm{display:none} .crow .strip{grid-column:1/-1} }
+@media (max-width:1180px){ .kpis{grid-template-columns:1.3fr 1fr 1fr 1fr} .split{grid-template-columns:1fr} .side{position:static;max-height:none;grid-template-columns:repeat(2,1fr)} .crow{grid-template-columns:minmax(200px,1fr) repeat(2,auto) auto} .crow .hm{display:none} .crow .strip{grid-column:1/-1} }
 @media (max-width:820px){
   .topin{flex-wrap:wrap;height:auto;padding:10px 0;gap:8px}
   .apps{order:3;width:100%}
   .filters{position:static}
   .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
-  .kpi{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
-  .kpi b{font-size:24px}
-  .kpi .ic{width:34px;height:34px;border-radius:10px}
+  .kpi.hero{grid-column:1/-1}
+  .cols{grid-template-columns:1fr}
+  .divider{height:1px}
+  .appname{font-size:24px}
+  .alogo.big{width:52px;height:52px}
+  .kpi{padding:14px}
+  .kb{font-size:24px}
   .filters .pills{flex-wrap:nowrap;overflow:auto;width:100%;scrollbar-width:none}
   .vr{display:none}
   .filters .field{flex:1;min-width:0}
@@ -283,8 +314,14 @@ const HOOKS = {
 };
 const KNOWN = ["Lovable","Bolt","Cursor","Replit","v0","Windsurf","Framer","Webflow","Bubble","Notion","ChatGPT","Claude","Gemini","Perplexity","Copilot","Supabase","Firebase","n8n","Make.com","Zapier","Figma","Canva","Base44","Glide","Softr","FlutterFlow","Wix","Shopify","Midjourney","Devin","Emergent","Rork","Trae","Kiro","Codex","Claude Code","Vercel","Netlify","Stripe","Airtable","Adalo","Hostinger","Squarespace","WordPress","CapCut","Descript","Runway","HeyGen","ElevenLabs","Gamma","Manus","Genspark","Tempo Labs","Dyad","Bolt.new","Lindy","Relevance AI","Gumloop","Spline","Uizard","Readdy","Macaly","Blink.new","Vibecode","a0.dev"];
 const ALIAS = {"bolt.new":"Bolt"};
+const ICONS = {
+  angle:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>',
+  bolt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 4.8 13.2c-.3.4 0 .9.5.9H11l-1.2 7.4c-.1.6.6.9 1 .4l8.6-11.1c.3-.4 0-.9-.5-.9H13.3l1.2-7.4c.1-.6-.6-.9-1-.5z"/></svg>',
+  people:'<svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 19.4C3.4 15.9 5.9 14 9 14s5.6 1.9 6.4 5.4c.1.5-.3.9-.8.9H3.4c-.5 0-.9-.4-.8-.9z"/><circle cx="17.3" cy="9" r="2.7" opacity=".75"/><path d="M16.6 14.3c2.6.1 4.3 1.8 4.9 4.4.1.5-.3.9-.8.9h-3.4c-.2-2-.6-3.8-.7-5.3z" opacity=".75"/></svg>',
+  link:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+};
 const PERIODS = [["7","7d"],["30","30d"],["90","90d"],["365","1y"],["all","All"]];
-const S = { data:null, app:null, tab:"feed", period:"all", plat:"all", sig:"all", angle:"all", sort:"signal", q:"", shown:36, rel:"all", csort:"mentions", cmp:null };
+const S = { data:null, app:null, tab:"feed", period:"all", plats:new Set(), sig:"all", angle:"all", sort:"signal", q:"", shown:36, rel:"all", csort:"mentions", cmp:null };
 const LS = { get:(k,d)=>{ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }, set:(k,v)=>localStorage.setItem(k, JSON.stringify(v)) };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -385,7 +422,7 @@ async function load(keep){
   render();
 }
 function chrome(){
-  $("apps").innerHTML = S.apps.map(a => `<button data-app="${esc(a)}" class="${a===S.app?"on":""}">${avatar(a)}${esc(a)} <span class="c">${all(a).filter(r=>r.platform!=="meta_ads").length}</span></button>`).join("");
+  $("apps").innerHTML = S.apps.map(a => `<button data-app="${esc(a)}" class="${a===S.app?"on":""}">${appLogo(a)}${esc(a)} <span class="c">${all(a).filter(r=>r.platform!=="meta_ads").length}</span></button>`).join("");
   $("period").innerHTML = PERIODS.map(([k,n]) => `<button data-period="${k}" class="${S.period===k?"on":""}">${n}</button>`).join("");
   const saved = LS.get("radar_saved",[]).length + LS.get("radar_contacts",[]).length;
   const T = [["feed","Signal feed"],["creators","Creators & partners",creators().length],["angles","Angles & hooks"],["compare","Compare"],["ads","Ads",ads().length],["saved","Saved",saved]];
@@ -394,11 +431,28 @@ function chrome(){
 }
 function render(){ chrome(); ({feed:viewFeed, creators:viewCreators, angles:viewAngles, compare:viewCompare, ads:viewAds, saved:viewSaved})[S.tab](); }
 
+const DOMAINS = {lovable:"lovable.dev", bolt:"bolt.new", cursor:"cursor.com", replit:"replit.com", base44:"base44.com", v0:"v0.dev", windsurf:"windsurf.com", framer:"framer.com", notion:"notion.so", webflow:"webflow.com", bubble:"bubble.io", canva:"canva.com", figma:"figma.com"};
+const domCache = {};
+function appDomain(a){
+  if(domCache[a]) return domCache[a];
+  const k = String(a).toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(DOMAINS[k]) return domCache[a] = DOMAINS[k];
+  const cnt = {}, re = new RegExp("\\b" + k + "\\.(dev|new|com|ai|app|so|io|co)\\b", "g");
+  all(a).forEach(r => ((r.text||"").toLowerCase().match(re) || []).forEach(m => cnt[m] = (cnt[m]||0) + 1));
+  const best = Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
+  return domCache[a] = best ? best[0] : k + ".com";
+}
+const appLogo = (a, cls) => `<span class="alogo ${cls||""}"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(appDomain(a))}&sz=128" alt="" onerror="this.parentNode.textContent='${esc(String(a).charAt(0).toUpperCase())}'"></span>`;
+function platPills(pc){
+  const keys = Object.keys(PLAT).filter(p=>pc[p]);
+  return `<div class="pills">${[`<button class="pill ${!S.plats.size?"on":""}" data-plat="all">All networks</button>`].concat(keys.map(p=>{ const on = S.plats.has(p); return `<button class="pill chk ${on?"sel":""}" data-plat="${p}" aria-pressed="${on}"><span class="ck">${on?"✓":""}</span>${logo(p,"lg")}${PLAT[p].n} <span class="c">${pc[p]}</span></button>`; })).join("")}</div>`;
+}
+
 /* ---------- signal feed ---------- */
 function filtered(skip){
   const q = S.q.toLowerCase();
   return posts().filter(r =>
-    (skip==="plat" || S.plat==="all" || r.platform===S.plat) &&
+    (skip==="plat" || !S.plats.size || S.plats.has(r.platform)) &&
     (skip==="sig" || (!r.is_official && (S.sig==="all" || r._tags.includes(S.sig)))) &&
     (S.angle==="all" || r._angle===S.angle) &&
     (!q || (r.text||"").toLowerCase().includes(q) || (r.author_name||"").toLowerCase().includes(q)));
@@ -417,17 +471,18 @@ function viewFeed(){
   const aCount = {}; np.forEach(r => aCount[r._angle] = (aCount[r._angle]||0) + 1);
   const dom = Object.entries(aCount).filter(([k])=>k!=="demo").sort((a,b)=>b[1]-a[1])[0] || Object.entries(aCount)[0];
   const per = PERIODS.find(p=>p[0]===S.period)[1];
+  const angLift = dom ? (()=>{ const v = np.filter(r=>r._angle===dom[0]).map(r=>r.views||0).filter(Boolean); const md = median(np.map(r=>r.views||0).filter(Boolean))||1; return median(v)/md; })() : 0;
+  const tvAll = np.reduce((s,r)=>s+(r.views||0),0);
   $("view").innerHTML = `
-    <h1>What's sending users to ${esc(S.app)}</h1>
-    <p class="lead">${np.length} non-brand posts${S.period!=="all"?` in the last ${per}`:""}, ranked by traffic signals: links and codes, tutorials, comparisons, recurring creators and outliers. Signals of intent, not measured clicks.</p>
+    <div class="apphead">${appLogo(S.app,"big")}<div><div class="appname">${esc(S.app)}</div><div class="appmeta">${np.length} posts · ${fmt(tvAll)} views · ${C.length} creators${S.period!=="all"?` · last ${per}`:""}</div></div></div>
     <div class="kpis">
-      <button class="kpi" data-kpi="high"><span class="ic" style="--bgc:#DCFCE7;--fg:#15803D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b class="n">${high.length} <small>/ ${np.length}</small></b><span class="l">high-signal posts</span></div></button>
-      <button class="kpi" data-kpi="creators"><span class="ic" style="--bgc:#E0E7FF;--fg:#4F46E5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.6c2.4.2 4 1.8 4.6 4.4"/></svg></span><div><b class="n">${C.length}</b><span class="l">active creators, ${recur.length} recurring</span></div></button>
-      <button class="kpi" data-kpi="aff"><span class="ic" style="--bgc:#FEF3C7;--fg:#B45309"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><b class="n">${links.length}</b><span class="l">links, codes and affiliate offers</span></div></button>
-      <button class="kpi" data-kpi="angle" data-kangle="${dom?dom[0]:""}"><span class="ic" style="--bgc:#FCE7F3;--fg:#BE185D;font-size:20px">${dom?ANGLE[dom[0]].em:"–"}</span><div><b style="font-size:19px;letter-spacing:-.02em">${dom?esc(ANGLE[dom[0]].n):"–"}</b><span class="l">dominant angle${dom?`, ${pct(dom[1],np.length)}% of posts`:""}</span></div></button>
+      <button class="kpi hero" data-kpi="angle" data-kangle="${dom?dom[0]:""}"><div class="kt"><span class="ki" style="--c1:#34D399;--c2:#059669">${ICONS.angle}</span><span class="kl">Dominant angle</span></div><b class="kb">${dom?ANGLE[dom[0]].em+" "+esc(ANGLE[dom[0]].n):"–"}</b><span class="ks">${dom?`${pct(dom[1],np.length)}% of posts · ${fx(angLift)} median views`:""}</span></button>
+      <button class="kpi" data-kpi="high"><div class="kt"><span class="ki" style="--c1:#FBBF24;--c2:#EA580C">${ICONS.bolt}</span><span class="kl">High-signal posts</span></div><b class="kb n">${high.length}<small> / ${np.length}</small></b><span class="ks">${pct(high.length,np.length)}% carry 2+ traffic signals</span></button>
+      <button class="kpi" data-kpi="creators"><div class="kt"><span class="ki" style="--c1:#818CF8;--c2:#4F46E5">${ICONS.people}</span><span class="kl">Active creators</span></div><b class="kb n">${C.length}</b><span class="ks">${recur.length} recurring, ${C.filter(c=>c.paid).length} paid partners</span></button>
+      <button class="kpi" data-kpi="aff"><div class="kt"><span class="ki" style="--c1:#F472B6;--c2:#DB2777">${ICONS.link}</span><span class="kl">Links & codes</span></div><b class="kb n">${links.length}</b><span class="ks">affiliate links, promo codes, free credits</span></button>
     </div>
     <div class="filters" id="filters">
-      <div class="pills">${[["all","All",pl.filter(r=>!r.is_official||S.sig!=="all").length]].concat(Object.keys(PLAT).filter(p=>pc[p]).map(p=>[p,PLAT[p].n,pc[p]])).map(([k,n,c])=>`<button class="pill ${S.plat===k?"on":""}" data-plat="${k}">${k!=="all"?logo(k,"lg"):""}${n} <span class="c">${c}</span></button>`).join("")}</div>
+      ${platPills(pc)}
       <span class="vr hide-m"></span>
       <div class="pills">${SIGNALS.filter(([k])=>k==="all"||sc[k]).map(([k,n])=>`<button class="pill ${S.sig===k?"on":""}" data-sig="${k}">${k!=="all"?`<span class="dot" style="--c:${TAGS[k].c}"></span>`:""}${n} <span class="c">${sc[k]||0}</span></button>`).join("")}</div>
       <span class="ml"></span>
@@ -438,7 +493,7 @@ function viewFeed(){
     <div class="split">
       <div>
         <p class="count">${list.length} post${list.length===1?"":"s"}${list.length?` · ${fmt(list.reduce((s,r)=>s+(r.views||0),0))} views`:""}${S.q||S.angle!=="all"?` · <button class="link" id="clearF">Clear filters</button>`:""}</p>
-        ${list.length ? `<div class="feed">${list.slice(0,S.shown).map(card).join("")}</div>${list.length>S.shown?`<p style="text-align:center;margin-top:24px"><button class="btn" id="more">Show ${Math.min(36,list.length-S.shown)} more</button></p>`:""}` : `<div class="empty">No posts match.${S.period!=="all"?` <button class="link" data-period="all">Show all time</button>`:""}</div>`}
+        ${list.length ? feedCols(list) : `<div class="empty">No posts match.${S.period!=="all"?` <button class="link" data-period="all">Show all time</button>`:""}</div>`}
       </div>
       <aside class="side">${sidePanel(list.length ? list : np)}</aside>
     </div>`;
@@ -447,10 +502,21 @@ function viewFeed(){
   $("q").oninput = e => { S.q = e.target.value; S.shown = 36; const pos = e.target.selectionStart; viewFeed(); const n = $("q"); n.focus(); n.setSelectionRange(pos,pos); };
   if($("clearF")) $("clearF").onclick = () => { S.q = ""; S.angle = "all"; viewFeed(); };
 }
+function feedCols(list){
+  const yt = list.filter(r=>r.platform==="youtube"), sh = list.filter(r=>r.platform!=="youtube");
+  const more = n => n > S.shown ? `<p style="text-align:center;margin-top:20px"><button class="btn" id="more">Show more</button></p>` : "";
+  if(!yt.length || !sh.length) return `<div class="feed ${yt.length?"wide":""}">${list.slice(0,S.shown).map(card).join("")}</div>${more(list.length)}`;
+  const shortNets = [...new Set(sh.map(r=>r.platform))];
+  return `<div class="cols">
+    <div><div class="colh">${shortNets.map(p=>logo(p,"lg")).join("")}<b>Short-form</b><span>${sh.length}</span></div><div class="feed">${sh.slice(0,S.shown).map(card).join("")}</div>${more(sh.length)}</div>
+    <div class="divider"></div>
+    <div><div class="colh">${logo("youtube","lg")}<b>YouTube</b><span>${yt.length}</span></div><div class="feed wide">${yt.slice(0,Math.ceil(S.shown/2)).map(card).join("")}</div>${more(yt.length*2)}</div>
+  </div>`;
+}
 function card(r){
   const [rk, rn] = relOf(r), saved = LS.get("radar_saved",[]).includes(r.url);
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null;
-  return `<article class="card">
+  return `<article class="card ${r.platform==="youtube"&&thumbFor(r)?"yt":""}">
     <div class="thumb" data-id="${r.id}">${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,400))}</div>
       <div class="tags">${r._tags.slice(0,3).map(t=>`<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>
       ${logo(r.platform,"pf")}
@@ -492,7 +558,7 @@ function viewCreators(){
   const base = creators();
   const rc = {all:base.length, partner:0, aff:0, org:0, recur:base.filter(c=>c.items.length>=3).length}; base.forEach(c => rc[rel(c)[0]]++);
   let C = base.filter(c => S.rel==="all" || (S.rel==="recur" ? c.items.length>=3 : rel(c)[0]===S.rel));
-  if(S.plat!=="all") C = C.filter(c => c.plat === S.plat);
+  if(S.plats.size) C = C.filter(c => S.plats.has(c.plat));
   const f = { mentions:(a,b)=>b.items.length-a.items.length||b.views-a.views, views:(a,b)=>b.views-a.views, avg:(a,b)=>b.avg-a.avg, outlier:(a,b)=>b.bestX-a.bestX, recent:(a,b)=>new Date(b.last||0)-new Date(a.last||0), first:(a,b)=>new Date(a.first||"2999")-new Date(b.first||"2999") }[S.csort];
   C.sort(f);
   const pc = {}; base.forEach(c => pc[c.plat]=(pc[c.plat]||0)+1);
@@ -501,7 +567,7 @@ function viewCreators(){
     <div class="filters">
       <div class="pills">${[["all","All"],["partner","Paid partners"],["aff","Affiliates"],["org","Organic"],["recur","Recurring (3+ posts)"]].map(([k,n])=>`<button class="pill ${S.rel===k?"on":""}" data-rel="${k}">${n} <span class="c">${rc[k]}</span></button>`).join("")}</div>
       <span class="vr hide-m"></span>
-      <div class="pills">${[["all","All"]].concat(Object.keys(PLAT).filter(p=>pc[p]).map(p=>[p,PLAT[p].n])).map(([k,n])=>`<button class="pill ${S.plat===k?"on":""}" data-plat="${k}">${k!=="all"?logo(k,"lg"):""}${n}</button>`).join("")}</div>
+      ${platPills(pc)}
       <span class="ml"></span>
       <select class="field" id="csort" aria-label="Sort">${[["mentions","Most posts about it"],["views","Most views"],["avg","Best average"],["outlier","Biggest outlier"],["recent","Posted most recently"],["first","Earliest adopters"]].map(([k,n])=>`<option value="${k}" ${S.csort===k?"selected":""}>${n}</option>`).join("")}</select>
       <button class="btn sm" data-tab="saved">My contact list (${contacts.length})</button>
@@ -709,7 +775,7 @@ document.addEventListener("click", ev => {
   const T = ev.target, q = s => T.closest(s); let el;
   if(el = q("[data-copy]")){ navigator.clipboard?.writeText($(el.dataset.copy).textContent); el.textContent = "Copied"; return; }
   if(el = q("[data-tab]")){ S.tab = el.dataset.tab; if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
-  if(el = q("[data-app]")){ S.app = el.dataset.app; Object.assign(S,{plat:"all",sig:"all",angle:"all",q:"",shown:36,rel:"all"}); if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
+  if(el = q("[data-app]")){ S.app = el.dataset.app; S.plats.clear(); Object.assign(S,{sig:"all",angle:"all",q:"",shown:36,rel:"all"}); if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
   if(el = q("[data-period]")){ S.period = el.dataset.period; S.shown = 36; render(); return; }
   if(el = q("[data-scanapp]")){ const ex = S.apps.find(a=>a.toLowerCase()===el.dataset.scanapp.toLowerCase()); if(ex){ S.app = ex; render(); scrollTo({top:0}); } else openScan(el.dataset.scanapp); return; }
   if(el = q("[data-save]")){ const u = el.dataset.save, s = LS.get("radar_saved",[]), on = !s.includes(u); LS.set("radar_saved", on ? s.concat(u) : s.filter(x=>x!==u)); toast(on ? "Saved" : "Removed from saved");
@@ -718,11 +784,11 @@ document.addEventListener("click", ev => {
     if($("dlg").open){ el.textContent = on ? "✓ In my list" : "+ Contact list"; chrome(); } else render(); return; }
   if(el = q("[data-gen]")){ const r = S.data.contents.find(x=>String(x.id)===el.dataset.gen); if(r) openHooks(r._angle, r); return; }
   if(el = q("[data-adapt]")){ openHooks(el.dataset.adapt, null); return; }
-  if(el = q("[data-creator]")){ const k = el.dataset.creator, c = creators().find(x=>x.k===k); Object.assign(S,{tab:"feed",plat:"all",sig:"all",angle:"all",shown:36,q:c?(c.name||""):""}); if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
+  if(el = q("[data-creator]")){ const k = el.dataset.creator, c = creators().find(x=>x.k===k); S.plats.clear(); Object.assign(S,{tab:"feed",sig:"all",angle:"all",shown:36,q:c?(c.name||""):""}); if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
   if(el = q("[data-angle]")){ Object.assign(S,{angle:el.dataset.angle, tab:"feed", sig:"all", shown:36}); render(); scrollTo({top:0}); return; }
   if(el = q("[data-kpi]")){ const k = el.dataset.kpi; if(k==="creators"){ S.tab="creators"; S.rel="recur"; } else if(k==="aff"){ S.sig="aff"; } else if(k==="high"){ S.sig="all"; S.sort="signal"; } else if(k==="angle" && el.dataset.kangle){ S.angle = el.dataset.kangle; } render(); return; }
   if(el = q("[data-id]")){ openDetail(el.dataset.id); return; }
-  if(el = q("[data-plat]")){ S.plat = el.dataset.plat; S.shown = 36; render(); return; }
+  if(el = q("[data-plat]")){ const p = el.dataset.plat; if(p==="all") S.plats.clear(); else S.plats.has(p) ? S.plats.delete(p) : S.plats.add(p); S.shown = 36; render(); return; }
   if(el = q("[data-sig]")){ S.sig = el.dataset.sig; S.shown = 36; render(); return; }
   if(el = q("[data-rel]")){ S.rel = el.dataset.rel; render(); return; }
   if(el = q("[data-cmp]")){ const a = el.dataset.cmp; S.cmp = S.cmp.includes(a) ? S.cmp.filter(x=>x!==a) : S.cmp.concat(a).slice(-5); render(); return; }
