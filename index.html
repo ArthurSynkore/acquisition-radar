@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <link rel="icon" href="assets/favicon.png">
 <link rel="canonical" href="https://lemonspy.com/">
-<meta property="og:title" content="Lemonspy · Find the creators and posts that send an app its users">
+<meta property="og:title" content="Lemonspy · Grow your SaaS/App with insights from the best">
 <meta property="og:url" content="https://lemonspy.com/">
 <meta property="og:image" content="https://lemonspy.com/assets/lemonspy.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lemonspy · Find the creators and posts that send an app its users</title>
+<title>Lemonspy · Grow your SaaS/App with insights from the best</title>
 <meta name="description" content="Type any app or SaaS. Lemonspy finds the organic posts, creators, affiliate links and tutorials that brought it users.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A0A0A; --body:#3D3B35; --mute:#6F6C63; --soft:#A9A59A; --line:#ECE9E0; --bg:#FFFFFF; --tint:#FBFAF4;
@@ -66,6 +66,20 @@ a{color:inherit;text-decoration:none}
 h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:22px auto 0;max-width:17ch}
 .sub{font-size:18px;color:var(--body);max-width:58ch;margin:20px auto 0}
 .search{position:relative;max-width:600px;margin:34px auto 0}
+.hero .search{max-width:780px;margin-top:40px}
+.hero .searchbar{padding:8px}
+.hero .searchbar input{font-size:19px;padding:16px 26px}
+.hero .searchbar .btn{padding:16px 30px;font-size:17px}
+.hl{position:relative;display:inline-block;white-space:nowrap;padding:0 .06em}
+.hl-w{position:relative;z-index:1;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;font-size:1.13em;line-height:.9}
+.hl-w i{color:var(--g700);font-style:italic;margin:0 .02em}
+.hl-mark{position:absolute;left:-4%;width:108%;bottom:.02em;height:.42em;z-index:0;overflow:visible}
+.hl-mark path{fill:none;stroke:var(--g600);stroke-width:22;stroke-linecap:round;opacity:.9;stroke-dasharray:320;stroke-dashoffset:320;animation:mark .9s .35s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes mark{to{stroke-dashoffset:0}}
+.explore{display:inline-flex;align-items:center;gap:6px;margin-top:150px;font-size:14px;font-weight:500;color:var(--mute);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s;position:relative;z-index:2}
+.explore:hover{color:var(--ink);background:rgba(10,10,8,.04)}
+.explore span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 .search:before{content:"";position:absolute;inset:-14px;border-radius:999px;background:radial-gradient(60% 120% at 50% 50%,rgba(255,212,0,.22),transparent 70%);filter:blur(16px);z-index:-1;animation:glow 6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
 .searchbar{display:flex;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(10,10,8,.04),0 16px 40px -16px rgba(230,180,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -268,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lockbox{position:relative;margin-top:-170px;padding:200px 24px 56px;background:linear-gradient(rgba(255,255,255,0),#fff 60%);text-align:center}
 .lockbox p{margin:0 auto 14px;color:var(--body);max-width:52ch;font-weight:500}
 
-@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before,.flow path,.found span,.rgrid .tile{animation:none}.flow circle{display:none}}
+@media (prefers-reduced-motion:reduce){.blob,.fl,.row,.sweep,.src.run .st,.search:before,.flow path,.hl-mark path,.explore span,.found span,.rgrid .tile{animation:none}.flow circle{display:none}}
 @media (max-width:1100px){.fl.side,.flow{display:none}.logorow{display:flex}.rgrid{grid-template-columns:repeat(4,1fr)}.rgrid .tile:nth-child(n+9){display:none}}
 @media (max-width:900px){
   .links,.hdr .login{display:none}
@@ -294,7 +308,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .tile{width:140px}
   .resin{padding-top:56px}
 }
-@media (max-width:520px){.searchbar .btn{padding:11px 16px}.proof b{font-size:34px}.pill{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.hl-mark path{stroke-dashoffset:0}}
+@media (max-width:1100px){.explore{margin-top:60px}}
+@media (max-width:520px){.searchbar .btn{padding:11px 16px}.hero .searchbar input{font-size:16px;padding:12px 14px}.hero .searchbar .btn{padding:12px 18px;font-size:15px}.hl{white-space:normal}.proof b{font-size:34px}.pill{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -321,21 +337,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="wrap center">
     <span class="pill"><b>New</b> Organic posts, creators and mentions</span>
-    <h1>Find the creators and posts that send an app its users.</h1>
-    <p class="sub">Type an app or SaaS. Lemonspy finds the TikToks, Reels, YouTube videos and tweets that drove traffic to it: affiliate links, promo codes, tutorials, and creators the brand never reposted.</p>
+    <h1>Grow your <span class="hl"><span class="hl-w">SaaS<i>/</i>App</span><svg class="hl-mark" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 140 30, 210 18 S 290 22, 294 16"/></svg></span> with insights from the best.</h1>
+    <p class="sub">Discover how successful SaaS companies acquire customers, position their products and drive growth — then put those insights to work.</p>
     <div class="search" id="heroSearch">
-      <form class="searchbar" data-search><input name="app" placeholder="App or SaaS name, e.g. Lovable" aria-label="App to analyze" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form>
+      <form class="searchbar" data-search><input name="app" placeholder="Paste your SaaS/app link or describe it" aria-label="Your SaaS or app link, or a description" autocomplete="off"><button class="btn primary lg" type="submit">Analyze</button></form>
     </div>
-    <div class="try">Try: <button type="button" class="main" data-try="Lovable">Lovable</button><button type="button" data-try="Bolt">Bolt</button><button type="button" data-try="Cursor">Cursor</button><button type="button" data-try="Framer">Framer</button></div>
-    <p class="nosignup">Free preview, no account needed.</p>
     <div class="logorow" aria-hidden="true"><div class="app" style="--src:url(assets/logos/tiktok.png)"><i></i></div><div class="app" style="--src:url(assets/logos/instagram.png)"><i></i></div><div class="app pad" style="--src:url(assets/logos/youtube.png)"><i></i></div><div class="app" style="--src:url(assets/logos/x.png)"><i></i></div><div class="app" style="--src:url(assets/logos/facebook.png)"><i></i></div></div>
   </div>
-  <div class="wallbar">
-    <div class="seg" role="tablist" aria-label="Sort content"><button class="on" data-mode="intent" role="tab" aria-selected="true">High intent</button><button data-mode="viral" role="tab" aria-selected="false">Biggest hits</button></div>
-    <span class="wallhint" id="wallhint">Posts with a link, a code or a tutorial, big or small. Hover a card to see why it counts.</span>
-  </div>
-  <div class="wall" id="wall"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div>
-  <p class="wallcap center" id="wallcap"></p>
+  <div class="center"><a class="explore" href="#how">Or explore what you can do with Lemonspy <span aria-hidden="true">↓</span></a></div>
 </section>
 
 <section class="s center" style="padding-top:70px">
@@ -549,6 +558,7 @@ function intentList(posts){
     .sort((a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)));
 }
 function renderWall(){
+  if(!$("row1")) return;
   const P = ALL.posts;
   const list = wallMode === "intent" ? intentList(P).slice(0,32) : P.filter(r => !r.is_official && thumb(r) && r.views).sort((a,b)=>b.views-a.views).slice(0,32);
   const half = Math.ceil(list.length/2);
@@ -578,6 +588,7 @@ function drawFlow(){
   svg.innerHTML = html;
 }
 addEventListener("resize", drawFlow);
+(() => { const i = document.querySelector(".hero [name=app]"), set = () => i.placeholder = innerWidth < 520 ? "Paste your link or describe it" : "Paste your SaaS/app link or describe it"; set(); addEventListener("resize", set); })();
 
 const hdr = $("hdr"); const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 8); addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
