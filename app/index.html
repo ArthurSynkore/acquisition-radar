@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lemonspy · Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -398,20 +398,68 @@ dialog.wide{width:min(1180px,96vw)}
 .am{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mute)}.am b{color:var(--ink);font-size:16px;margin-right:3px}
 .hk{margin:10px 0 0;font-size:13.5px;color:var(--body);line-height:1.4}
 @media (max-width:980px){.angs{grid-template-columns:1fr}}
+
+/* ---------- version prod ---------- */
+.pd{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;align-items:start;padding:24px 0 80px}
+.pside{position:sticky;top:84px;display:grid;gap:14px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;padding-bottom:8px}
+.pme{display:flex;gap:10px;align-items:center;padding:4px 2px}
+.pme img{width:36px;height:36px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.pme b{display:block;font-size:15.5px;letter-spacing:-.02em}.pme small{color:var(--mute);font-size:12.5px}
+.ph{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:650;margin:6px 2px 0}
+.clst{display:grid;gap:3px}
+.ci2{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 8px;border-radius:11px;border:1px solid transparent;background:none;cursor:pointer;text-align:left;width:100%}
+.ci2:hover{background:#fff;border-color:var(--line)}
+.ci2.on{background:#fff;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.ci2 .f{width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute);overflow:hidden}
+.ci2 .f img{width:16px;height:16px}
+.ci2 .nm{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci2 .nm small{display:block;font-weight:500;color:var(--soft);font-size:11.5px}
+.ci2 .v{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ci2 .v.y{color:var(--g700);font-weight:700}
+.clock{position:relative;display:grid;gap:3px}
+.clock .bl{filter:blur(5px);opacity:.7;pointer-events:none;display:grid;gap:3px}
+.clock .ov2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.clock .ov2 b{font-size:13px;background:#fff;border-radius:999px;padding:2px 10px;box-shadow:0 4px 12px -6px rgba(10,10,8,.3)}
+.minup{background:var(--ink);color:#fff;border-radius:16px;padding:14px}
+.minup b{font-size:14.5px;display:block}.minup p{color:#C9C5BA;font-size:12.5px;margin:4px 0 10px}
+.minup .btn{background:var(--g600);border-color:var(--g600);color:var(--ink);font-size:13px;padding:6px 12px}
+.phead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.phead h1{font-size:26px}
+.pf2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pill.lockd{opacity:.55;cursor:pointer}
+.pill.lockd:after{content:"Full scan";font-size:10.5px;font-weight:700;background:var(--ink);color:var(--g600);border-radius:999px;padding:0 6px;margin-left:2px}
+.achips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 16px}
+.achips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--body);cursor:pointer}
+.achips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.achips button span{opacity:.55;margin-left:3px}
+.thumb .cf{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:9px;background:#fff;z-index:2;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow:hidden}
+.thumb .cf img{width:19px;height:19px;object-fit:contain}
+.thumb .met .pl{display:flex;align-items:center;gap:7px}
+.thumb .met .pf{position:static;width:22px;height:22px;border-radius:6px;box-shadow:none}
+.card .tg2{display:flex;flex-wrap:wrap;gap:4px}
+.card.lk{position:relative}
+.card.lk>.thumb,.card.lk>.cbody{filter:blur(9px);pointer-events:none;user-select:none}
+.card.lk .lko{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px}
+.card.lk .lko i{font-style:normal;background:var(--ink);color:var(--g600);font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+.card.lk .lko b{background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;box-shadow:0 4px 14px -6px rgba(10,10,8,.3)}
+.pempty{text-align:center;padding:12vh 20px}
+.pempty h1{font-size:30px;margin-bottom:8px}
+@media (max-width:900px){.pd{grid-template-columns:1fr}.pside{position:static;max-height:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap topin">
     <a class="logo" href="../" title="Home"><img src="../assets/lemonspy.png" width="32" height="32" alt=""><span class="hide-m">Lemonspy</span></a>
-    <div class="apps" id="apps"></div>
-    <button class="btn dark" id="btnScan">+ Scan an app</button>
-    <div class="seg ml hide-m" id="period"></div>
-    <button class="btn" id="btnProduct"></button>
+    <div class="apps" id="apps" hidden></div>
+    <button class="btn dark" id="btnScan" hidden>+ Scan an app</button>
+    <div class="seg ml hide-m" id="period" hidden></div>
+    <button class="btn" id="btnProduct" hidden></button>
+    <span class="ml" id="planTag"></span>
     <button class="btn iconbtn" id="btnUser" aria-label="Account" style="font-weight:700"></button>
   </div>
   <div class="runbar" id="runbar" hidden><div class="wrap"><span class="spin"></span><span id="runtext"></span><span class="ml"></span><button class="link" id="runhide">Hide</button></div></div>
-  <div class="wrap"><nav class="tabs" id="tabs" role="tablist"></nav></div>
+  <div class="wrap" hidden><nav class="tabs" id="tabs" role="tablist"></nav></div>
 </header>
 <main class="wrap" id="view"></main>
 <dialog id="dlg"><button class="btn iconbtn close" id="dlgX" aria-label="Close">✕</button><div id="dlgBody"></div></dialog>
@@ -567,7 +615,7 @@ function chrome(){
   $("tabs").innerHTML = T.map(([k,n,c]) => `<button data-tab="${k}" class="${S.tab===k?"on":""}">${n}${c!==undefined?` <span class="c">${c}</span>`:""}</button>`).join("");
   const p = LS.get("radar_product", null); $("btnProduct").innerHTML = p?.name ? `My product: <b>${esc(p.name)}</b>` : "Set my product";
 }
-function render(){ chrome(); ({market:viewMarket, feed:viewFeed, creators:viewCreators, angles:viewAngles, compare:viewCompare, ads:viewAds, saved:viewSaved})[S.tab](); }
+function render(){ if(PROD) return prodRender(); chrome(); ({market:viewMarket, feed:viewFeed, creators:viewCreators, angles:viewAngles, compare:viewCompare, ads:viewAds, saved:viewSaved})[S.tab](); }
 
 const DOMAINS = {lovable:"lovable.dev", bolt:"bolt.new", cursor:"cursor.com", replit:"replit.com", base44:"base44.com", v0:"v0.dev", windsurf:"windsurf.com", framer:"framer.com", notion:"notion.so", webflow:"webflow.com", bubble:"bubble.io", canva:"canva.com", figma:"figma.com"};
 const domCache = {};
@@ -923,7 +971,7 @@ function openDetail(id){
   const e = r.extra||{}, isAd = r.platform==="meta_ads", [rk,rn] = isAd ? ["off","Ad"] : relOf(r), w = isAd ? [] : why(r);
   const saved = LS.get("radar_saved",[]).includes(r.url), inList = LS.get("radar_contacts",[]).includes(ckey(r));
   const wide = r.platform==="youtube" || r.platform==="x" || r.platform==="facebook" || isAd;
-  const mine = isAd ? [] : all(r.app).filter(x => x.platform!=="meta_ads" && ckey(x)===ckey(r)).sort((a,b)=>(b.views||0)-(a.views||0));
+  const mine = (isAd || PROD) ? [] : all(r.app).filter(x => x.platform!=="meta_ads" && ckey(x)===ckey(r)).sort((a,b)=>(b.views||0)-(a.views||0));
   const kv = [["Posted", fdate(r.posted_at)]];
   if(cleanHandle(r.author_handle)) kv.push(["Account", esc(cleanHandle(r.author_handle))]);
   if(r.author_followers) kv.push(["Followers", fmt(r.author_followers)]);
@@ -936,7 +984,7 @@ function openDetail(id){
     <div class="box green"><h4>Hook · ${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</h4><div class="big">“${esc(r._hook)}”</div></div>`}
     ${mine.length>1?`<button class="more-posts" data-creator="${esc(ckey(r))}"><div class="mp-top"><b class="n">${mine.length}</b><span>posts about ${esc(r.app)} by ${esc(r.author_name||"this creator")}<small>${fmt(mine.reduce((s,x)=>s+(x.views||0),0))} views in total · see them all</small></span><span class="arr">→</span></div><div class="mp-strip">${mine.slice(0,7).map(x=>`<span data-id="${x.id}" class="${x===r?"cur":""} ${x.platform==="youtube"?"w":""}">${img(x)}<i class="n">${fmt(x.views||x.likes)}</i></span>`).join("")}</div></button>`:""}
     ${w.length?`<div class="box"><h4>Why it counts</h4>This post ${w.join(", ")}.</div>`:""}
-    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${isAd?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
+    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
     <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <div class="dtext">${esc(r.text||"")}</div>
   </div></div>`;
@@ -1085,6 +1133,87 @@ function openScan(prefill){
     launch(String(fd.get("app")).trim(), extra); };
 }
 
+
+/* ================= VERSION PROD : le marché du client (résultats du scan) ================= */
+const PROD = true;
+const pfav = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
+const PRO = () => (LS.get("radar_user", null) || {}).plan === "pro";
+const SOON = ["tiktok","instagram","x","meta_ads"];
+let OBD = null; S.comp = "all"; S.pang = "all";
+function prodLoad(){
+  OBD = LS.get("radar_onboard", null);
+  const recs = [];
+  (OBD && OBD.spy || []).filter(r => r && r.competitor).forEach(r => (r.posts || []).forEach((x, i) => recs.push({
+    id:"p" + recs.length, app:r.competitor.name, platform:"youtube", url:x.url, text:(x.title || "") + (x.desc ? "\n" + x.desc : ""),
+    author_name:x.channel, author_handle:x.channel, views:x.views, likes:x.likes ?? null, comments:x.comments ?? null,
+    posted_at:x.published || null, is_official:!!x.official, is_paid:(x.signals||[]).includes("paid"), extra:{}, thumbnail:x.thumb,
+    _comp:r.competitor, _rank:i })));
+  S.data = { apps:[], contents:recs, runs:[] }; enrich();
+  recs.forEach(r => { r._lock = !PRO() && r._rank < 2; });
+  S.apps = []; prodRender();
+}
+function prodCard(r){
+  const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null;
+  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,400))}</div>
+      <span class="cf" title="${esc(r._comp.name)}"><img src="${pfav(r._comp.domain)}" alt="${esc(r._comp.name)}"></span>
+      <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)} avg</span>`:""}</div></div>
+    <div class="cbody">
+      <div class="by">${avatar(r.author_name)}<span class="nm" style="cursor:default">${esc(r.author_name||"Unknown")}</span></div>
+      <div class="hook">“${esc(r._hook)}”</div>
+      ${r._tags.length ? `<div class="tg2">${r._tags.map(t => `<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>` : ""}
+      <div><span class="angle">${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</span> <span style="color:var(--soft);font-size:12px;margin-left:4px">${fmon(r.posted_at)}</span></div>
+      <div class="acts"><button class="btn" ${r._lock ? "" : `data-id="${r.id}"`}>Watch</button><span style="margin-left:auto;font-size:12px;color:var(--mute)">${esc(r._comp.name)}</span></div>
+    </div>`;
+  return `<article class="card yt ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best posts</b><button class="btn dark" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
+}
+function prodRender(){
+  const u = LS.get("radar_user", null);
+  $("planTag").innerHTML = u ? `<span class="plan ${PRO() ? "pro" : ""}">${PRO() ? "Pro" : "Free plan"}</span>` : "";
+  if(!OBD || !(OBD.competitors||[]).length){
+    $("view").innerHTML = `<div class="pempty"><h1>No scan yet</h1><p class="lead" style="margin:0 auto 20px">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
+  const p = OBD.product || {}, cs = OBD.competitors, pro = PRO(), nm = p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product";
+  const all = S.data.contents, spied = new Set((OBD.spy||[]).filter(r=>r&&r.competitor).map(r => r.competitor.domain));
+  const cnt = d => all.filter(r => r._comp.domain === d).length;
+  const vis = pro ? cs : cs.slice(0, 5), hid = pro ? [] : cs.slice(5);
+  const crow = c => `<button class="ci2 ${S.comp===c.domain?"on":""}" ${spied.has(c.domain) ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><span class="f"><img src="${pfav(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span><span class="nm">${esc(c.name)}<small>${({direct:"Direct",audience:"Same audience",alternative:"Alternative"})[c.type]||""} · ${c.overlap}% overlap</small></span><span class="v ${cnt(c.domain)?"y":""}">${cnt(c.domain) || "–"}</span></button>`;
+  // filtres
+  let L = all.filter(r => S.comp === "all" || r._comp.domain === S.comp);
+  const pc = {}; L.forEach(r => pc[r.platform] = (pc[r.platform]||0) + 1);
+  if(S.plats.size) L = L.filter(r => S.plats.has(r.platform));
+  const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
+  if(S.pang !== "all") L = L.filter(r => r._angle === S.pang);
+  const sc = (a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10));
+  const open_ = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc); L = [];
+  while(open_.length || lk.length){ if(open_.length) L.push(open_.shift()); if(lk.length) L.push(lk.shift()); if(open_.length) L.push(open_.shift()); }
+  const tv = L.reduce((s,r) => s + (r.views||0), 0), crs = new Set(L.filter(r=>!r.is_official).map(r => r.author_name)).size;
+  const sel = cs.find(c => c.domain === S.comp);
+  const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
+    .concat(Object.keys(pc).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k]}</span></button>`))
+    .concat(SOON.map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
+  $("view").innerHTML = `<div class="pd">
+    <aside class="pside">
+      <div class="pme"><img src="${pfav(p.domain)}" alt=""><div><b>${esc(nm)}</b><small>Your market${OBD.at ? " · " + new Date(OBD.at).toLocaleDateString() : ""}</small></div></div>
+      <div class="ph">Competitors · ${cs.length}</div>
+      <div class="clst"><button class="ci2 ${S.comp==="all"?"on":""}" data-comp="all"><span class="f">✦</span><span class="nm">All competitors</span><span class="v y">${all.length}</span></button>${vis.map(crow).join("")}</div>
+      ${hid.length ? `<div class="clock"><div class="bl">${hid.slice(0,4).map(crow).join("")}</div><div class="ov2"><b>+${hid.length} more</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div></div>` : ""}
+      ${pro ? "" : `<div class="minup"><b>You're on the light scan</b><p>Pro unlocks every competitor, their best posts, TikTok, Instagram, X and Meta ads.</p><button class="btn" data-upgrade>Unlock with Pro</button></div>`}
+    </aside>
+    <section>
+      <div class="phead"><div><h1>${sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators</p></div></div>
+      <div class="pf2">${pills}</div>
+      ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
+      ${L.length ? `<div class="feed wide">${L.map(prodCard).join("")}</div>` : `<p class="lead">Nothing here yet for this filter.</p>`}
+    </section></div>`;
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp]"); if(!el) return;
+  ev.stopImmediatePropagation();
+  if(el.dataset.upgrade !== undefined){ location.href = "../#pricing"; return; }
+  if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
+  if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; prodRender(); scrollTo({top:0}); return; }
+  if(el.dataset.pang){ S.pang = el.dataset.pang; prodRender(); }
+}, true);
+
 /* ---------- events ---------- */
 document.addEventListener("click", ev => {
   const T = ev.target, q = s => T.closest(s); let el;
@@ -1127,7 +1256,7 @@ $("runhide").onclick = () => { $("runbar").hidden = true; };
   const pl = u.plan === "pro" ? "Pro" : "Free";
   b.textContent=(u.name||u.email||"?").charAt(0).toUpperCase(); b.style.background="#0A0A0A"; b.style.color="#fff"; b.title = (u.name||u.email) + " · " + pl;
   b.onclick=()=>{ if(confirm("Logged in as "+(u.name||u.email)+" ("+pl+" plan). Log out?")){ localStorage.removeItem("radar_user"); location.href="../"; } }; })();
-load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
+if(PROD) prodLoad(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>
 </body>
 </html>
