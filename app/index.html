@@ -48,7 +48,7 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .link{background:none;border:0;padding:0;cursor:pointer;color:var(--g700);font-weight:600}
 .link:hover{text-decoration:underline;text-underline-offset:3px}
-main{padding:20px 0 90px}
+main.wrap{padding-top:44px;padding-bottom:90px}
 h1{font-size:28px;line-height:1.15;letter-spacing:-.035em;margin:0;font-weight:700}
 .lead{color:var(--mute);margin:4px 0 0;max-width:80ch}
 h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:700}
@@ -67,12 +67,13 @@ h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:700}
 .field.search{min-width:200px;font-weight:400}
 .apphead{display:flex;align-items:center;gap:16px;margin:4px 0 0}
 .alogo{width:24px;height:24px;border-radius:7px;background:#fff;display:inline-grid;place-items:center;overflow:hidden;flex:none;font-weight:700;font-size:12px;color:var(--mute);box-shadow:0 0 0 1px var(--line)}
-.alogo img{width:100%;height:100%;object-fit:cover}
+.alogo img{width:78%;height:78%;object-fit:contain}
+.alogo.big img{width:66%;height:66%}
 .alogo.big{width:64px;height:64px;border-radius:18px;font-size:26px;box-shadow:0 1px 2px rgba(11,26,18,.14),0 6px 0 -2px rgba(11,26,18,.08),0 16px 26px -12px rgba(11,26,18,.35);position:relative}
 .alogo.big:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(11,26,18,.06)}
 .appname{font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1.05}
 .appmeta{color:var(--mute);font-size:14px;margin-top:3px}
-.kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin:18px 0 4px}
+.kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin:26px 0 8px}
 .kpi.hero{background:linear-gradient(160deg,#F0FDF4,#fff 70%);border-color:var(--g200)}
 .kt{display:flex;align-items:center;gap:10px}
 .ki{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px var(--c2)}
@@ -442,7 +443,7 @@ function appDomain(a){
   const best = Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
   return domCache[a] = best ? best[0] : k + ".com";
 }
-const appLogo = (a, cls) => `<span class="alogo ${cls||""}"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(appDomain(a))}&sz=128" alt="" onerror="this.parentNode.textContent='${esc(String(a).charAt(0).toUpperCase())}'"></span>`;
+const appLogo = (a, cls) => `<span class="alogo ${cls||""}"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(appDomain(a))}&sz=256" alt="" onerror="this.parentNode.textContent='${esc(String(a).charAt(0).toUpperCase())}'"></span>`;
 function platPills(pc){
   const keys = Object.keys(PLAT).filter(p=>pc[p]);
   return `<div class="pills">${[`<button class="pill ${!S.plats.size?"on":""}" data-plat="all">All networks</button>`].concat(keys.map(p=>{ const on = S.plats.has(p); return `<button class="pill chk ${on?"sel":""}" data-plat="${p}" aria-pressed="${on}"><span class="ck">${on?"✓":""}</span>${logo(p,"lg")}${PLAT[p].n} <span class="c">${pc[p]}</span></button>`; })).join("")}</div>`;
