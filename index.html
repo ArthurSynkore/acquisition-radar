@@ -457,6 +457,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .gcard .live-mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:0 0 14px}
 .gcard .live-mini:before{content:"";width:7px;height:7px;border-radius:50%;background:#16A34A;animation:blink 1.4s infinite}
 @media (max-width:900px){.lnum{grid-template-columns:repeat(2,1fr)}.lthumbs{grid-template-columns:repeat(4,1fr)}}
+
+/* onboarding v2 : logo à gauche, lignes à droite, rien d'autre */
+.obx{position:fixed!important;top:18px!important;right:18px!important;z-index:5}
+.ob2{min-height:100vh;overflow:hidden;max-width:1500px;margin:0 auto;padding:40px 4vw;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3vw;align-items:center}
+.mascot2{position:relative;width:150%;margin-left:-25%;aspect-ratio:16/9}
+.mascot2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;visibility:hidden}
+.mascot2 video.show{visibility:visible}
+.mascot2 img{position:absolute;left:34%;top:24%;width:32%;animation:look 3.2s ease-in-out infinite}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.lines li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 18px;align-items:center;color:var(--soft);transition:color .3s}
+.lines .ck{grid-row:1/3;align-self:start;margin-top:-6px;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.lines li.run .ck{border-color:var(--g600);border-top-color:transparent;animation:spin .9s linear infinite}
+.lines li.ok .ck{background:var(--ink);border-color:var(--ink);animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.lines li.ok .ck:after{content:"";width:16px;height:8px;border-left:3.5px solid var(--g600);border-bottom:3.5px solid var(--g600);transform:rotate(-45deg) translate(2px,-2px)}
+.lines .t{display:flex;align-items:center;gap:14px;font-size:clamp(20px,1.9vw,28px);font-weight:650;letter-spacing:-.025em;line-height:1.2}
+.lines li.run,.lines li.ok{color:var(--ink)}
+.lines .t .c{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--g700)}
+.lines .pbar{height:8px;border-radius:999px;background:#F2EFE6;overflow:hidden;margin-top:10px}
+.lines .pbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--g300),var(--g600));transition:width .5s ease-out}
+.lines .lrw{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;max-height:88px;overflow:hidden}
+.lines .lrw:empty{display:none}
+.lines .lrw span{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(70,52,0,.4);display:grid;place-items:center;animation:pop .4s cubic-bezier(.3,1.6,.6,1) both;overflow:hidden}
+.lines .lrw span img{width:24px;height:24px}
+.lines .lrw span.th{width:58px;border-radius:10px}
+.lines .lrw span.th img{width:100%;height:100%;object-fit:cover;filter:blur(3px);transform:scale(1.15)}
+.obgo{margin:34px 0 0 64px;display:flex}
+.obgo .btn{pointer-events:auto;font-size:19px;padding:17px 30px;animation:rise .45s ease-out both}
+.obgo .ob-err{pointer-events:auto;background:#fff;text-align:center;max-width:520px;font-size:17px}
+@media (max-width:900px){
+  .ob2{grid-template-columns:1fr;align-content:start;padding:40px 20px 150px;gap:0}
+  .mascot2{width:170%;margin-left:-35%;margin-top:-6%;margin-bottom:-8%}
+  .lines{gap:22px}
+  .obgo{position:fixed;left:0;right:0;bottom:4vh;margin:0;justify-content:center;pointer-events:none}
+  .lines li{grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+  .lines .ck{width:34px;height:34px}
+  .lines li.ok .ck:after{width:12px;height:6px;border-width:3px}
+  .lines .lrw span{width:32px;height:32px}.lines .lrw span.th{width:46px}
+}
 </style>
 </head>
 <body>
@@ -585,20 +623,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Lemonspy</span><span>Public data only. Made in France.</span></div></footer>
 
 <!-- onboarding -->
-<div class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="obT">
-  <div class="ob-top"><a class="logo" href="#top" id="obHome"><img src="assets/lemonspy.png" width="34" height="34" alt="">Lemonspy</a><button class="x" type="button" id="obClose" aria-label="Close">✕</button></div>
-  <div class="ob-in">
-    <aside class="ob-anim" aria-hidden="true">
-      <div class="mascot" id="mascot"><img src="assets/lemonspy.png" alt=""><video id="mv" muted playsinline preload="auto"></video></div>
-      <p class="ob-say" id="obSay"></p>
-    </aside>
-    <div class="ob-feed" aria-live="polite">
-      <span class="ob-kick">Light scan · free</span>
-      <h2 id="obT"></h2>
-      <ol class="ob-steps" id="obSteps"></ol>
-      <div id="obLive"></div>
-      <div id="obEnd"></div>
-    </div>
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="Scanning your market">
+  <button class="x obx" type="button" id="obClose" aria-label="Close">✕</button>
+  <div class="ob2">
+    <div class="mascot2" id="mascot" aria-hidden="true"><video id="mvA" muted playsinline preload="auto" src="assets/mascot-1.mp4"></video><video id="mvB" muted playsinline preload="auto" src="assets/mascot-2.mp4"></video><img src="assets/lemonspy.png" alt="" id="mvImg" hidden></div>
+    <div><ol class="lines" id="obSteps" aria-live="polite"></ol><div class="obgo" id="obEnd"></div></div>
   </div>
 </div>
 
@@ -811,97 +840,83 @@ if(user()) $("navLogin").textContent = "Dashboard";
 
 /* onboarding réel (light) */
 const favi = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "assets/lemonspy.png";
-const TYPEL = { direct:"Direct", audience:"Same audience", alternative:"Alternative" };
-const SIGL = { link:"Link", code:"Promo code", tutorial:"Tutorial", paid:"Sponsored", compare:"Comparison" };
 const isUrl = t => !/\s/.test(t) && /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#].*)?$/i.test(t);
 const cleanD = u => String(u||"").trim().replace(/^https?:\/\//i,"").replace(/^www\./i,"").replace(/[\/?#].*$/,"").toLowerCase();
-let OB = 0, OBR = null, obFilt = "all", obAll = false;
+let OB = 0, OBR = null; const L = { posts:0, cr:0 };
 
-/* mascotte : 2 animations en boucle, pause entre les deux */
-const MASCOT = ["assets/mascot-1.mp4", "assets/mascot-2.mp4"]; let mi = 0, mt;
+/* mascotte : 2 vidéos préchargées qui s'enchaînent sans coupure.
+   La suivante démarre, et on ne cache la précédente (figée sur sa dernière image) qu'une fois la nouvelle vraiment lancée. */
+let mOn = false;
 function mascot(on){
-  const v = $("mv"), box = $("mascot"); clearTimeout(mt);
-  if(!on){ v.pause(); return; }
-  const play = () => { v.src = MASCOT[mi]; v.play().then(() => box.classList.add("playing")).catch(() => box.classList.remove("playing")); };
-  v.onended = () => { mi = (mi + 1) % MASCOT.length; mt = setTimeout(play, 2600); };
-  v.onerror = () => box.classList.remove("playing");
-  play();
+  const A = $("mvA"), B = $("mvB"), vids = [A, B]; mOn = on;
+  if(!on){ vids.forEach(v => { v.pause(); }); return; }
+  let cur = 0;
+  const start = i => { const v = vids[i], o = vids[1 - i]; v.currentTime = 0;
+    v.play().then(() => { const swap = () => { v.classList.add("show"); o.classList.remove("show"); };
+      if("requestVideoFrameCallback" in v) v.requestVideoFrameCallback(swap); else swap(); })
+    .catch(() => { $("mvImg").hidden = false; }); };
+  vids.forEach((v, i) => { v.onended = () => { if(!mOn) return; cur = 1 - i; start(cur); }; v.onerror = () => { $("mvImg").hidden = false; }; });
+  vids.forEach(v => v.classList.remove("show")); start(0);
 }
-const say = h => $("obSay").innerHTML = h;
-function steps(list){ $("obSteps").innerHTML = list.map(t => `<li><span class="d"></span><span>${t}</span><small></small></li>`).join(""); }
-function stepAt(i, state, note){ const li = $("obSteps").children[i]; if(!li) return; li.className = state; if(note != null) li.querySelector("small").textContent = note; }
+function steps(list){ $("obSteps").innerHTML = list.map(t => `<li><span class="ck"></span><div><div class="t"><span>${t}</span><span class="c"></span></div><div class="pbar"><i></i></div><div class="lrw"></div></div></li>`).join(""); }
+const li = i => $("obSteps").children[i];
+function stepAt(i, state){ const l = li(i); if(!l) return; l.className = state; if(state === "ok") fill(i, 100); }
+function fill(i, pct){ const l = li(i); if(l) l.querySelector(".pbar i").style.width = Math.min(100, pct) + "%"; }
+function count(i, n){ const l = li(i); if(l) l.querySelector(".c").textContent = n || ""; }
+function chip(i, html){ const l = li(i); if(l) l.querySelector(".lrw").insertAdjacentHTML("beforeend", html); }
+function creep(i, id, upto, ms){ let p = 0; const t = setInterval(() => { if(id !== OB || !li(i) || li(i).className === "ok"){ clearInterval(t); return; } p += (upto - p) * .12; fill(i, p); }, ms || 300); }
 
 function runScan(input){
   input = (input||"").trim(); if(!input) return;
-  closeAll(); lock(true); const id = ++OB; OBR = null; obFilt = "all"; obAll = false;
+  closeAll(); lock(true); const id = ++OB; OBR = null; L.posts = 0; L.cr = 0;
   const url = isUrl(input), dom = url ? cleanD(input) : "";
   lastApp = dom || "your product";
-  $("ob").classList.add("on"); $("ob").scrollTop = 0; mascot(true);
-  $("obT").textContent = url ? `Spying on ${dom}'s market` : "Spying on your market";
-  ["obLive","obEnd"].forEach(k => $(k).innerHTML = ""); liveBox(); $("gate").classList.remove("on");
-  steps([url ? `Reading ${esc(dom)}` : "Reading your description", "Working out who you sell to and what you promise", "Finding apps chasing the same customers", "Spying on the 3 closest", "Ranking the posts that send them users"]);
-  stepAt(0, "run"); say(url ? `Reading <b>${esc(dom)}</b>…` : "Reading your description…");
-  const t1 = setTimeout(() => { if(id !== OB) return; stepAt(0, "ok"); stepAt(1, "run"); say("Figuring out who you sell to…"); }, 2600);
-  const t2 = setTimeout(() => { if(id !== OB) return; stepAt(1, "ok"); stepAt(2, "run"); say("Searching Google for look-alikes…"); }, 7500);
+  $("ob").classList.add("on"); $("ob").scrollTop = 0; $("obEnd").innerHTML = ""; $("gate").classList.remove("on"); mascot(true);
+  steps([url ? `Reading ${esc(dom)}` : "Reading your description", "Understanding who you sell to", "Finding your competitors", "Spying on the closest ones", "Collecting the posts that bring them users"]);
+  stepAt(0, "run"); creep(0, id, 92, 120);
+  const t1 = setTimeout(() => { if(id !== OB) return; stepAt(0, "ok"); stepAt(1, "run"); creep(1, id, 90, 250); }, 2600);
+  const t2 = setTimeout(() => { if(id !== OB) return; stepAt(1, "ok"); stepAt(2, "run"); creep(2, id, 70, 400); }, 7500);
   fetch(API + "/acq-onboard", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ k:"public", url:input }) })
     .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
       if(!d.ok || !(d.competitors||[]).length) throw new Error("empty");
       OBR = d; d.note = url ? "" : input; d.input = input;
       try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
-      stepAt(0, "ok"); stepAt(1, "ok"); stepAt(2, "run"); say(`Found <b>${d.competitors.length}</b> apps after the same customers.`);
-      const dur = popComps(id);
-      setTimeout(() => { if(id !== OB) return; stepAt(2, "ok", d.competitors.length + " found"); spy(id); }, dur + 200);
-      setTimeout(() => { if(id === OB && !user()) gate(); }, dur + 1800);
+      stepAt(0, "ok"); stepAt(1, "ok"); stepAt(2, "run");
+      const cs = d.competitors, step = 170;
+      cs.forEach((c,i) => setTimeout(() => { if(id !== OB) return; chip(2, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); count(2, i + 1); fill(2, 70 + 30 * (i + 1) / cs.length); }, i * step));
+      const dur = cs.length * step;
+      setTimeout(() => { if(id !== OB) return; stepAt(2, "ok"); spy(id); }, dur + 250);
+      setTimeout(() => { if(id === OB && !user()) gate(); }, dur + 1600);
     })
     .catch(() => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
-      [...$("obSteps").children].forEach(li => li.className = "");
-      say("Hmm, I lost the trail.");
-      $("obEnd").innerHTML = `<p class="ob-err">We couldn't read that one. Try your website (like yourapp.com) or one sentence about what you sell and who it's for.</p><button class="btn primary lg" type="button" id="obRetry">Try again</button>`;
+      [...$("obSteps").children].forEach(l => l.className = "");
+      $("obEnd").innerHTML = `<div class="ob-err">We couldn't read that one. Try your website (like yourapp.com) or one sentence about what you sell.<br><br><button class="btn primary lg" type="button" id="obRetry">Try again</button></div>`;
       $("obRetry").onclick = closeOb; });
-}
-/* trouvailles en direct (on montre que ça trouve, sans tout dévoiler) */
-const L = { comp:0, posts:0, sig:0, cr:0 };
-function liveBox(){
-  $("obLive").innerHTML = `<section class="live"><h3>Found so far</h3>
-    <div class="lnum">${[["comp","apps after your customers"],["posts","posts spied"],["sig","with a link or code"],["cr","creators pushing them"]].map(([k,t]) => `<div id="ln-${k}"><b class="n">0</b><span>${t}</span></div>`).join("")}</div>
-    <div class="lrow"><small>Competitors</small><div class="lfav" id="lfav"></div></div>
-    <div class="lrow"><small>Posts sending them users</small><div class="lthumbs" id="lthumbs"></div></div></section>`;
-  Object.keys(L).forEach(k => L[k] = 0);
-}
-function bump(k, to){ const el = $("ln-" + k); if(!el) return; const from = L[k]; L[k] = to; const b = el.querySelector("b"), t0 = performance.now();
-  el.classList.add("bump"); const tick = now => { const q = Math.min(1, (now - t0) / 700); b.textContent = Math.round(from + (to - from) * q); if(q < 1) requestAnimationFrame(tick); else setTimeout(() => el.classList.remove("bump"), 300); }; requestAnimationFrame(tick); }
-function renderProduct(){}
-function popComps(id){
-  const cs = OBR.competitors; cs.forEach((c,i) => setTimeout(() => { if(id !== OB) return;
-    $("lfav").insertAdjacentHTML("beforeend", `<span title=""><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); bump("comp", i + 1); }, i * 160));
-  return cs.length * 160;
 }
 function spyList(){ const c = OBR.competitors; const d = c.filter(x => x.type === "direct"); return (d.length >= 3 ? d : c).slice(0, 3); }
 async function spy(id){
   const targets = spyList(), hint = OBR.product.category || "";
-  stepAt(3, "run"); say(`Spying on <b>${esc(targets.map(c => c.name).join(", "))}</b>…`);
-  let cr = 0;
+  stepAt(3, "run"); targets.forEach((c,i) => setTimeout(() => { if(id === OB) chip(3, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); }, i * 200));
+  creep(3, id, 85, 200); let done = 0;
   const res = await Promise.all(targets.map(c => fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) })
     .then(r => r.json()).catch(() => ({ posts:[] }))
-    .then(r => { if(id !== OB) return r; r.competitor = c;
-      (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; const t = $("lthumbs"); if(!t) return;
-        t.insertAdjacentHTML("beforeend", `<span class="${p.signals.some(s => s==="link"||s==="code") ? "sig" : ""}"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer"></span>`);
-        bump("posts", L.posts + 1); if(p.signals.some(s => s==="link"||s==="code")) bump("sig", L.sig + 1); }, j * 260));
-      cr += r.creators || 0; setTimeout(() => { if(id === OB) bump("cr", cr); }, 600);
-      return r; })));
+    .then(r => { r.competitor = c; if(id !== OB) return r; done++; fill(3, 30 + 70 * done / targets.length);
+      if(li(4).className !== "run"){ stepAt(4, "run"); }
+      (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts);
+        if(li(4).querySelectorAll(".lrw span").length < 9) chip(4, `<span class="th"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer"></span>`);
+        fill(4, Math.min(95, L.posts * 6)); }, j * 240));
+      L.cr += r.creators || 0; return r; })));
   if(id !== OB) return;
   OBR.spy = res; try{ localStorage.setItem("radar_onboard", JSON.stringify(OBR)); }catch(e){}
-  setTimeout(() => { if(id !== OB) return; stepAt(3, "ok"); stepAt(4, "run"); say("Ranking the posts that actually send traffic…"); }, 1700);
-  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); say("Done. Your market is ready."); OBR.done = true; end(); }, 3000);
+  stepAt(3, "ok");
+  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); OBR.done = true; end(); }, 1800);
 }
 function end(){
   const u = user();
-  $("obEnd").innerHTML = `<div class="ob-end"><p style="color:#fff;font-size:20px;font-weight:650;margin:0 0 6px">Your market is ready.</p>
-    <p>${OBR.competitors.length} competitors, ${L.posts} posts and ${L.cr} creators. The best ones are waiting in your dashboard.</p>
-    <button class="btn green lg" type="button" id="obGo">${u ? "See my results" : "Create my free account to see them"}</button></div>`;
+  if(u && OBR.joined) return setTimeout(() => { if($("ob").classList.contains("on")) toResults(); }, 900);
+  $("obEnd").innerHTML = `<button class="btn primary" type="button" id="obGo">${u ? "See my results →" : "See my results for free →"}</button>`;
   $("obGo").onclick = () => user() ? toResults() : gate();
-  if(u && OBR.joined) setTimeout(() => { if($("ob").classList.contains("on")) toResults(); }, 1600);
 }
 const toResults = () => { location.href = "app/?from=onboard"; };
 
@@ -922,10 +937,10 @@ function gate(){
     fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" }) }).catch(() => {});
     $("gCard").innerHTML = `<h3 id="gT">You're in, ${esc(name)}.</h3><p>${OBR.done ? "Opening your results…" : "Finishing your scan. Your results open as soon as it's done."}</p>`;
     if(OBR.done) setTimeout(toResults, 900); else setTimeout(() => $("gate").classList.remove("on"), 1500);
-    if($("obGo")) $("obGo").textContent = "See my results"; };
+    if($("obGo")) $("obGo").textContent = "See my results →"; };
 }
 function closeOb(){ OB++; $("ob").classList.remove("on"); $("gate").classList.remove("on"); mascot(false); lock(false); }
-$("obClose").onclick = closeOb; $("obHome").onclick = e => { e.preventDefault(); closeOb(); };
+$("obClose").onclick = closeOb;
 function closeRes(){ $("res").classList.remove("on"); lock(false); }
 $("resClose").onclick = closeRes;
 boot();
