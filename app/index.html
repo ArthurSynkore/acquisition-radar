@@ -445,6 +445,37 @@ dialog.wide{width:min(1180px,96vw)}
 .pempty{text-align:center;padding:12vh 20px}
 .pempty h1{font-size:30px;margin-bottom:8px}
 @media (max-width:900px){.pd{grid-template-columns:1fr}.pside{position:static;max-height:none}}
+
+.cols3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
+.cols3.one{grid-template-columns:1fr}
+.cols3 .colh{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px}
+.cols3 .colh span:last-child{color:var(--soft);font-weight:600}
+.feed.sh2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols3.one .feed.sh2{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.feed.yt1{grid-template-columns:1fr}
+.cols3.one .feed.yt1{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.skel{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.skel span{display:block;aspect-ratio:9/16;background:linear-gradient(100deg,#F1EFE9 30%,#FAF8F2 50%,#F1EFE9 70%);background-size:200% 100%;animation:sk 1.3s linear infinite}
+.skel i{display:block;height:10px;margin:12px;border-radius:6px;background:#F1EFE9}
+@keyframes sk{to{background-position:-200% 0}}
+.waitn{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;margin-top:12px}
+/* menu compte */
+.acct{position:fixed;top:62px;right:20px;z-index:60;width:320px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgba(10,10,8,.4);padding:16px}
+.acct .who{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.acct .who b{display:block;font-size:15px}.acct .who small{color:var(--mute);font-size:12.5px}
+.acct label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:8px}
+.acct input{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:0}
+.acct input:focus{border-color:var(--g500)}
+.acct .row2{display:flex;gap:8px;margin-top:12px}
+.acct .row2 .btn{flex:1;justify-content:center}
+.acct hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.acct .sc{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.acct .sc img{width:26px;height:26px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.acct .dev{background:#FFFBE6;border:1px dashed var(--g500);border-radius:12px;padding:10px;margin-top:12px}
+.acct .dev b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--g700)}
+.acct .dev .seg{margin-top:8px}
+@media (max-width:1100px){.cols3{grid-template-columns:1fr}.feed.yt1{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+@media (max-width:560px){.feed.sh2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body>
@@ -1138,19 +1169,34 @@ function openScan(prefill){
 const PROD = true;
 const pfav = d => d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
 const PRO = () => (LS.get("radar_user", null) || {}).plan === "pro";
-const SOON = ["tiktok","instagram","x","meta_ads"];
+const SOON = ["x","meta_ads"];
 let OBD = null; S.comp = "all"; S.pang = "all";
 function prodLoad(){
   OBD = LS.get("radar_onboard", null);
-  const recs = [];
-  (OBD && OBD.spy || []).filter(r => r && r.competitor).forEach(r => (r.posts || []).forEach((x, i) => recs.push({
-    id:"p" + recs.length, app:r.competitor.name, platform:"youtube", url:x.url, text:(x.title || "") + (x.desc ? "\n" + x.desc : ""),
-    author_name:x.channel, author_handle:x.channel, views:x.views, likes:x.likes ?? null, comments:x.comments ?? null,
-    posted_at:x.published || null, is_official:!!x.official, is_paid:(x.signals||[]).includes("paid"), extra:{}, thumbnail:x.thumb,
-    _comp:r.competitor, _rank:i })));
+  const recs = [], spied = (OBD && OBD.spy || []).filter(r => r && r.competitor).map(r => r.competitor);
+  const push = (r, x, i, pl) => recs.push({
+    id:"p" + recs.length, app:r.competitor.name, platform:pl, url:x.url, text:(x.desc && x.title && x.desc.startsWith(x.title)) ? x.desc : (x.title || "") + (x.desc && x.desc !== x.title ? "\n" + x.desc : ""),
+    author_name:x.channel, author_handle:x.handle || x.channel, views:x.views ?? null, likes:x.likes ?? null, comments:x.comments ?? null,
+    posted_at:x.published || null, is_official:!!x.official, is_paid:(x.signals||[]).includes("paid"),
+    extra: pl === "instagram" ? { video_url:x.video_url || null, images:x.thumb ? [x.thumb] : [] } : {}, thumbnail:x.thumb, kind: pl === "instagram" ? (x.video_url ? "reel" : "post") : "video",
+    _comp:r.competitor, _rank:i });
+  (OBD && OBD.spy || []).filter(r => r && r.competitor).forEach(r => (r.posts || []).forEach((x, i) => push(r, x, i, "youtube")));
+  (OBD && OBD.short || []).filter(r => r && r.competitor).forEach(r => ["tiktok","instagram"].forEach(pl => (r.posts || []).filter(x => x.platform === pl).forEach((x, i) => push(r, x, i, pl))));
   S.data = { apps:[], contents:recs, runs:[] }; enrich();
-  recs.forEach(r => { r._lock = !PRO() && r._rank < 2; });
+  // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
+  recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
   S.apps = []; prodRender();
+  const missing = spied.filter(c => !(OBD.short || []).some(r => r && r.competitor && r.competitor.domain === c.domain));
+  if(missing.length && !prodLoad.busy){ prodLoad.busy = true; S.shortWait = true; prodRender();
+    Promise.all(missing.map(fetchShort)).then(res => { const o = LS.get("radar_onboard", null); if(!o) return;
+      o.short = (o.short || []).concat(res.filter(r => r && r.competitor)); LS.set("radar_onboard", o); S.shortWait = false; prodLoad.busy = false; prodLoad(); }); }
+}
+async function fetchShort(c){
+  for(let i = 0; i < 10; i++){
+    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain }) }).then(x => x.json()).catch(() => null);
+    if(r && !r.pending){ r.competitor = c; return r; } await new Promise(z => setTimeout(z, 8000));
+  }
+  return { competitor:c, posts:[] };
 }
 function prodCard(r){
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null;
@@ -1162,9 +1208,9 @@ function prodCard(r){
       <div class="hook">“${esc(r._hook)}”</div>
       ${r._tags.length ? `<div class="tg2">${r._tags.map(t => `<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>` : ""}
       <div><span class="angle">${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</span> <span style="color:var(--soft);font-size:12px;margin-left:4px">${fmon(r.posted_at)}</span></div>
-      <div class="acts"><button class="btn" ${r._lock ? "" : `data-id="${r.id}"`}>Watch</button><span style="margin-left:auto;font-size:12px;color:var(--mute)">${esc(r._comp.name)}</span></div>
+      <div class="acts"><button class="btn" ${r._lock ? "" : `data-id="${r.id}"`}>Watch</button><span style="margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r._comp.name)}</span></div>
     </div>`;
-  return `<article class="card yt ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best posts</b><button class="btn dark" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
+  return `<article class="card ${r.platform === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best posts</b><button class="btn dark" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
 }
 function prodRender(){
   const u = LS.get("radar_user", null);
@@ -1188,7 +1234,7 @@ function prodRender(){
   const tv = L.reduce((s,r) => s + (r.views||0), 0), crs = new Set(L.filter(r=>!r.is_official).map(r => r.author_name)).size;
   const sel = cs.find(c => c.domain === S.comp);
   const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
-    .concat(Object.keys(pc).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k]}</span></button>`))
+    .concat(["tiktok","instagram","youtube"].filter(k => pc[k] || (S.shortWait && k !== "youtube")).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
     .concat(SOON.map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
   $("view").innerHTML = `<div class="pd">
     <aside class="pside">
@@ -1202,7 +1248,14 @@ function prodRender(){
       <div class="phead"><div><h1>${sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators</p></div></div>
       <div class="pf2">${pills}</div>
       ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
-      ${L.length ? `<div class="feed wide">${L.map(prodCard).join("")}</div>` : `<p class="lead">Nothing here yet for this filter.</p>`}
+      ${(() => { const sh = L.filter(r => r.platform !== "youtube"), yt = L.filter(r => r.platform === "youtube");
+        const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
+        const showSh = sh.length || S.shortWait, showYt = yt.length;
+        if(!showSh && !showYt) return `<p class="lead">Nothing here yet for this filter.</p>`;
+        return `<div class="cols3 ${showSh && showYt ? "" : "one"}">
+          ${showSh ? `<div><div class="colh">${logo("tiktok","lg")}${logo("instagram","lg")}<b>Short-form</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div>${S.shortWait ? `<p class="waitn"><span class="spin"></span>Scanning TikTok and Instagram…</p>` : ""}</div>` : ""}
+          ${showYt ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}
+        </div>`; })()}
     </section></div>`;
 }
 document.addEventListener("click", ev => {
@@ -1251,11 +1304,33 @@ $("dlg").addEventListener("click", ev => { if(ev.target===$("dlg")) $("dlg").clo
 $("btnScan").onclick = () => openScan();
 $("btnProduct").onclick = () => setProduct();
 $("runhide").onclick = () => { $("runbar").hidden = true; };
-(function(){ const u = LS.get("radar_user", null), b=$("btnUser");
-  if(!u){ b.textContent="→"; b.title="Log in"; b.onclick=()=>location.href="../"; return; }
-  const pl = u.plan === "pro" ? "Pro" : "Free";
-  b.textContent=(u.name||u.email||"?").charAt(0).toUpperCase(); b.style.background="#0A0A0A"; b.style.color="#fff"; b.title = (u.name||u.email) + " · " + pl;
-  b.onclick=()=>{ if(confirm("Logged in as "+(u.name||u.email)+" ("+pl+" plan). Log out?")){ localStorage.removeItem("radar_user"); location.href="../"; } }; })();
+/* compte : profil, scan sauvegardé, déconnexion ; outils dev (plan) avec ?dev */
+if(/[?&]dev\b/.test(location.search)) localStorage.setItem("ls_dev", "1");
+const isDev = () => localStorage.getItem("ls_dev") === "1" || /@signorel\.com$|^snrl\./i.test((LS.get("radar_user", null) || {}).email || "");
+function acctBtn(){ const u = LS.get("radar_user", null), b = $("btnUser");
+  if(!u){ b.textContent = "→"; b.title = "Log in"; b.style.background = ""; b.style.color = ""; return; }
+  b.textContent = (u.name || u.email || "?").charAt(0).toUpperCase(); b.style.background = "#0A0A0A"; b.style.color = "#fff"; b.title = u.name || u.email; }
+function acctMenu(){
+  const open = $("acct"); if(open){ open.remove(); return; }
+  const u = LS.get("radar_user", null); if(!u){ location.href = "../"; return; }
+  const o = LS.get("radar_onboard", null), p = o && o.product, pro = u.plan === "pro";
+  document.body.insertAdjacentHTML("beforeend", `<div class="acct" id="acct" role="dialog" aria-label="Account">
+    <div class="who">${avatar(u.name || u.email)}<div><b>${esc(u.name || "Your account")}</b><small>${esc(u.email || "")} · <span class="plan ${pro ? "pro" : ""}" style="padding:1px 8px">${pro ? "Pro" : "Free"}</span></small></div></div>
+    <form id="acctF"><label>First name<input name="n" value="${esc(u.name || "")}" autocomplete="given-name"></label><label>Email<input name="e" type="email" value="${esc(u.email || "")}" autocomplete="email"></label>
+    <div class="row2"><button class="btn dark" type="submit">Save</button>${pro ? "" : `<button class="btn" type="button" data-upgrade>Go Pro</button>`}</div></form>
+    ${p ? `<hr><div class="ph" style="margin:0 0 8px">Saved scan</div><div class="sc"><img src="${pfav(p.domain)}" alt=""><div><b>${esc(p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product")}</b><br><small style="color:var(--mute)">${(o.competitors||[]).length} competitors${o.at ? " · " + new Date(o.at).toLocaleDateString() : ""}</small></div><a class="btn sm ml" href="../">New scan</a></div>` : ""}
+    ${isDev() ? `<div class="dev"><b>Dev mode</b><div class="seg" id="devPlan">${["free","pro"].map(k => `<button type="button" data-devplan="${k}" class="${(u.plan||"free")===k?"on":""}">${k === "pro" ? "Pro" : "Free"}</button>`).join("")}</div>
+      <div class="row2"><button class="btn sm" type="button" id="devShort">Refetch TikTok/IG</button><button class="btn sm" type="button" id="devClear">Clear scan</button></div></div>` : ""}
+    <hr><button class="link" type="button" id="acctOut">Log out</button></div>`);
+  $("acctF").onsubmit = e => { e.preventDefault(); const f = e.target, nu = Object.assign({}, u, { name:f.n.value.trim(), email:f.e.value.trim() }); LS.set("radar_user", nu); acctBtn(); toast("Account saved"); $("acct").remove();
+    if(!u.test && nu.email && nu.email !== u.email) fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email:nu.email, first_name:nu.name, source:"account-update", product:p && p.name, domain:p && p.domain }) }).catch(() => {}); };
+  $("acctOut").onclick = () => { localStorage.removeItem("radar_user"); location.href = "../"; };
+  document.querySelectorAll("[data-devplan]").forEach(x => x.onclick = () => { LS.set("radar_user", Object.assign({}, LS.get("radar_user", {}), { plan:x.dataset.devplan })); $("acct").remove(); prodLoad(); toast("Plan: " + (x.dataset.devplan === "pro" ? "Pro" : "Free")); });
+  if($("devShort")) $("devShort").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.short; LS.set("radar_onboard", o2); } $("acct").remove(); prodLoad(); };
+  if($("devClear")) $("devClear").onclick = () => { localStorage.removeItem("radar_onboard"); $("acct").remove(); prodLoad(); };
+}
+acctBtn(); $("btnUser").onclick = acctMenu;
+document.addEventListener("click", e => { const m = $("acct"); if(m && !m.contains(e.target) && e.target !== $("btnUser")) m.remove(); });
 if(PROD) prodLoad(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>
 </body>

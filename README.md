@@ -21,3 +21,10 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 ## Mode test
 
 `https://lemonspy.com/?test` : rejoue un scan complet enregistré (`assets/demo-scan.json`, Tally) avec les mêmes animations et délais. Aucun appel IA, Serper ou YouTube ; la popup de compte s'affiche mais rien n'est envoyé dans `lemonspy_leads`, et le compte test est oublié au scan suivant. Le mode reste actif dans l'onglet (petit point jaune en bas à gauche) ; fermer l'onglet le désactive. Pour changer le scan de démo : regénérer `assets/demo-scan.json`.
+
+## Dashboard (prod)
+
+`app/` n'affiche plus que le marché du client (scan stocké dans `localStorage.radar_onboard`) : concurrents à gauche, contenu au centre en 2 colonnes short form (TikTok + Instagram) + 1 colonne YouTube, lecteur intégré au clic.
+- Short form : `POST /webhook/acq-spy-short {name, domain}` (Apify, 6 TikTok + 8 Instagram, 4 gardés de chaque, cache 7 jours, verrou anti-doublon, plafond 120/jour). Lancé pendant l'onboarding (attente max 45 s), sinon récupéré par le dashboard.
+- Gratuit : 5 concurrents visibles, 2 meilleures vidéos YouTube + meilleure TikTok / Instagram de chaque concurrent floutées.
+- Menu compte (avatar) : prénom/email, scan sauvegardé, déconnexion. Mode dev (`app/?dev`, ou email @signorel.com) : bascule Free / Pro, relancer TikTok/IG, effacer le scan.

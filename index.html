@@ -853,6 +853,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const demo = () => DEMO ? Promise.resolve(DEMO) : fetch("assets/demo-scan.json", {cache:"no-store"}).then(r => r.json()).then(d => DEMO = d);
 const apiOnboard = input => TEST ? Promise.all([demo(), wait(8500)]).then(([d]) => JSON.parse(JSON.stringify(Object.assign({}, d, { spy:undefined, at:new Date().toISOString() }))))
   : fetch(API + "/acq-onboard", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ k:"public", url:input }) }).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+/* TikTok + Instagram (Apify, plus lent) : si le serveur dit "déjà en cours", on redemande un peu plus tard */
+async function apiShort(c){
+  if(TEST){ const d = await demo(); await wait(3000 + Math.random() * 3000); return JSON.parse(JSON.stringify((d.short || []).find(r => r.competitor && r.competitor.domain === c.domain) || { posts:[] })); }
+  for(let i = 0; i < 9; i++){
+    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain }) }).then(x => x.json()).catch(() => null);
+    if(r && !r.pending) return r; await wait(8000);
+  }
+  return { posts:[] };
+}
 const apiSpy = (c, hint) => TEST ? Promise.all([demo(), wait(1400 + Math.random() * 1600)]).then(([d]) => JSON.parse(JSON.stringify((d.spy || []).find(r => r.competitor && r.competitor.domain === c.domain) || { posts:[] })))
   : fetch(API + "/acq-spy-light", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, hint }) }).then(r => r.json());
 
@@ -911,6 +920,12 @@ async function spy(id){
   const targets = spyList(), hint = OBR.product.category || "";
   stepAt(3, "run"); targets.forEach((c,i) => setTimeout(() => { if(id === OB) chip(3, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); }, i * 200));
   creep(3, id, 85, 200); let done = 0;
+  const shortP = Promise.all(targets.map(c => apiShort(c).catch(() => ({ posts:[] })).then(r => { r.competitor = c; if(id !== OB) return r;
+    if(li(4).className !== "run") stepAt(4, "run");
+    (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts);
+      if(li(4).querySelectorAll(".lrw span").length < 9 && p.thumb) chip(4, `<span class="th"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`);
+      fill(4, Math.min(95, L.posts * 4)); }, j * 220));
+    return r; })));
   const res = await Promise.all(targets.map(c => apiSpy(c, hint).catch(() => ({ posts:[] }))
     .then(r => { r.competitor = c; if(id !== OB) return r; done++; fill(3, 30 + 70 * done / targets.length);
       if(li(4).className !== "run"){ stepAt(4, "run"); }
@@ -921,6 +936,10 @@ async function spy(id){
   if(id !== OB) return;
   OBR.spy = res; try{ localStorage.setItem("radar_onboard", JSON.stringify(OBR)); }catch(e){}
   stepAt(3, "ok");
+  // TikTok + Instagram : on attend au plus 45 s, sinon le dashboard les récupère (le serveur garde le résultat en cache)
+  const short = await Promise.race([shortP, wait(45000).then(() => null)]);
+  if(id !== OB) return;
+  if(short){ OBR.short = short; try{ localStorage.setItem("radar_onboard", JSON.stringify(OBR)); }catch(e){} }
   setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); OBR.done = true; end(); }, 1800);
 }
 function end(){
