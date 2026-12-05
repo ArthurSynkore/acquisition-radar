@@ -797,6 +797,18 @@ body{background:#F6F4EC}
 .srch li.run .ck{border-color:#FFD400;border-top-color:transparent;animation:spin .8s linear infinite}
 .srch li.ok .ck{background:#111;border-color:#111;box-shadow:inset 0 0 0 3px #111;background:radial-gradient(#FFD400 40%,#111 42%)}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* questionnaire express */
+.tune{background:#111;color:#fff;border-radius:18px;padding:18px 20px;margin:0 0 18px;display:grid;gap:12px}
+.tuh{display:flex;flex-direction:column;gap:3px}.tuh b{font-size:19px;letter-spacing:-.02em}.tuh small{color:#bdb8aa;font-size:13.5px}
+.tst{font-size:12px;color:#FFD400;font-weight:700}
+.tuo{display:flex;flex-wrap:wrap;gap:8px}
+.tuo button{border:1.5px solid #3a3a3a;background:#1c1c1c;color:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:transform .12s,background .15s}
+.tuo button:hover{border-color:#666}.tuo button.on{background:#FFD400;color:#111;border-color:#FFD400;transform:translateY(-1px)}
+.tub{display:flex;gap:10px;align-items:center}.tub .btn.tnx{background:#FFD400;color:#111;border-color:#FFD400}
+.tsk{border:0;background:none;color:#9A968A;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.lhid{font-size:13px;color:#6F6C63;margin:-8px 0 14px}.lhid button{border:0;background:none;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;color:#111;padding:0}
+.ytog.lang{border-style:solid}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1588,7 +1600,7 @@ async function runDeep(fresh){
   if(!tk || !tk.ok || tk.plan === "free"){ runDeep.busy = false; S.deepRun = null; prodRender(); if(tk && tk.reason !== "used") toast("Deep scan unavailable: " + ((tk && tk.reason) || "network"), 5000); return; }
   S.ticket = tk.ticket;
   const one = async c => {
-    if(c.market) await fetch(API + "/acq-spy-market", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ product:o.product || {}, competitors:o.competitors.map(x => ({ name:x.name })), t:tk.ticket, fresh:!!fresh, since:o.since || 0 }) }).catch(() => null);
+    if(c.market) await fetch(API + "/acq-spy-market", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ product:Object.assign({}, o.product || {}, { prefs:o.prefs || {} }), competitors:o.competitors.map(x => ({ name:x.name })), t:tk.ticket, fresh:!!fresh, since:o.since || 0 }) }).catch(() => null);
     else await fetch(API + "/acq-spy-deep", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, aka:c.aka || [], kind, what:c.why || "", t:tk.ticket, fresh:!!fresh, since:o.since || 0 }) }).catch(() => null);
     for(let i = 0; i < 60; i++){
       await new Promise(z => setTimeout(z, i ? 12000 : 1500)); if(!live()) return;
@@ -1875,6 +1887,58 @@ function pageSaved(){
     ${live.length ? `<div class="feed ov4">${live.map(prodCard).join("")}</div>` : ""}
     ${gone.length ? `<h2 class="mini" style="margin-top:28px">From other searches</h2><div class="rank">${gone.map(s => `<a class="rr" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="no">${logo(s.platform,"pf")}</span><span class="th">${s.thumbnail ? `<img src="${esc(s.thumbnail)}" alt="" referrerpolicy="no-referrer">` : ""}</span><span class="tx"><b>${esc((s.text || "").slice(0, 110))}</b><small>${esc(s.author_name || "")} · ${esc(s.app || "")}</small></span><span class="st"><b class="n">${fmt(s.views)}</b><small>views</small></span></a>`).join("")}</div>` : ""}`;
 }
+/* ---------- questionnaire express (pendant le chargement) : langues, cible, formats, objectif ---------- */
+// langue d'un post : mots courants par langue (sans appel serveur) ; « ? » = trop court pour savoir, on garde
+const LW = { en:"the and you to is this for my your how what it that with app i on of are just get",
+  fr:"le la les et un une des pour mon ma mes est pas que qui avec sur dans je tu ce cette vous mais",
+  es:"el los las y una para mi es que con por lo como pero esta este tu muy cuando",
+  de:"der die das und ein eine ich ist nicht mit für mein auf zu wie du sie auch",
+  pt:"os as um uma para meu minha é que com não em como você isso esse mais",
+  it:"il gli una di per mio è che con non come sono questo anche" };
+const LWS = Object.fromEntries(Object.entries(LW).map(([k, v]) => [k, new Set(v.split(" "))]));
+function langOf(t){ t = String(t || "");
+  if(/[؀-ۿ]/.test(t)) return "ar"; if(/[Ѐ-ӿ]/.test(t)) return "ru"; if(/[぀-ヿ]/.test(t)) return "ja"; if(/[一-鿿]/.test(t)) return "zh"; if(/[가-힯]/.test(t)) return "ko"; if(/[฀-๿]/.test(t)) return "th"; if(/[ऀ-ॿ]/.test(t)) return "hi";
+  const w = t.toLowerCase().replace(/#\S+|@\S+|https?:\S+/g, " ").match(/[a-zàâäçéèêëîïôöùûüÿñßãõáíóú]+/g) || []; if(w.length < 4) return "?";
+  const sc = Object.entries(LWS).map(([k, set]) => [k, w.filter(x => set.has(x)).length]).sort((a, b) => b[1] - a[1]);
+  return sc[0][1] >= 2 && sc[0][1] > sc[1][1] ? sc[0][0] : "?"; }
+const prefs = () => (OBD && OBD.prefs) || S.pendingPrefs || {};
+const langOk = r => { const L = prefs().langs; if(!L || !L.length || L.includes("all") || S.allLang) return true; if(r._lang === undefined) r._lang = langOf((r.text || "") + " " + (r._hook || "")); return r._lang === "?" || L.includes(r._lang); };
+const TUNE = () => {
+  const who = ((OBD && OBD.product && OBD.product.icp) || []).slice(0, 5).map(x => [x, x]);
+  return [
+    { k:"langs", t:"Where are your users?", s:"We search in these languages and hide videos in others.", multi:true, opts:[["en","🇺🇸 English"],["fr","🇫🇷 French"],["es","🇪🇸 Spanish"],["de","🇩🇪 German"],["pt","🇧🇷 Portuguese"],["all","🌍 Everywhere"]] },
+    { k:"who", t:"Who do you want to reach?", s:"Tap the ones that are right.", multi:true, opts:who },
+    { k:"formats", t:"Which videos could you make?", s:"We show these first.", multi:true, opts:[["face","🎤 Talking to camera"],["demo","📱 Screen demo"],["slideshow","🖼️ Slideshows, no face"],["ugc","🤳 Creators and UGC"],["voice","🎙️ Faceless voiceover"]] },
+    { k:"goal", t:"What do you want most?", s:"One tap.", multi:false, opts:[["downloads","📲 App downloads"],["signups","✍️ Signups"],["sales","💳 Sales"],["waitlist","📝 Waitlist"]] }
+  ].filter(q => q.opts.length);
+};
+function tuneDefaults(){ const nav = (navigator.language || "en").slice(0, 2); return { langs: nav !== "en" && LW[nav] ? [nav, "en"] : ["en"] }; }
+function tuneCard(keys){
+  const p = prefs(), Q = TUNE().filter(q => keys.includes(q.k));
+  S.tuneStep = Math.min(S.tuneStep || 0, Q.length); if(S.tuneStep >= Q.length) return "";
+  const q = Q[S.tuneStep], cur = (S.tuneAns && S.tuneAns[q.k]) ?? p[q.k] ?? (q.k === "langs" ? tuneDefaults().langs : q.multi ? [] : "");
+  S.tuneAns = Object.assign({}, S.tuneAns || {}, { [q.k]:cur });
+  const on = v => q.multi ? (cur || []).includes(v) : cur === v;
+  return `<div class="tune" role="group" aria-label="Tune your results"><div class="tuh"><span class="tst">${S.tuneStep + 1}/${Q.length}</span><b>${esc(q.t)}</b><small>${esc(q.s)}</small></div>
+    <div class="tuo">${q.opts.map(([v, l]) => `<button type="button" class="${on(v) ? "on" : ""}" data-tq="${esc(q.k)}" data-tv="${esc(v)}" aria-pressed="${on(v)}">${esc(l)}</button>`).join("")}</div>
+    <div class="tub">${q.multi ? `<button type="button" class="btn sm tnx" data-tnext="${esc(keys.join(","))}">${S.tuneStep + 1 < Q.length ? "Next" : "Done"}</button>` : ""}<button type="button" class="tsk" data-tnext="${esc(keys.join(","))}" data-tskip>Skip</button></div></div>`;
+}
+function tuneSave(final){
+  const add = Object.assign({}, S.tuneAns || {});
+  if(OBD){ const o = LS.get("radar_onboard", null) || OBD; o.prefs = Object.assign({}, o.prefs || {}, S.pendingPrefs || {}, add, final ? { done:true } : {}); try{ localStorage.setItem("radar_onboard", JSON.stringify(o)); }catch(e){} OBD.prefs = o.prefs; }
+  else S.pendingPrefs = Object.assign({}, S.pendingPrefs || {}, add);
+}
+function tuneClick(el){
+  if(el.dataset.tq){ const k = el.dataset.tq, v = el.dataset.tv, q = TUNE().find(x => x.k === k); let a = (S.tuneAns || {})[k];
+    if(q.multi){ a = (a || []).slice(); if(v === "all") a = a.includes("all") ? [] : ["all"]; else { a = a.filter(x => x !== "all"); a = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); } } else a = v;
+    S.tuneAns = Object.assign({}, S.tuneAns, { [k]:a }); if(!q.multi){ return tuneClick({ dataset:{ tnext:el.closest(".tune").querySelector("[data-tnext]").dataset.tnext } }); } }
+  else if(el.dataset.tnext){ const keys = el.dataset.tnext.split(","), Q = TUNE().filter(q => keys.includes(q.k));
+    if(el.dataset.tskip !== undefined && S.tuneAns) delete S.tuneAns[Q[S.tuneStep] && Q[S.tuneStep].k];
+    S.tuneStep = (S.tuneStep || 0) + 1; const last = S.tuneStep >= Q.length;
+    if(!OBD || last) tuneSave(last && !!OBD); // dans le flux : on enregistre à la fin ; pendant la recherche : à chaque étape
+    if(last){ S.tuneStep = 0; S.tuneAns = {}; S.tuneKeys = null; if(OBD) toast("Thanks. Your feed is tuned.", 2500); } }
+  if(S.searching) $("view").innerHTML = pageSearching(); else prodRender();
+}
 /* ---------- un seul flux : tout ce qui ramène des utilisateurs (concurrents + même ICP), short-form d'abord ---------- */
 // short-form = TikTok, Reels, YouTube Shorts + pubs Meta et posts X en vidéo / slideshow ; YouTube long seulement dans la colonne optionnelle
 const inFeed = r => !isLong(r) && (isShortForm(r) || ((r.platform === "meta_ads" || r.platform === "x") && fmtOf(r) !== "post"));
@@ -1882,7 +1946,7 @@ const FSORT = [["signal","Best"],["views","Most viewed"],["recent","Newest"]];
 function ytRow(r){ return `<button class="ytr" data-id="${r.id}"><span class="th">${img(r)}</span><span class="tx"><b>${esc((r._hook || r.text || "").slice(0, 80))}</b><small>${fmt(r.views || 0)} views · ${esc(r._market ? r.app : r._comp.name)}</small></span></button>`; }
 function pageFeed(){
   const pro = PRO(), all = S.data.contents;
-  let L = all.filter(inFeed); if(S.fmt) L = L.filter(r => fmtOf(r) === S.fmt);
+  const L0 = all.filter(inFeed); let L = L0.filter(langOk); const hidLang = L0.length - L.length; if(S.fmt) L = L.filter(r => fmtOf(r) === S.fmt);
   const sc = sorter(S.psort || "signal"), open = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc), out = [];
   // gratuit : une carte floutée (les meilleures) toutes les 3 idées
   while(open.length || lk.length){ for(let i = 0; i < 3 && open.length; i++) out.push(open.shift()); if(lk.length) out.push(lk.shift()); }
@@ -1896,8 +1960,10 @@ function pageFeed(){
   return `<div class="fhead"><div><h1>${esc(prodName())}</h1>
       <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `full scan ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} · 10 to 20 min, posts appear as each one finishes` : "loading"}</span>` : ""}</p></div>
       <div class="ftools">${seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
+        <button type="button" class="ytog lang" data-tune title="Languages, audience, formats">🌐 ${esc(((prefs().langs || ["all"]).includes("all") ? ["All"] : (prefs().langs || [])).map(x => x.toUpperCase()).join(" · ") || "All")}</button>
         ${long.length ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
-    ${coach()}
+    ${(() => { const left = OBD && !prefs().done ? (S.tuneKeys || (S.tuneKeys = ["langs","who","formats","goal"].filter(k => prefs()[k] === undefined))) : []; return left.length ? tuneCard(left) : coach(); })()}
+    ${hidLang ? `<p class="lhid">${hidLang} videos in other languages hidden · <button type="button" data-alllang>${S.allLang ? "Hide them again" : "Show them"}</button> · <button type="button" data-tune>Change languages</button></p>` : ""}
     <div class="fgrid ${yt ? "withyt" : ""}"><div class="feed ov4">${shown.map(prodCard).join("")}${busy && shown.length < 8 ? skel(8 - shown.length) : ""}
       ${!pro && shown.length ? `<div class="upcard"><b>See every post</b><p>The best ones are blurred. Pro scans every competitor and everything your customers watch, on TikTok, Instagram, YouTube, X and Meta ads.</p><button class="btn dark" data-upgrade>Unlock everything</button></div>` : ""}</div>
       ${yt ? `<aside class="ytcol" aria-label="YouTube videos"><div class="ytch"><b>YouTube videos</b><button type="button" class="chipx" data-yt aria-label="Hide YouTube">✕</button></div>${long.slice(0, 40).map(ytRow).join("")}</aside>` : ""}</div>
@@ -1957,6 +2023,11 @@ document.addEventListener("click", ev => {
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
   if(T.closest("#coachOk")){ LS.set("radar_coach", 1); prodRender(); return; }
   if($("pmenu") && !T.closest("#pmenu,[data-pmenu]")) $("pmenu").remove();
+  const tu = T.closest("[data-tq],[data-tnext],[data-tune],[data-alllang]");
+  if(tu){ ev.stopImmediatePropagation();
+    if(tu.dataset.tune !== undefined){ S.tuneKeys = ["langs","who","formats","goal"]; if(OBD){ OBD.prefs = Object.assign({}, OBD.prefs || {}, { done:false }); const o = LS.get("radar_onboard", null); if(o){ o.prefs = OBD.prefs; LS.set("radar_onboard", o); } } S.tuneStep = 0; S.tuneAns = {}; prodRender(); scrollTo({ top:0, behavior:"smooth" }); return; }
+    if(tu.dataset.alllang !== undefined){ S.allLang = !S.allLang; prodRender(); return; }
+    tuneClick(tu); return; }
   const el = T.closest("[data-fsort],[data-yt],[data-more],[data-pmenu],[data-rescan],[data-del],#fBtn,#fReset,#fReset2,[data-new],[data-fold],[data-proj],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
   if(el.dataset.fsort){ S.psort = el.dataset.fsort; S.shown = 40; prodRender(); return; }
@@ -2015,6 +2086,7 @@ function pageSearching(){
   return `<div class="fhead"><div><h1>${esc(s.q)}</h1><p class="lead"><span class="live"><span class="spin"></span>New search · about 1 minute</span></p></div></div>
     <ol class="srch">${steps.map(([t, end], i) => { const st = sec >= end ? "ok" : (i === 0 || sec >= steps[i - 1][1]) ? "run" : ""; return `<li class="${st}"><span class="ck"></span>${esc(t)}</li>`; }).join("")}
       <li class="${PRO() ? "" : "lk"}"><span class="ck"></span>${PRO() ? "Then the full scan starts on its own: every competitor, everything your customers watch" : "Then the first posts from your closest competitors"}</li></ol>
+    ${tuneCard(["langs","formats","goal"]) || `<p class="lead">Thanks. Almost there…</p>`}
     <div class="feed ov4">${Array.from({ length:8 }, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("")}</div>`;
 }
 async function startSearch(q){
@@ -2023,6 +2095,7 @@ async function startSearch(q){
   const real = await LSAuth.user().catch(() => null);
   if(!real){ location.href = "../?login=1"; return; }
   runDeep.gen = (runDeep.gen || 0) + 1; runDeep.busy = false; S.deepRun = null;
+  OBD = null; S.pendingPrefs = tuneDefaults(); S.tuneStep = 0; S.tuneAns = {};
   S.searching = { q, t0:Date.now() }; S.page = "feed"; prodRender();
   const tick = setInterval(() => { if(!S.searching) return clearInterval(tick); if(S.page === "feed") $("view").innerHTML = pageSearching(); }, 2000);
   const ts = await tsToken().catch(() => "");
@@ -2030,6 +2103,7 @@ async function startSearch(q){
   clearInterval(tick); S.searching = null;
   if(!d || !d.ok || !(d.competitors || []).length){ prodRender(); toast("We couldn't read that one. Try your website (like yourapp.com) or one sentence about what you sell.", 7000); return; }
   d.input = q; d.at = new Date().toISOString(); d.joined = true; d.deep = {}; d.short = [];
+  d.prefs = Object.assign({}, S.pendingPrefs || {}, S.tuneAns || {}); S.pendingPrefs = null; S.tuneStep = 0; S.tuneAns = {};
   // gratuit : les 3 concurrents les plus proches (TikTok + Instagram) ; Pro : le scan complet part tout seul (prodLoad → runDeep)
   const direct = d.competitors.filter(c => c.type === "direct");
   // les 3 plus proches d'abord (rapide, ~1 min) pour que le flux ne reste pas vide ; Pro : le scan complet tourne en même temps
