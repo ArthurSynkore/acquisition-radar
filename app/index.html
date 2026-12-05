@@ -740,6 +740,23 @@ body{background:#F6F4EC}
 .pill.longp{opacity:.75;border-style:dashed;margin-left:auto}.pill.longp.sel{opacity:1;border-style:solid}.pill.longp small{font-size:11px;color:inherit;opacity:.7;margin-left:2px}
 @media (max-width:700px){.kps{display:flex!important;overflow-x:auto;gap:8px;scrollbar-width:none;margin-bottom:6px}.kps::-webkit-scrollbar{display:none}.kps .kp{flex:0 0 auto;min-width:118px;padding:10px 12px}.kps .kp .n{font-size:22px}
 .feed.ov4,.ideas .feed{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
+
+/* lien vers le site du concurrent : barre latérale, Overview, fiche */
+.scw{display:flex;align-items:center;gap:2px}.scw .sc2{flex:1;min-width:0}
+.sext,.crext{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#5b5440;opacity:.45;transition:opacity .15s,background .15s}
+.scw:hover .sext,.sext:focus-visible,.crw:hover .crext,.crext:focus-visible{opacity:1}
+.sext:hover,.crext:hover{background:rgba(0,0,0,.08);color:#111}
+.crw{display:flex;align-items:center;gap:6px}.crw .cr{flex:1;min-width:0}.crext{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;opacity:.7}
+@media (hover:none){.sext,.crext{opacity:.8}}
+.dto{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#111;color:#fff}
+.dto img{width:34px;height:34px;border-radius:9px;background:#fff;flex:none}
+.dto span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.dto small{font-size:11.5px;color:#FFD400;font-weight:600}
+.dto b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dto i{font-style:normal;font-size:12.5px;color:#bdb8aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dto .btn{background:#FFD400;color:#111;border-color:#FFD400;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.dwrong{margin-top:14px;border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--mute,#6F6C63);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.dwrong:hover{color:#B42318}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1266,6 +1283,7 @@ function openDetail(id){
   $("dlg").className = wide ? "wide" : "";
   $("dlgBody").innerHTML = `<div class="det ${wide?"det-wide":""}"><div class="player" id="pl">${playerHtml(r)}</div><div class="dinfo">
     <div class="by">${avatar(r.author_name||r.author_handle)}<div><h3>${esc(r.author_name||r.author_handle||"Unknown")}</h3><span style="color:var(--mute);font-size:13.5px">${PLAT[r.platform].n} · <span class="rel ${rk}">${rn}</span></span></div></div>
+    ${PROD && r._comp ? `<div class="dto"><img src="${pfav(r._comp.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><small>${isAd ? "Ad for" : "Brings users to"}</small><b>${esc(r._market ? r.app : r._comp.name)}</b>${r._comp.domain && r._comp.domain !== "__market" ? `<i>${esc(hostOf(r._comp.domain))}</i>` : r._market ? `<i>Same audience as ${esc(prodName())}</i>` : ""}</span><a class="btn sm" href="${esc(siteOf(r._market ? "" : r._comp.domain, r._market ? r.app : r._comp.name))}" target="_blank" rel="noopener">Check the site ${ICO_EXT}</a></div>` : ""}
     ${PROD && r._x >= 1.5 ? `<div class="bigx ${r._x >= 3 ? "hot" : ""}"><b class="n">${fx(r._x)}</b><span>${r._base === "creator" ? "this creator's usual views" : "the views of a typical post about " + esc(r.app)}</span></div>` : ""}
     ${r._tags?.filter(t => !PROD || t !== "out").length?`<div style="display:flex;gap:5px;flex-wrap:wrap">${r._tags.filter(t => !PROD || t !== "out").map(t=>`<span class="tag" style="--c:${TAGS[t].c}">${TAGS[t].n}</span>`).join("")}</div>`:""}
     ${isAd?"":`<div class="dst">${[["views",r.views],["likes",r.likes],["comments",r.comments]].map(([k,v])=>`<div title="${k}">${DI[k]}<b class="n">${fmt(v)}</b></div>`).join("")}</div>
@@ -1276,6 +1294,7 @@ function openDetail(id){
     <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${PROD && !isAd ? `<button class="btn adapt" data-gen="${r.id}">✨ Adapt to my product</button>` : ""}${PROD && r.kind === "slideshow" ? `<button class="btn soonb" data-soon>🖼️ Make my slideshow <em>Coming soon</em></button>` : ""}${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
     <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <div class="dtext">${esc(r.text||"")}</div>
+    ${PROD && r._comp ? `<button class="dwrong" type="button" data-hide="${r.id}">Not about ${esc(r._market ? r.app : r._comp.name)}? Hide this post</button>` : ""}
   </div></div>`;
   if(!$("dlg").open) $("dlg").showModal();
   initPlayer(r);
@@ -1440,6 +1459,11 @@ function openScan(prefill){
 
 /* ================= VERSION PROD : le marché du client (résultats du scan) ================= */
 const PROD = true;
+/* site d'un concurrent (ou recherche Google pour une app « Same audience » sans site connu) */
+const ICO_EXT = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
+const siteOf = (d, name) => d && d !== "__market" ? (/^https?:/.test(d) ? d : "https://" + d) : "https://www.google.com/search?q=" + encodeURIComponent((name || "") + " app");
+const hostOf = d => String(d || "").replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
+const extA = (d, name, cls) => `<a class="${cls || "sext"}" href="${esc(siteOf(d, name))}" target="_blank" rel="noopener" title="Open ${esc(name || hostOf(d))}" aria-label="Open ${esc(name || hostOf(d))}">${ICO_EXT}</a>`;
 const pfav = d => d === "__market" ? "../assets/lemonspy.png" : d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
 const PRO = () => ["pro","agency"].includes((LS.get("radar_user", null) || {}).plan);
 const SOON = ["x","meta_ads"];
@@ -1470,7 +1494,8 @@ function prodLoad(){
     deep.__market.posts.forEach(x => { rk[x.platform] = (rk[x.platform] || 0) + 1; push({ competitor:Object.assign({}, MK, { name:x.app || "Other app" }) }, x, rk[x.platform] - 1, x.platform);
       const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true, _market:true, _short:!!x.short });
       if(x.kind === "slideshow" || x.kind === "carousel"){ rec.kind = "slideshow"; rec.extra = Object.assign({}, rec.extra, { images:(x.images || []).slice(0, 20) }); } }); }
-  S.data = { apps:[], contents:recs, runs:[] }; enrich();
+  const hid = new Set(LS.get("radar_hidden", []));
+  S.data = { apps:[], contents:recs.filter(r => !hid.has(r.url)), runs:[] }; enrich();
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
   recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
   S.apps = []; prodRender();
@@ -1669,7 +1694,7 @@ function sideRender(){
   const nav = (pg, ico, label, n) => `<button class="nv ${S.page===pg?"on":""}" data-page="${pg}">${ico}<span>${label}</span>${n != null ? `<em>${n}</em>` : ""}</button>`;
   const ss = searches(), curD = OBD && OBD.product ? (OBD.product.domain || OBD.input) : null;
   const comps = cs.map((c, i) => { const lock = !pro && i >= 5, n = cnt(c.domain);
-    return `<button class="sc2 ${S.page==="explore" && S.comp===c.domain?"on":""}" ${lock ? "data-upgrade" : n ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(c.name)}</span><em>${lock ? "🔒" : n || "–"}</em></button>`; }).join("");
+    return `<div class="scw"><button class="sc2 ${S.page==="explore" && S.comp===c.domain?"on":""}" ${lock ? "data-upgrade" : n ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(c.name)}</span><em>${lock ? "🔒" : n || "–"}</em></button>${extA(c.domain, c.name)}</div>`; }).join("");
   $("sb").innerHTML = `
     <button class="sbacct" id="btnUser" type="button" aria-label="Account">${avatar(u.name || u.email || "?")}<span class="who"><b>${esc(u.name || "Log in")}</b><small>${planN} plan${isTest() ? " · test" : ""}</small></span>${ICO.chev}</button>
     <button class="newbtn" type="button" data-new>${ICO.plus}<span>New search</span></button>
@@ -1779,7 +1804,7 @@ function pageOverview(){
     <div class="ov2c">
       <section class="ovs panel"><div class="ovh"><h2>Competitors by reach</h2></div>
         <div class="crank">${byComp.map((x, i) => { const lock = !pro && cs.indexOf(x.c) >= 5;
-          return `<button class="cr" ${lock ? "data-upgrade" : x.n ? `data-comp="${esc(x.c.domain)}"` : `data-nocomp="${esc(x.c.name)}"`}><img src="${pfav(x.c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span class="nm">${esc(x.c.name)}<small>${x.n} posts${x.g ? " · " + x.g + " gems" : ""}</small></span><span class="bar"><i style="width:${Math.max(3, x.v / vmax * 100)}%"></i></span><b class="n">${lock ? "🔒" : fmt(x.v)}</b></button>`; }).join("")}</div></section>
+          return `<div class="crw"><button class="cr" ${lock ? "data-upgrade" : x.n ? `data-comp="${esc(x.c.domain)}"` : `data-nocomp="${esc(x.c.name)}"`}><img src="${pfav(x.c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span class="nm">${esc(x.c.name)}<small>${x.n} posts${x.g ? " · " + x.g + " gems" : ""}</small></span><span class="bar"><i style="width:${Math.max(3, x.v / vmax * 100)}%"></i></span><b class="n">${lock ? "🔒" : fmt(x.v)}</b></button>${extA(x.c.domain, x.c.name, "crext")}</div>`; }).join("")}</div></section>
       <section class="ovs panel"><div class="ovh"><h2>Same audience: apps to watch</h2>${mk.length ? `<button class="link2" data-comp="__market">See all</button>` : ""}</div>
         ${pro ? (topApps.length ? `<div class="apps2">${topApps.map(([n, a]) => `<div class="ap"><span class="ic">🎯</span><span class="nm">${esc(n)}<small>${a.n} post${a.n > 1 ? "s" : ""}</small></span><b class="n">${fmt(a.v)}</b></div>`).join("")}</div>` : `<p class="lead">Runs with the deep scan.</p>`) : `<div class="lockp"><p>Find the apps and games outside your competitor list that reach the same people.</p><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>`}
         <h3 class="mini">Formats that work</h3>
@@ -1909,6 +1934,9 @@ document.addEventListener("click", ev => {
     if($("dlg").open){ el.textContent = on ? "✓ Saved" : "Save"; chrome(); } else render(); return; }
   if(el = q("[data-contact]")){ const k = el.dataset.contact, s = LS.get("radar_contacts",[]), on = !s.includes(k); LS.set("radar_contacts", on ? s.concat(k) : s.filter(x=>x!==k)); toast(on ? "Added to your contact list" : "Removed from your list");
     if($("dlg").open){ el.textContent = on ? "✓ In my list" : "+ Contact list"; chrome(); } else render(); return; }
+  if(el = q("[data-hide]")){ const r = S.data.contents.find(x => String(x.id) === el.dataset.hide); if(!r) return;
+    const h = LS.get("radar_hidden", []); if(!h.includes(r.url)){ h.push(r.url); LS.set("radar_hidden", h.slice(-2000)); }
+    S.data.contents = S.data.contents.filter(x => x !== r); $("dlg").close(); render(); toast("Hidden. It won't show again."); return; }
   if(el = q("[data-gen]")){ const r = S.data.contents.find(x=>String(x.id)===el.dataset.gen); if(r) openHooks(r._angle, r); return; }
   if(el = q("[data-adapt]")){ openHooks(el.dataset.adapt, null); return; }
   if(el = q("[data-creator]")){ const k = el.dataset.creator, c = creators().find(x=>x.k===k); S.plats.clear(); Object.assign(S,{tab:"feed",sig:"all",angle:"all",shown:36,q:c?(c.name||""):""}); if($("dlg").open) $("dlg").close(); render(); scrollTo({top:0}); return; }
