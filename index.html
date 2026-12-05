@@ -1522,7 +1522,7 @@ const apiOnboard = input => TEST ? Promise.all([demo(), wait(8500)]).then(([d]) 
 async function apiShort(c){
   if(TEST){ const d = await demo(); await wait(3000 + Math.random() * 3000); return JSON.parse(JSON.stringify((d.short || []).find(r => r.competitor && r.competitor.domain === c.domain) || { posts:[] })); }
   for(let i = 0; i < 9; i++){
-    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, t:OBR && OBR.ticket }) }).then(x => x.json()).catch(() => null);
+    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, what:[c.why, c.goal].filter(Boolean).join(" · "), t:OBR && OBR.ticket }) }).then(x => x.json()).catch(() => null);
     if(r && !r.pending) return r; await wait(8000);
   }
   return { posts:[] };

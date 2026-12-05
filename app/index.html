@@ -1569,7 +1569,7 @@ async function shortTicket(list){
 async function fetchShort(c, t){
   if(!t) return { competitor:c, posts:[] };
   for(let i = 0; i < 10; i++){
-    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, t }) }).then(x => x.json()).catch(() => null);
+    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, what:[c.why, c.goal].filter(Boolean).join(" · "), t }) }).then(x => x.json()).catch(() => null);
     if(r && r.denied) return { competitor:c, posts:[] };
     if(r && !r.pending){ r.competitor = c; return r; } await new Promise(z => setTimeout(z, 8000));
   }
