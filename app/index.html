@@ -1597,8 +1597,8 @@ async function runDeep(fresh){
     }
     keep(c, { status:"failed", posts:[] });
   };
-  // 3 concurrents à la fois (limite de mémoire Apify)
-  const q = need.slice(); await Promise.all([0, 1, 2].map(async () => { while(q.length && live()) await one(q.shift()); }));
+  // 6 scans à la fois (compte Apify payant : plus de mémoire)
+  const q = need.slice(); await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while(q.length && live()) await one(q.shift()); }));
   if(live()){ runDeep.busy = false; S.deepRun = null; prodRender(); }
 }
 /* ticket de scan (n8n) : sans lui, TikTok / Instagram refusent l'appel */
@@ -1894,7 +1894,7 @@ function pageFeed(){
   const busy = S.deepRun || S.shortWait, nOpen = out.filter(r => !r._lock).length;
   const seg = (items, cur, attr) => `<div class="seg" role="group">${items.map(([k, n]) => `<button type="button" class="${cur === k ? "on" : ""}" ${attr}="${k}" aria-pressed="${cur === k}">${n}</button>`).join("")}</div>`;
   return `<div class="fhead"><div><h1>${esc(prodName())}</h1>
-      <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `scanning ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total}, new posts appear as they come` : "loading"}</span>` : ""}</p></div>
+      <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `full scan ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} · 10 to 20 min, posts appear as each one finishes` : "loading"}</span>` : ""}</p></div>
       <div class="ftools">${seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
         ${long.length ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
     ${coach()}
@@ -2032,7 +2032,8 @@ async function startSearch(q){
   d.input = q; d.at = new Date().toISOString(); d.joined = true; d.deep = {}; d.short = [];
   // gratuit : les 3 concurrents les plus proches (TikTok + Instagram) ; Pro : le scan complet part tout seul (prodLoad → runDeep)
   const direct = d.competitors.filter(c => c.type === "direct");
-  d.spy = PRO() ? [] : (direct.length >= 3 ? direct : d.competitors).slice(0, 3).map(c => ({ competitor:c, posts:[] }));
+  // les 3 plus proches d'abord (rapide, ~1 min) pour que le flux ne reste pas vide ; Pro : le scan complet tourne en même temps
+  d.spy = (direct.length >= 3 ? direct : d.competitors).slice(0, 3).map(c => ({ competitor:c, posts:[] }));
   try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
   LSAuth.saveScan(d).then(id => { if(!id) return; const o = LS.get("radar_onboard", null); if(o && o.at === d.at){ o.scan_id = id; LS.set("radar_onboard", o); } LSAuth.listScans().then(l => { S.remote = l; sideRender(); }).catch(() => {}); }).catch(() => {});
   S.deepMem = null; S.shown = 40; S.psort = "signal"; S.fmt = "";
