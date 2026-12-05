@@ -220,6 +220,18 @@ section.s{padding:110px 0;position:relative}
 .plan li{display:flex;gap:10px}
 .plan li:before{content:"✓";font-weight:700;color:var(--g700)}
 .plan .btn{margin-top:auto}
+.bill{display:inline-flex;gap:4px;margin-top:34px;padding:4px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
+.bill button{font:inherit;font-size:14.5px;font-weight:600;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.bill button.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(10,10,8,.06),0 4px 14px -6px rgba(10,10,8,.18)}
+.bill em{font-style:normal;font-size:12px;font-weight:700;background:var(--lemon);color:var(--ink);border-radius:999px;padding:2px 8px}
+.plans{margin-top:30px}
+.plan .price b{font-weight:inherit}
+.bnote{margin:0 0 14px;font-size:13px;color:var(--mute);min-height:1.4em}
+.plan li b{font-weight:650;color:var(--ink)}
+.plan .ptag{font-style:normal;font-size:11px;font-weight:700;background:var(--tint);border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.plans .plan li{display:block;position:relative;padding-left:24px}
+.plans .plan li:before{position:absolute;left:0;top:0}
+.pfoot{margin:26px 0 0;color:var(--mute);font-size:15px}
 
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
 details{border-bottom:1px solid var(--line);padding:20px 4px}
@@ -1085,16 +1097,21 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 
 <section class="s center" id="pricing" style="padding-top:0">
   <div class="wrap">
-    <h2 class="h2">Start for free.</h2>
-    <p class="lead">One full analysis on us. No credit card.</p>
-    <div class="plans">
-      <div class="plan"><h3>Starter</h3><div class="price"><span data-cur>$</span>0</div><p class="desc">Try it on one app.</p>
-        <ul><li>1 full analysis</li><li>All sources</li><li>Intent signals and creators</li></ul><button class="btn line" data-start>Get started</button></div>
-      <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price"><span data-cur>$</span>49<small> / month</small></div><p class="desc">Track your market every week.</p>
-        <ul><li>20 analyses per month</li><li>Creator deep-dive</li><li>Hidden gems and hooks</li><li>CSV export</li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
-      <div class="plan"><h3>Agency</h3><div class="price"><span data-cur>$</span>149<small> / month</small></div><p class="desc">Map your clients' markets.</p>
-        <ul><li>Unlimited analyses</li><li>Multiple client workspaces</li><li>Alerts on new posts</li><li>Priority support</li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
+    <h2 class="h2">Start free. Upgrade when it works.</h2>
+    <p class="lead">Your first scan is on us. No credit card.</p>
+    <div class="bill" role="radiogroup" aria-label="Billing period">
+      <button type="button" role="radio" aria-checked="false" data-bill="m">Monthly</button>
+      <button type="button" role="radio" aria-checked="true" data-bill="y" class="on">Yearly <em>2 months free</em></button>
     </div>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><div class="price"><span data-cur>$</span>0</div><p class="bnote">Forever</p><p class="desc">See what's working in your market.</p>
+        <ul><li>1 light scan of your market</li><li>3 closest competitors</li><li>YouTube, TikTok and Instagram</li><li>Top posts visible, best ones blurred</li></ul><button class="btn line" data-start>Scan my product</button></div>
+      <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price" data-m="49" data-y="39"><span data-cur>$</span><b>39</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $468 yearly. You save $120.</p><p class="desc">Grow one product with what already works.</p>
+        <ul><li><b>Everything unblurred</b>, every competitor</li><li>Deep scan of up to 8 competitors</li><li>5 networks: YouTube, TikTok, Instagram, X and Meta ads</li><li>"Same audience": apps and games chasing your users</li><li>Hidden gems: small creators with a link or a code</li><li>Video ideas adapted to your product by AI</li><li>Weekly refresh + email of new winners <i class="ptag">Soon</i></li><li>Hook, script and slideshow creator <i class="ptag">Soon</i></li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
+      <div class="plan"><h3>Agency</h3><div class="price" data-m="149" data-y="119"><span data-cur>$</span><b>119</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $1,428 yearly. You save $360.</p><p class="desc">Run it for your clients.</p>
+        <ul><li>Everything in Pro</li><li>5 products or client workspaces</li><li>Up to 30 competitors tracked</li><li>Alerts when a competitor's post or ad takes off <i class="ptag">Soon</i></li><li>Creator lists and CSV export <i class="ptag">Soon</i></li><li>Priority support</li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
+    </div>
+    <p class="pfoot">One creator partnership that works pays for a year of Pro.</p>
   </div>
 </section>
 
@@ -1124,7 +1141,20 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 (() => { let c = "$"; try{ const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "", lg = navigator.language || "";
   if(tz === "Europe/London" || /-GB$/i.test(lg)) c = "£"; else if(/^Europe\//.test(tz)) c = "€"; }catch(e){}
   document.querySelectorAll("[data-cur]").forEach(x => x.textContent = c);
-  const gb = c === "£"; if(gb) document.querySelectorAll(".plan .price").forEach(x => x.innerHTML = x.innerHTML.replace(/>49</,">45<").replace(/>149</,">129<")); })();</script>
+  /* prix : USD/EUR identiques, GBP ajusté ; annuel par défaut */
+  const GBP = { 49:45, 39:36, 149:129, 119:104 };
+  const val = n => c === "£" ? (GBP[n] || n) : n;
+  const money = n => c === "€" ? n.toLocaleString("fr-FR") + " €" : c + n.toLocaleString("en-US");
+  if(c === "€") document.querySelectorAll(".plan .price [data-cur]").forEach(x => { const pr = x.parentNode, sm = pr.querySelector("small"); x.textContent = ""; if(sm) sm.insertAdjacentText("beforebegin", " €"); else pr.insertAdjacentText("beforeend", " €"); });
+  window.LSBill = "y";
+  const setBill = b => { window.LSBill = b;
+    document.querySelectorAll(".bill button").forEach(x => { const on = x.dataset.bill === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    document.querySelectorAll(".plan .price[data-m]").forEach(pr => { const m = val(+pr.dataset.m), y = val(+pr.dataset.y);
+      pr.querySelector("b").textContent = b === "y" ? y : m;
+      const note = pr.parentNode.querySelector(".bnote");
+      note.textContent = b === "y" ? note.dataset.py.replace("{y}", money(y * 12)).replace("{s}", money((m - y) * 12)) : note.dataset.pm; }); };
+  document.querySelectorAll(".bill button").forEach(x => x.onclick = () => setBill(x.dataset.bill));
+  setBill("y"); })();</script>
 
 <!-- onboarding -->
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="Scanning your market">
@@ -1337,7 +1367,7 @@ let pendingBuy = "";
 function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", L" : "L") + "emonspy will look for everything published about it."; $("fApp").app.value = ""; open("ovApp"); }
 function startAnalyze(app){ app = (app||"").trim(); if(!app) { document.querySelector(".hero [name=app]").focus(); return; } runScan(app); }
 document.querySelectorAll("[data-start]").forEach(b => b.onclick = async () => { lastApp = ""; pendingApp = "__dash"; if(await LSAuth.user()) { location.href = "app/"; return; } signupMode(false); open("ovSignup"); });
-document.querySelectorAll("[data-buy]").forEach(b => b.onclick = async () => { pendingBuy = b.dataset.buy; if(await LSAuth.user()) { afterAuth(); return; } signupMode(false); $("suSub").textContent = "Create your account, then pay securely with Stripe."; open("ovSignup"); });
+document.querySelectorAll("[data-buy]").forEach(b => b.onclick = async () => { pendingBuy = b.dataset.buy + (window.LSBill === "y" ? "_y" : ""); if(await LSAuth.user()) { afterAuth(); return; } signupMode(false); $("suSub").textContent = "Create your account, then pay securely with Stripe."; open("ovSignup"); });
 document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => startAnalyze(b.dataset.try));
 document.querySelectorAll("[data-search]").forEach(f => f.onsubmit = e => { e.preventDefault(); startAnalyze(f.app.value); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);

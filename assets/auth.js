@@ -6,6 +6,9 @@
   const PAY = {
     pro: "https://buy.stripe.com/7sYdR9aencal16ofph9fW05",
     agency: "https://buy.stripe.com/3cIdR9euDa2ddTa3Gz9fW06",
+    // annuel : liens Stripe à créer (Pro 468 $/an, Agency 1 428 $/an). Vide = repli sur le mensuel.
+    pro_y: "",
+    agency_y: "",
     portal: "https://billing.stripe.com/p/login/8x2aEX9aj5LX3ew1yr9fW00"
   };
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -85,7 +88,7 @@
     },
     // paiement
     async checkout(plan){
-      const p = await Auth.profile(true); const link = PAY[plan] || PAY.pro;
+      const p = await Auth.profile(true); const link = PAY[plan] || PAY[String(plan).replace(/_y$/, "")] || PAY.pro;
       if(!p) return false;
       location.href = link + "?client_reference_id=" + encodeURIComponent(p.id) + "&prefilled_email=" + encodeURIComponent(p.email || "");
       return true;
