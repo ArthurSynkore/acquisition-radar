@@ -602,7 +602,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 /* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
 .ls-how{padding:120px 0 0}
 .hw-track{position:relative;height:520vh;margin-left:auto;margin-right:auto}
-.hw-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
+.hw-stage{position:sticky;top:0;height:100vh;will-change:transform;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
 .hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
 .hw-vis{position:relative}
 .hw-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -613,15 +613,14 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-railwrap{position:absolute!important;left:0;right:0;top:0;height:100%!important;pointer-events:none;z-index:0}
 .hw-rail{position:relative}
 .hw-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
-.hw-fill{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;height:0;background:var(--ink);border-radius:2px}
+.hw-fill{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:top;transform:scaleY(0);will-change:transform}
 .hw-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .3s,border-color .3s}
 .hw-dot.on{background:var(--lemon);border-color:var(--ink)}
 
 /* texte : fixe, change en douceur */
 .hw-txt{position:relative}
-.hw-t{position:absolute;left:18px;right:0;top:calc(var(--a) - 14px);opacity:0;transform:translateY(12px);filter:blur(3px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease;pointer-events:none}
-.hw-t.on{opacity:1;transform:none;filter:none}
-.hw-t.past{transform:translateY(-12px)}
+.hw-t{position:absolute;left:18px;right:0;top:calc(var(--a) - 14px);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.hw-t.on{opacity:1}
 .hw-t h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
 .hw-t p{margin:0;color:var(--body);font-size:17px;line-height:1.5;max-width:34ch}
 .ls-k{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -644,7 +643,8 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-sk-row i+i{background:#E5E1D6;width:96px}
 .hw-sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 .hw-sk-g i{height:52px;border-radius:8px;background:#EFEBE0}
-.hw-scan{position:absolute;left:0;right:0;top:44px;height:64px;background:linear-gradient(180deg,rgba(255,212,0,0),rgba(255,212,0,.55) 70%,var(--lemon) 72%,rgba(255,212,0,0) 74%);mix-blend-mode:multiply;opacity:0}
+.hw-scan{position:absolute;left:0;right:0;top:44px;height:64px;background:linear-gradient(180deg,rgba(255,212,0,0),rgba(255,212,0,.4) 70%,rgba(255,212,0,.9) 72%,rgba(255,212,0,0) 74%);opacity:0;will-change:transform}
+.hw-s:not(.on) *{animation-play-state:paused!important}
 .hw-s.on .hw-scan{animation:lsScan 2.6s cubic-bezier(.5,0,.5,1) infinite;opacity:1}
 @keyframes lsScan{0%{transform:translateY(-60px)}100%{transform:translateY(260px)}}
 .hw-attrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:540px}
@@ -1624,7 +1624,7 @@ $("resClose").onclick = closeRes;
           cuts.forEach((c, i) => pg.classList.toggle("k" + (i + 1), p >= c));
           if(p >= cuts[5] && !done6){ done6 = true; count(nums[1] || nums[0], 1200); }
           if(p >= cuts[6] && !done7 && nums[1]){ done7 = true; count(nums[0], 1000); } };
-        addEventListener("scroll", onPain, { passive:true }); onPain();
+        let pt = false; addEventListener("scroll", () => { if(!pt){ pt = true; requestAnimationFrame(() => { pt = false; onPain(); }); } }, { passive:true }); onPain();
       } else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){
         pg.classList.add("go"); note.classList.add("in"); o.disconnect();
         setTimeout(() => count(nums[1] || nums[0], 1400), 6400);
@@ -1647,7 +1647,7 @@ $("resClose").onclick = closeRes;
     if(!track) return;
     const box = track.querySelector(".hw-stage .hw-grid"), stage = track.querySelector(".hw-stage");
     const G = box.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-    Y0 = Math.round(innerHeight * .5);
+    Y0 = Math.round(innerHeight * .4);
     box.style.setProperty("--a", (Y0 - G) + "px");
     D = (track.offsetHeight - innerHeight) / scenes.length;
     dots.forEach((d, i) => d.style.top = (Y0 + i * D) + "px");
@@ -1667,8 +1667,8 @@ $("resClose").onclick = closeRes;
     const seg = 1 / scenes.length, i = Math.min(scenes.length - 1, Math.floor(p / seg));
     const t = clamp((p - i * seg) / seg, 0, 1);
     // comme avant : le remplissage noir suit le milieu de l'écran
-    const mid = innerHeight * .5, fillH = clamp(mid - r.top, 0, r.height);
-    if(hwFill) hwFill.style.height = fillH + "px";
+    const mid = Y0, fillH = clamp(mid - r.top, 0, r.height);
+    if(hwFill) hwFill.style.transform = "scaleY(" + (fillH / r.height).toFixed(5) + ")";
     const a = clamp(Math.floor((fillH - Y0) / D + .02), 0, scenes.length - 1);
     dots.forEach((d, k) => d.classList.toggle("on", k <= a));
     if(a !== cur){ cur = a;
@@ -1683,13 +1683,13 @@ $("resClose").onclick = closeRes;
       on(scenes[1], "lk", u >= .42);
       stagger(S2g, u, .45, 1);
       const n = S2g.filter(x => x.classList.contains("in") && x.offsetParent).length, tot = S2g.filter(x => x.offsetParent).length;
-      if(hwCount) hwCount.textContent = "+" + (n ? n + (n === tot ? 18 : 0) : 0);
+      if(hwCount){ const v = "+" + (n ? n + (n === tot ? 18 : 0) : 0); if(hwCount.textContent !== v) hwCount.textContent = v; }
     }
     if(a === 2){
       stagger(S3b, u, .04, .2);
       stagger(S3s, u, .3, .65);
       on(scenes[2], "mt", u >= .7);
-      if(hwVisits) hwVisits.textContent = "≈" + Math.round(4300 * smooth(clamp((u - .66) / .3, 0, 1))).toLocaleString("en-US");
+      if(hwVisits){ const v = "≈" + (Math.round(43 * smooth(clamp((u - .66) / .3, 0, 1))) * 100).toLocaleString("en-US"); if(hwVisits.textContent !== v) hwVisits.textContent = v; }
     }
     if(a === 3){
       on(scenes[3], "c1", u >= .04);
