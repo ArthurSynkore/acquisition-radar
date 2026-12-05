@@ -1482,7 +1482,17 @@ function upgrade(){
     b.disabled = true; b.querySelector("em").textContent = "Opening Stripe…"; await LSAuth.checkout(b.dataset.plan); });
 }
 async function boot(){
-  const qs = new URLSearchParams(location.search), local = LS.get("radar_user", null);
+  const qs = new URLSearchParams(location.search);
+  // rejouer un scan enregistré (app/?replay=0tobillions) : aucun appel payant, rien n'est sauvegardé
+  if(qs.get("replay")){
+    const name = qs.get("replay").replace(/[^a-z0-9_-]/gi, "");
+    const d = await fetch("../assets/replays/" + name + ".json", { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if(d){ S.deepMem = null; localStorage.setItem("radar_onboard", JSON.stringify(d));
+      if(!LS.get("radar_user", null)) LS.set("radar_user", { name:"Test", email:"", plan:"agency", test:true });
+      acctBtn(); prodLoad(); toast("Replay: saved scan of " + (d.input || name) + ". No credits used.", 5000); return; }
+  }
+  const local = LS.get("radar_user", null);
+  { const o0 = LS.get("radar_onboard", null); if(o0 && o0.replay) localStorage.removeItem("radar_onboard"); }
   if(local && local.test){ acctBtn(); prodLoad(); return; }
   let u = null; try{ u = await LSAuth.user(); }catch(e){}
   if(!u){ localStorage.removeItem("radar_user"); location.replace("../?login=1"); return; }
