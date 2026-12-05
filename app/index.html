@@ -526,6 +526,11 @@ dialog.wide{width:min(1180px,96vw)}
 .gemb{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:#0A0A0A;color:#FFD400;font-variant-numeric:tabular-nums}
 .deepbar{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:var(--mute)}
 .deepbar .spin{width:14px;height:14px;border:2px solid #E8E4D8;border-top-color:#0A0A0A;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+.ssb{position:absolute;left:8px;bottom:44px;z-index:2;font-size:11px;font-weight:700;background:#FFD400;color:#0A0A0A;border-radius:6px;padding:2px 7px}
+.soonb{float:right;margin-top:6px;border:1.5px dashed #0A0A0A;background:#fff;font-weight:650}
+.soonb em{font-style:normal;font-size:11px;font-weight:700;background:#FFD400;border-radius:999px;padding:1px 8px;margin-left:4px}
+.galmute{position:absolute;right:12px;top:12px;z-index:4;border:0;border-radius:999px;padding:6px 12px;background:rgba(10,10,8,.6);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.galn{position:absolute;left:12px;top:12px;z-index:4;border-radius:999px;padding:4px 10px;background:rgba(10,10,8,.6);color:#fff;font-weight:600;font-size:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1070,7 +1075,7 @@ function openDetail(id){
     <div class="box green"><h4>Hook · ${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</h4><div class="big">“${esc(r._hook)}”</div></div>`}
     ${mine.length>1?`<button class="more-posts" data-creator="${esc(ckey(r))}"><div class="mp-top"><b class="n">${mine.length}</b><span>posts about ${esc(r.app)} by ${esc(r.author_name||"this creator")}<small>${fmt(mine.reduce((s,x)=>s+(x.views||0),0))} views in total · see them all</small></span><span class="arr">→</span></div><div class="mp-strip">${mine.slice(0,7).map(x=>`<span data-id="${x.id}" class="${x===r?"cur":""} ${x.platform==="youtube"?"w":""}">${img(x)}<i class="n">${fmt(x.views||x.likes)}</i></span>`).join("")}</div></button>`:""}
     ${w.length?`<div class="box"><h4>Why it counts</h4>This post ${w.join(", ")}.</div>`:""}
-    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${PROD && !isAd ? `<button class="btn adapt" data-gen="${r.id}">✨ Adapt to my product</button>` : ""}${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
+    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${PROD && !isAd ? `<button class="btn adapt" data-gen="${r.id}">✨ Adapt to my product</button>` : ""}${PROD && r.kind === "slideshow" ? `<button class="btn soonb" data-soon>🖼️ Make my slideshow <em>Coming soon</em></button>` : ""}${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
     <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <div class="dtext">${esc(r.text||"")}</div>
   </div></div>`;
@@ -1087,16 +1092,19 @@ function mediaHtml(r){
   if(m.video) return `<div class="vbox vid"><video id="nv" src="${esc(m.video)}" ${th?`poster="${esc(th)}"`:""} playsinline loop preload="auto"></video></div>${ctrls(true)}`;
   const imgs = m.images && m.images.length ? m.images : [];
   const photoOnly = !m.stored || (r.platform==="meta_ads" && (r.extra||{}).media==="image") || (r.platform==="instagram" && r.kind==="post");
-  if(imgs.length && photoOnly) return galHtml(imgs);
+  if(imgs.length && photoOnly) return galHtml(imgs, m.music);
   if(!m.stored && !imgs.length && th) return galHtml([th]);
   return `<div class="vbox still" id="mwait">${th?`<img src="${esc(th)}" alt="">`:""}<span class="mload"><span class="sp"></span>Loading the video</span></div>`;
 }
-function galHtml(imgs){ return `<div class="vbox gal" id="gal">${imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div>${imgs.length>1?`<button class="galnav l" data-gal="-1" aria-label="Previous">‹</button><button class="galnav r" data-gal="1" aria-label="Next">›</button><div class="galdots">${imgs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`; }
+function galHtml(imgs, music){ return `<div class="vbox gal" id="gal">${imgs.map(u=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`).join("")}</div>${music ? `<audio id="gmus" src="${esc(music)}" loop></audio><button class="galmute" id="gmute" aria-label="Sound">♪ Sound on</button>` : ""}${imgs.length>1 ? `<span class="galn" id="galn">1 / ${imgs.length}</span>` : ""}${imgs.length>1?`<button class="galnav l" data-gal="-1" aria-label="Previous">‹</button><button class="galnav r" data-gal="1" aria-label="Next">›</button><div class="galdots">${imgs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`; }
 async function fetchMedia(r){
-  if(MED[r.url]) return MED[r.url]; const k = localStorage.getItem("acq_key"); if(!k) return null;
+  if(MED[r.url]) return MED[r.url];
+  // TikTok : gratuit, sans clé. Instagram / pubs Meta : clé interne ou ticket du compte
+  const k = localStorage.getItem("acq_key") || "", t = S.ticket || (OBD && OBD.ticket) || "";
+  if(r.platform !== "tiktok" && !k && !t) return null;
   try{ const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 58000);
-    const d = await (await fetch(API + "/acq-media?k=" + encodeURIComponent(k) + "&url=" + encodeURIComponent(r.url), {signal:ctl.signal})).json();
-    if(d && d.ok){ MED[r.url] = { video:d.video_url||null, images:d.images||[], stored:false }; return MED[r.url]; } }catch(e){}
+    const d = await (await fetch(API + "/acq-media?url=" + encodeURIComponent(r.url) + (k ? "&k=" + encodeURIComponent(k) : "") + (t ? "&t=" + encodeURIComponent(t) : ""), {signal:ctl.signal})).json();
+    if(d && d.ok){ MED[r.url] = { video:d.video_url||null, images:d.images||[], music:d.music||null, poster:d.poster||null, stored:false }; if(d.kind === "slideshow") r.kind = "slideshow"; return MED[r.url]; } }catch(e){}
   return null;
 }
 async function refreshMedia(r){
@@ -1104,7 +1112,8 @@ async function refreshMedia(r){
   const m = await fetchMedia(r);
   if(!$("pl") || PL.cur !== id) return;
   if(m){ $("pl").innerHTML = mediaHtml(r); initPlayer(r, true); }
-  else { const th = thumbFor(r); $("pl").innerHTML = galHtml(th ? [th] : []); }
+  else if(r.platform === "tiktok"){ $("pl").innerHTML = embed(r); }
+  else { const th = thumbFor(r); $("pl").innerHTML = galHtml(th ? [th] : []); initPlayer(r, true); }
 }
 
 /* ---------- custom player ---------- */
@@ -1120,18 +1129,27 @@ playerHtml.ctrls = (vol) => `<div class="vclick" id="vclick"><span class="bigpla
     <div class="ctrl"><button class="cb" id="cPlay" aria-label="Play or pause">${PI.pause}</button><span class="ct n" id="cT">0:00</span><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="ct n" id="cD">0:00</span><button class="cb" id="cMute" aria-label="Mute">${PI.vol}</button>${vol?`<input type="range" id="cVol" class="vol" min="0" max="100" value="100" aria-label="Volume">`:""}</div>`;
 function playerHtml2(r){
   const ctrls = playerHtml.ctrls;
+  // TikTok : on récupère le MP4 (ou les images du slideshow) et on le lit dans notre lecteur, sans interface TikTok
+  if(r.platform==="tiktok" && !MED[r.url]){ const th = thumbFor(r); return `<div class="vbox still" id="mwait">${th?`<img src="${esc(th)}" alt="">`:""}<span class="mload"><span class="sp"></span>Loading the video</span></div>`; }
+  if(r.platform==="tiktok") return mediaHtml(r);
   const tt = r.platform==="tiktok" && (r.url.match(/video\/(\d+)/)||[])[1];
   if(tt) return `<div class="vbox tt"><iframe id="ttp" src="https://www.tiktok.com/player/v1/${tt}?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0" allow="autoplay; encrypted-media; fullscreen"></iframe></div>${ctrls(false)}`;
   if(r.platform==="instagram" || r.platform==="meta_ads") return mediaHtml(r);
   return embed(r);
 }
-const PL = { stop(){ clearInterval(this.t); try{ this.vid && (this.vid.pause(), this.vid.removeAttribute("src"), this.vid.load()); }catch(e){} this.vid = null; if(this.msg) removeEventListener("message", this.msg); try{ this.yt && this.yt.destroy(); }catch(e){} this.yt = null; this.msg = null; } };
+const PL = { stop(){ clearInterval(this.t); try{ this.aud && this.aud.pause(); }catch(e){} this.aud = null; try{ this.vid && (this.vid.pause(), this.vid.removeAttribute("src"), this.vid.load()); }catch(e){} this.vid = null; if(this.msg) removeEventListener("message", this.msg); try{ this.yt && this.yt.destroy(); }catch(e){} this.yt = null; this.msg = null; } };
 function initPlayer(r, again){
   PL.stop(); PL.cur = r.id;
   if($("mwait")) { refreshMedia(r); return; }
   if($("gal")){ const g = $("gal"), dots = [...document.querySelectorAll(".galdots i")];
-    g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d,j)=>d.classList.toggle("on", i===j)); };
-    document.querySelectorAll("[data-gal]").forEach(b => b.onclick = ev => { ev.stopPropagation(); g.scrollBy({left:g.clientWidth*Number(b.dataset.gal), behavior:"smooth"}); }); return; }
+    const n = g.children.length;
+    g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); dots.forEach((d,j)=>d.classList.toggle("on", i===j)); if($("galn")) $("galn").textContent = (i + 1) + " / " + n; };
+    document.querySelectorAll("[data-gal]").forEach(b => b.onclick = ev => { ev.stopPropagation(); clearInterval(PL.t); g.scrollBy({left:g.clientWidth*Number(b.dataset.gal), behavior:"smooth"}); });
+    // slideshow : défilement automatique comme sur TikTok, musique si disponible
+    if(n > 1) PL.t = setInterval(() => { const i = Math.round(g.scrollLeft / g.clientWidth); g.scrollTo({ left:(i + 1 >= n ? 0 : i + 1) * g.clientWidth, behavior:"smooth" }); }, 3000);
+    const au = $("gmus"); if(au){ PL.aud = au; au.volume = .8; au.play().then(() => { $("gmute").textContent = "♪ Sound off"; }).catch(() => {});
+      $("gmute").onclick = ev => { ev.stopPropagation(); if(au.paused){ au.play().catch(()=>{}); $("gmute").textContent = "♪ Sound off"; } else { au.pause(); $("gmute").textContent = "♪ Sound on"; } }; }
+    return; }
   const st = { t:0, d:0, playing:true, muted:false, seeking:false };
   const ui = () => { if(!$("cPlay")) return; $("cPlay").innerHTML = st.playing ? PI.pause : PI.play; $("bigplay").hidden = st.playing; $("cMute").innerHTML = st.muted ? PI.mute : PI.vol;
     $("cT").textContent = tfmt(st.t); $("cD").textContent = tfmt(st.d); if(!st.seeking && st.d) { $("cSeek").value = Math.round(st.t/st.d*1000); $("cSeek").style.setProperty("--p", (st.t/st.d*100)+"%"); } };
@@ -1243,7 +1261,8 @@ function prodLoad(){
   // deep scan : toutes les vidéos pertinentes du concurrent (YouTube, TikTok, Instagram), pépites comprises
   (OBD && OBD.competitors || []).forEach(c => { if(!hasDeep(c.domain)) return; const rk = {};
     deep[c.domain].posts.forEach(x => { rk[x.platform] = (rk[x.platform] || 0) + 1; push({ competitor:c }, x, rk[x.platform] - 1, x.platform);
-      Object.assign(recs[recs.length - 1], { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true }); }); });
+      const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true });
+      if(x.kind === "slideshow" || x.kind === "carousel"){ rec.kind = "slideshow"; rec.extra = Object.assign({}, rec.extra, { images:(x.images || []).slice(0, 20) }); } }); });
   S.data = { apps:[], contents:recs, runs:[] }; enrich();
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
   recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
@@ -1275,6 +1294,7 @@ async function runDeep(fresh){
   }
   const tk = await LSAuth.ticket(list).catch(() => null);
   if(!tk || !tk.ok || tk.plan === "free"){ runDeep.busy = false; S.deepRun = null; prodRender(); if(tk && tk.reason !== "used") toast("Deep scan unavailable: " + ((tk && tk.reason) || "network"), 5000); return; }
+  S.ticket = tk.ticket;
   const kind = (o.product || {}).kind || "";
   const keep = (c, r) => {
     const posts = (r.posts || []).map(x => Object.assign({}, x, { desc:String(x.desc || "").slice(0, 300) }));
@@ -1325,7 +1345,7 @@ const isGem = r => r._deep ? !!r._gem : ((r.views || 0) < 100000 && estVisits(r)
 const nfmt = n => "≈" + Number(n).toLocaleString("en-US");
 function prodCard(r){
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null, bd = BADGE.find(t => r._tags.includes(t));
-  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
+  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}${r.kind === "slideshow" ? `<span class="ssb">🖼️ Slideshow${((r.extra||{}).images||[]).length > 1 ? " · " + r.extra.images.length : ""}</span>` : ""}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
       <span class="cf" title="${esc(r._comp.name)}"><img src="${pfav(r._comp.domain)}" alt="${esc(r._comp.name)}"></span>
       <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${S.showX && r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)}</span>`:""}</div></div>
     <div class="cbody">
@@ -1353,6 +1373,8 @@ function prodRender(){
   if(S.plats.size) L = L.filter(r => S.plats.has(r.platform));
   const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
   if(S.pang !== "all") L = L.filter(r => r._angle === S.pang);
+  const nss = L.filter(r => r.kind === "slideshow").length;
+  if(S.fmt === "slideshow") L = L.filter(r => r.kind === "slideshow");
   if(S.onlyX) L = L.filter(r => r._x >= 2);
   const sc = { signal:(a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)), views:(a,b) => (b.views||0) - (a.views||0), outlier:(a,b) => b._x - a._x, recent:(a,b) => new Date(b.posted_at||0) - new Date(a.posted_at||0) }[S.psort || "signal"];
   const open_ = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc); L = [];
@@ -1361,6 +1383,7 @@ function prodRender(){
   const sel = cs.find(c => c.domain === S.comp);
   const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
     .concat(["tiktok","instagram","youtube"].filter(k => pc[k] || (S.shortWait && k !== "youtube")).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
+    .concat([`<button class="pill chk ${S.fmt==="slideshow"?"sel":""}" data-fmt="slideshow"><span class="ck"></span>🖼️ Slideshows<span class="c">${nss}</span></button>`])
     .concat(SOON.map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
   $("view").innerHTML = `<div class="pd">
     <aside class="pside">
@@ -1371,7 +1394,7 @@ function prodRender(){
       ${pro ? "" : `<div class="minup"><b>You're on the light scan</b><p>Pro unlocks every competitor, their best posts, TikTok, Instagram, X and Meta ads.</p><button class="btn" data-upgrade>Unlock with Pro</button></div>`}
     </aside>
     <section>
-      <div class="phead"><div><h1>${sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b style="color:var(--ink)">${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p>${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} competitors done. New posts appear as they come in.</p>` : ""}</div></div>
+      <div class="phead"><button class="btn soonb" type="button" data-soon>🖼️ Create my slideshows <em>Coming soon</em></button><div><h1>${sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b style="color:var(--ink)">${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p>${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} competitors done. New posts appear as they come in.</p>` : ""}</div></div>
       <div class="pf2">${pills}
         <details class="adv2 ml" ${S.advOpen ? "open" : ""}><summary class="btn">Advanced filters${(S.psort && S.psort !== "signal") || S.onlyX || S.showX ? ` <span class="badge">•</span>` : ""}</summary>
           <div class="advp"><label>Sort by<select class="field" id="pSort">${[["signal","Traffic signals"],["views","Most views"],["outlier","Biggest outliers"],["recent","Most recent"]].map(([k,n]) => `<option value="${k}" ${(S.psort||"signal")===k?"selected":""}>${n}</option>`).join("")}</select></label>
@@ -1394,8 +1417,10 @@ document.addEventListener("change", ev => { const t = ev.target; if(!t.id) retur
   if(t.id === "pShowX"){ S.showX = t.checked; S.advOpen = true; prodRender(); } });
 document.addEventListener("toggle", ev => { if(ev.target.classList && ev.target.classList.contains("adv2")) S.advOpen = ev.target.open; }, true);
 document.addEventListener("click", ev => {
-  const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp]"); if(!el) return;
+  const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
+  if(el.dataset.soon !== undefined){ toast("Coming soon: Lemonspy will turn the slideshows that work in your market into ready-to-post slideshows for your product.", 6000); return; }
+  if(el.dataset.fmt){ S.fmt = S.fmt === el.dataset.fmt ? "" : el.dataset.fmt; prodRender(); return; }
   if(el.dataset.upgrade !== undefined){ upgrade(); return; }
   if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
   if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; prodRender(); scrollTo({top:0}); return; }
