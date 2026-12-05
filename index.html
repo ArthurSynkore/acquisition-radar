@@ -231,10 +231,22 @@ section.s{padding:110px 0;position:relative}
 .plan .ptag{font-style:normal;font-size:11px;font-weight:700;background:var(--tint);border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 .plans .plan li{display:block;position:relative;padding-left:24px}
 .plans .plan li:before{position:absolute;left:0;top:0}
-.pfoot{margin:26px 0 0;color:var(--mute);font-size:15px}
+.pfoot{margin:22px 0 0;color:var(--mute);font-size:15px}
 
 /* Prix : panneau noir arrondi + lueurs vertes organiques sous les cartes */
-.pdark{position:relative;isolation:isolate;overflow:hidden;max-width:1320px;margin:0 auto;width:calc(100% - 40px);box-sizing:border-box;border-radius:36px;background:#070807;padding:84px 0 92px;color:#fff}
+.pdark{position:relative;isolation:isolate;overflow:hidden;max-width:1180px;margin:0 auto;width:calc(100% - 40px);box-sizing:border-box;border-radius:32px;background:#070807;padding:52px 0 56px;color:#fff}
+.pdark .h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:8px}
+.pdark .lead{font-size:16px}
+.pdark .bill{margin-top:22px}
+.pdark .plans{max-width:960px;margin:22px auto 0;gap:14px}
+.pdark .plan{padding:20px 22px;border-radius:18px}
+.pdark .plan .price{font-size:36px;margin:8px 0 0}
+.pdark .plan .price small{font-size:13.5px}
+.pdark .bnote{margin:2px 0 8px;font-size:12px;min-height:0}
+.pdark .plan .desc{margin:0 0 12px;font-size:14px}
+.pdark .plan ul{gap:6px;margin:0 0 16px;font-size:14px}
+.pdark .plan .tagp{left:22px}
+.pdark .plan .btn{padding-top:10px;padding-bottom:10px;font-size:14.5px}
 .pdark > .wrap{position:relative;z-index:1}
 .pdark .h2{color:#fff}
 .pdark .lead{color:rgba(255,255,255,.68)}
@@ -253,7 +265,7 @@ section.s{padding:110px 0;position:relative}
 .pglow .g5{width:30%;height:30%;left:4%;bottom:26%;background:radial-gradient(closest-side,rgba(60,240,130,.45),transparent 100%);animation-duration:24s;animation-delay:-8s}
 @keyframes pgDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-4%) scale(1.06)}100%{transform:translate(-4%,2%) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.pglow i{animation:none}}
-@media (max-width:860px){.pdark{width:calc(100% - 20px);border-radius:26px;padding:60px 0 70px}.pglow i{filter:blur(44px)}}
+@media (max-width:860px){.pdark{width:calc(100% - 20px);border-radius:24px;padding:44px 0 48px}.pglow i{filter:blur(44px)}}
 
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
 details{border-bottom:1px solid var(--line);padding:20px 4px}
@@ -1128,14 +1140,14 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
       <button type="button" role="radio" aria-checked="true" data-bill="y" class="on">Yearly <em>2 months free</em></button>
     </div>
     <div class="plans">
-      <div class="plan"><h3>Free</h3><div class="price"><span data-cur>$</span>0</div><p class="bnote">Forever</p><p class="desc">See what's working in your market.</p>
-        <ul><li>1 light scan of your market</li><li>3 closest competitors</li><li>YouTube, TikTok and Instagram</li><li>Top posts visible, best ones blurred</li></ul><button class="btn line" data-start>Scan my product</button></div>
-      <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price" data-m="49" data-y="39"><span data-cur>$</span><b>39</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $468 yearly. You save $120.</p><p class="desc">Grow one product with what already works.</p>
-        <ul><li><b>Everything unblurred</b>, every competitor</li><li>Deep scan of up to 8 competitors</li><li>5 networks: YouTube, TikTok, Instagram, X and Meta ads</li><li>"Same audience": apps and games chasing your users</li><li>Hidden gems: small creators with a link or a code</li><li>Video ideas adapted to your product by AI</li><li>Weekly refresh + email of new winners <i class="ptag">Soon</i></li><li>Hook, script and slideshow creator <i class="ptag">Soon</i></li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
+      <div class="plan"><h3>Free</h3><div class="price"><span data-cur>$</span>0</div><p class="bnote">Forever</p><p class="desc">Try it on your product.</p>
+        <ul><li>1 light scan, 3 competitors</li><li>Best results blurred</li></ul><button class="btn line" data-start>Scan my product</button></div>
+      <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price" data-m="49" data-y="39"><span data-cur>$</span><b>39</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $468 yearly. You save $120.</p><p class="desc">Grow one product.</p>
+        <ul><li><b>Everything unblurred</b></li><li>8 competitors, 5 networks + Meta ads</li><li>Hidden gems and same-audience apps</li><li>AI video ideas for your product</li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
       <div class="plan"><h3>Agency</h3><div class="price" data-m="149" data-y="119"><span data-cur>$</span><b>119</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $1,428 yearly. You save $360.</p><p class="desc">Run it for your clients.</p>
-        <ul><li>Everything in Pro</li><li>5 products or client workspaces</li><li>Up to 30 competitors tracked</li><li>Alerts when a competitor's post or ad takes off <i class="ptag">Soon</i></li><li>Creator lists and CSV export <i class="ptag">Soon</i></li><li>Priority support</li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
+        <ul><li>Everything in Pro</li><li>5 products, 30 competitors</li><li>Alerts and CSV export <i class="ptag">Soon</i></li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
     </div>
-    <p class="pfoot">One creator partnership that works pays for a year of Pro.</p>
+    <p class="pfoot">One video that brings you traffic pays for the year.</p>
   </div>
   </div>
 </section>
