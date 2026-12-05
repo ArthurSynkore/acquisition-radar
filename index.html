@@ -1469,7 +1469,7 @@ if(/[?&]login\b/.test(location.search)) setTimeout(() => { pendingApp = "__dash"
 $("fApp").onsubmit = e => { e.preventDefault(); closeAll(); runScan(e.target.app.value.trim()); };
 /* session réelle : la copie locale suit Supabase (un ancien compte local sans session est oublié) */
 (async () => { const u = await LSAuth.user(), loc = user();
-  if(u){ await LSAuth.profile(true); $("navLogin").textContent = "Dashboard"; }
+  if(u){ await LSAuth.profile(true); } // le bouton reste « Log in » ; connecté, il mène directement au dashboard
   else if(loc && !loc.test && !loc.pending) localStorage.removeItem("radar_user"); })();
 
 /* onboarding réel (light) */
