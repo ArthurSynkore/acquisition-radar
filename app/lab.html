@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lemonspy · Search lab</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#6F6C63;--soft:#9A968A;--line:#E7E3D8;--bg:#F6F4EC;--lemon:#FFD400}
+*{box-sizing:border-box}
+body{margin:0;font-family:Geist,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:var(--lemon);padding:14px 24px;display:flex;align-items:center;gap:12px}
+.top a{color:var(--ink);text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px}
+.top span{color:#5b5440;font-size:14px}
+main{max-width:1400px;margin:0 auto;padding:24px}
+h1{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+form{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+input,textarea{font:inherit;font-size:14.5px;border:1.5px solid #E3E0D6;border-radius:11px;padding:10px 12px;width:100%;background:#fff}
+textarea{resize:vertical;min-height:44px}
+button{font:inherit;cursor:pointer}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:11px;padding:10px 16px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.hist{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.hist button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.status{margin:18px 0;padding:12px 14px;background:#FFF6C7;border-radius:12px;font-size:14px;display:none}
+.icp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.box p,.box li{font-size:14px;line-height:1.45;margin:0}
+.box ul{margin:0;padding-left:18px}
+.strats{display:grid;grid-template-columns:repeat(5,minmax(240px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:240px}
+.col.up{outline:3px solid #22c55e}.col.down{opacity:.55}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ch b{font-size:16px}.ch .id{background:var(--lemon);border-radius:8px;padding:2px 8px;font-weight:800;margin-right:6px}
+.why{font-size:13px;color:var(--mute);margin:0}
+.qs{display:flex;flex-wrap:wrap;gap:5px}.qs span{background:#F1EFE7;border-radius:7px;padding:3px 7px;font-size:12px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kp div{background:#F8F7F2;border-radius:10px;padding:7px;text-align:center}.kp b{display:block;font-size:18px}.kp small{font-size:11px;color:var(--mute)}
+.vote{display:flex;gap:6px}.vote button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px;font-size:15px}
+.vote button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.apps{font-size:12px;color:var(--mute)}
+.post{display:flex;gap:9px;text-decoration:none;color:inherit;border-radius:10px;padding:5px;position:relative}
+.post:hover{background:#F6F4EC}
+.post .th{flex:none;width:62px;height:92px;border-radius:8px;overflow:hidden;background:#ddd}
+.post .th img{width:100%;height:100%;object-fit:cover}
+.post .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.post .tx b{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post small{font-size:11.5px;color:var(--mute)}
+.r{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+.r3{background:#16a34a;color:#fff}.r2{background:#bbf7d0}.r1{background:#f3f4f6;color:#666}.r0{background:#fee2e2;color:#b91c1c}
+.gem{background:var(--lemon);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+.star{position:absolute;top:4px;right:4px;border:0;background:#fff;border-radius:6px;padding:2px 5px;font-size:13px;opacity:.6}
+.star.on{opacity:1}
+.filt{display:flex;gap:8px;align-items:center;margin:16px 0 10px;font-size:14px}
+.out{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;justify-content:flex-end}
+@media (max-width:800px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./"><img src="../assets/lemonspy.png" width="24" height="24" alt="">Lemonspy</a><span>Search lab · compare ways of finding the posts that matter</span></div>
+<main>
+  <h1>Search lab</h1>
+  <p class="lead">Small TikTok tests (about $1 each). The AI studies the buyer, then tries 5 search strategies. Vote 👍 / 👎 on each strategy and ⭐ the posts that are exactly what you want.</p>
+  <form id="f"><input name="url" placeholder="yourapp.com" required><textarea name="note" placeholder="Optional: who buys it and what you want to find (helps the AI)"></textarea><button class="btn" type="submit">Run a test</button></form>
+  <div class="hist" id="hist"></div>
+  <div class="status" id="st"></div>
+  <div id="res"></div>
+</main>
+<script>
+const API = "https://n8n.webstorm.fr/webhook";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n || 0);
+const LS = { get:(k, d) => { try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set:(k, v) => localStorage.setItem(k, JSON.stringify(v)) };
+let KEY = LS.get("lab_key", ""), CUR = null, MIN = 0;
+function hist(){ const h = LS.get("lab_runs", []); $("hist").innerHTML = h.map(r => `<button data-k="${esc(r.k)}">${esc(r.url)} · ${new Date(r.at).toLocaleString()}</button>`).join(""); }
+$("hist").onclick = e => { const b = e.target.closest("[data-k]"); if(b) load(b.dataset.k); };
+$("f").onsubmit = async e => { e.preventDefault();
+  if(!KEY){ KEY = prompt("Lab key (given by Claude):") || ""; LS.set("lab_key", KEY); if(!KEY) return; }
+  const f = e.target, id = "t" + Date.now().toString(36);
+  status("Starting…");
+  const r = await fetch(API + "/acq-icp-lab", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ k:KEY, url:f.url.value.trim(), note:f.note.value.trim(), id }) }).then(x => x.json()).catch(() => null);
+  if(!r || !r.ok){ status(r && r.reason === "key" ? "Wrong lab key." : "Couldn't start the test."); if(r && r.reason === "key"){ KEY = ""; LS.set("lab_key", ""); } return; }
+  const h = LS.get("lab_runs", []); h.unshift({ k:r.key, url:f.url.value.trim(), at:Date.now() }); LS.set("lab_runs", h.slice(0, 30)); hist();
+  load(r.key);
+};
+function status(t){ $("st").style.display = t ? "block" : "none"; $("st").textContent = t || ""; }
+async function load(k){
+  CUR = k; history.replaceState(null, "", "?k=" + encodeURIComponent(k)); $("res").innerHTML = "";
+  const t0 = Date.now();
+  for(let i = 0; i < 90; i++){
+    if(CUR !== k) return;
+    const r = await fetch(API + "/acq-deep-result?k=" + encodeURIComponent(k), { cache:"no-store" }).then(x => x.json()).catch(() => null);
+    if(r && r.status === "done" && r.stats && r.stats.lab){ status(""); return render(r); }
+    if(r && r.status === "failed"){ return status("The test failed. Try again."); }
+    status(`Running… ${Math.round((Date.now() - t0) / 1000)} s (usually 3 to 5 minutes): studying the buyer, searching TikTok, rating every video.`);
+    await new Promise(z => setTimeout(z, 8000));
+  }
+  status("Still running. Come back in a few minutes and click it above.");
+}
+function render(r){
+  const s = r.stats, icp = s.icp || {}, votes = LS.get("lab_votes_" + CUR, {}), stars = LS.get("lab_stars_" + CUR, []);
+  const L = (a) => (a || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const posts = (r.posts || []).filter(p => (p.rel || 0) >= MIN);
+  $("res").innerHTML = `
+    <div class="icp">
+      <div class="box"><h3>Product</h3><p>${esc(s.product)}</p><h3 style="margin-top:10px">Who buys</h3><p>${esc(icp.who)}</p><p style="margin-top:6px;color:var(--mute)">${esc(icp.situation)}</p></div>
+      <div class="box"><h3>What they really want</h3><ul>${L(icp.wants)}</ul><h3 style="margin-top:10px">What they fear</h3><ul>${L(icp.fears)}</ul></div>
+      <div class="box"><h3>What they type on TikTok</h3><ul>${L(icp.searches)}</ul></div>
+      <div class="box"><h3>Hooks that stop them</h3><ul>${L(icp.hooks)}</ul><h3 style="margin-top:10px">Who they trust</h3><ul>${L(icp.trusts)}</ul></div>
+    </div>
+    <div class="filt">Show: <select id="min"><option value="0" ${MIN==0?"selected":""}>All videos</option><option value="2" ${MIN==2?"selected":""}>Relevant only (AI 2-3)</option><option value="3" ${MIN==3?"selected":""}>Perfect only (AI 3)</option></select> · ${s.found} videos found</div>
+    <div class="strats">${(s.strategies || []).map(st => { const v = votes[st.id] || "", P = posts.filter(p => (p.also || [p.strategy]).includes(st.id));
+      return `<div class="col ${v === "up" ? "up" : v === "down" ? "down" : ""}">
+        <div class="ch"><span><span class="id">${esc(st.id)}</span><b>${esc(st.name)}</b></span></div>
+        <p class="why">${esc(st.why)}</p>
+        <div class="qs">${(st.queries || []).map(q => `<span>${esc(q)}</span>`).join("")}</div>
+        <div class="kp"><div><b>${st.relevant}</b><small>relevant / ${st.found}</small></div><div><b>${st.perfect}</b><small>perfect</small></div><div><b>${st.gems}</b><small>small-account gems</small></div></div>
+        ${st.apps && st.apps.length ? `<div class="apps">Products seen: ${st.apps.map(esc).join(", ")}</div>` : ""}
+        <div class="vote"><button data-v="up" data-s="${st.id}" class="${v==="up"?"on":""}">👍</button><button data-v="down" data-s="${st.id}" class="${v==="down"?"on":""}">👎</button></div>
+        ${P.slice(0, 25).map(p => `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="th">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ""}</span>
+          <span class="tx"><b>${esc(p.title || p.desc)}</b><small>@${esc(p.handle)} · ${fmt(p.views)} views${p.followers != null ? " · " + fmt(p.followers) + " followers" : ""}</small>
+          <small><span class="r r${p.rel}">AI ${p.rel}/3</span> ${p.gem ? `<span class="gem">gem ×${p.ratio}</span>` : ""} ${p.app ? "· " + esc(p.app) : ""}</small></span>
+          <button class="star ${stars.includes(p.url) ? "on" : ""}" data-star="${esc(p.url)}" title="Exactly what I want">⭐</button></a>`).join("") || `<p class="why">No video at this level.</p>`}
+      </div>`; }).join("")}</div>
+    <div class="out"><button class="btn" id="copy">Copy my verdict for Claude</button></div>`;
+  $("min").onchange = e => { MIN = Number(e.target.value); render(r); };
+  $("res").querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const v = LS.get("lab_votes_" + CUR, {}); v[b.dataset.s] = v[b.dataset.s] === b.dataset.v ? "" : b.dataset.v; LS.set("lab_votes_" + CUR, v); render(r); });
+  $("res").querySelectorAll("[data-star]").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); let st = LS.get("lab_stars_" + CUR, []); st = st.includes(b.dataset.star) ? st.filter(x => x !== b.dataset.star) : st.concat(b.dataset.star); LS.set("lab_stars_" + CUR, st); render(r); });
+  $("copy").onclick = () => { const v = LS.get("lab_votes_" + CUR, {}), st = LS.get("lab_stars_" + CUR, []);
+    const txt = `Lab ${CUR}\n` + (s.strategies || []).map(x => `${x.id} ${x.name}: ${v[x.id] === "up" ? "👍" : v[x.id] === "down" ? "👎" : "—"} (${x.relevant}/${x.found} relevant)`).join("\n") + `\nStarred posts:\n` + st.join("\n");
+    navigator.clipboard.writeText(txt).then(() => { $("copy").textContent = "Copied. Paste it to Claude"; }); };
+}
+hist();
+const q = new URLSearchParams(location.search).get("k"); if(q) load(q);
+</script>
+</body>
+</html>
