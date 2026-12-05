@@ -789,9 +789,18 @@ body{background:#F6F4EC}
 @media (max-width:980px){.fgrid.withyt{grid-template-columns:1fr}.ytcol{position:static;max-height:none}}
 @media (max-width:700px){.fhead h1{font-size:24px}.ftools{width:100%}.seg button{padding:6px 9px;font-size:12.5px}}
 @media (max-width:700px){.coach{padding:10px 12px;gap:8px}.coach .cst p{display:none}.coach .cst{gap:6px}}
+
+.srch{list-style:none;margin:0 0 20px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;display:grid;gap:10px}
+.srch li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#9A968A}
+.srch li.run,.srch li.ok{color:#111;font-weight:600}
+.srch .ck{width:18px;height:18px;border-radius:50%;border:2px solid #DAD6CA;flex:none}
+.srch li.run .ck{border-color:#FFD400;border-top-color:transparent;animation:spin .8s linear infinite}
+.srch li.ok .ck{background:#111;border-color:#111;box-shadow:inset 0 0 0 3px #111;background:radial-gradient(#FFD400 40%,#111 42%)}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
 <div hidden><div id="apps"></div><button id="btnScan"></button><div id="period"></div><button id="btnProduct"></button><span id="planTag"></span><div id="runbar"><span id="runtext"></span><button id="runhide"></button></div><nav id="tabs"></nav></div>
@@ -1930,6 +1939,7 @@ async function delProject(domain){
 }
 function prodRender(){
   sideRender();
+  if(S.searching && S.page !== "saved"){ $("view").innerHTML = pageSearching(); document.body.classList.remove("sbo"); return; }
   if(!OBD || !(OBD.competitors||[]).length){
     $("view").innerHTML = `<div class="empty2 big"><h1>No search yet</h1><p class="lead">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
   $("view").innerHTML = S.page === "saved" ? pageSaved() : pageFeed();
@@ -1983,21 +1993,67 @@ async function openSearch(replay, id, name){
   if(replay){ location.href = "?replay=" + encodeURIComponent(replay); return; }
   toast(name + " isn't stored on this device.", 4000);
 }
-/* nouvelle recherche : vraie recherche (crédits), lancée sur la page d'accueil puis retour ici */
+/* nouvelle recherche, directement dans le dashboard : analyse du site (concurrents + ICP), puis Pro = scan complet automatique */
+const TS_KEY = "0x4AAAAAAGg77ZA87SApOcMZ";
+function tsToken(){
+  return new Promise((res, rej) => {
+    let tries = 0, wid = null, over = false;
+    const done = (fn, v) => { if(over) return; over = true; try{ if(wid !== null) turnstile.remove(wid); }catch(e){} fn(v); };
+    const go = () => {
+      if(over) return;
+      if(!window.turnstile){ if(++tries > 60) return done(rej, new Error("turnstile")); return setTimeout(go, 200); }
+      let box = $("tsBox"); if(!box){ document.body.insertAdjacentHTML("beforeend", `<div id="tsBox" style="position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0"></div>`); box = $("tsBox"); }
+      box.innerHTML = "";
+      wid = turnstile.render(box, { sitekey:TS_KEY, action:"onboard", callback:t => done(res, t), "error-callback":() => done(rej, new Error("turnstile")), "timeout-callback":() => done(rej, new Error("turnstile")) });
+    };
+    go(); setTimeout(() => done(rej, new Error("turnstile")), 25000);
+  });
+}
+function pageSearching(){
+  const s = S.searching, sec = Math.round((Date.now() - s.t0) / 1000);
+  const steps = [["Reading " + s.q, 6], ["Understanding who buys it", 20], ["Finding your competitors and your ICP", 999]];
+  return `<div class="fhead"><div><h1>${esc(s.q)}</h1><p class="lead"><span class="live"><span class="spin"></span>New search · about 1 minute</span></p></div></div>
+    <ol class="srch">${steps.map(([t, end], i) => { const st = sec >= end ? "ok" : (i === 0 || sec >= steps[i - 1][1]) ? "run" : ""; return `<li class="${st}"><span class="ck"></span>${esc(t)}</li>`; }).join("")}
+      <li class="${PRO() ? "" : "lk"}"><span class="ck"></span>${PRO() ? "Then the full scan starts on its own: every competitor, everything your customers watch" : "Then the first posts from your closest competitors"}</li></ol>
+    <div class="feed ov4">${Array.from({ length:8 }, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("")}</div>`;
+}
+async function startSearch(q){
+  const u = LS.get("radar_user", null) || {};
+  if(u.test){ localStorage.removeItem("radar_user"); location.href = "../?scan=" + encodeURIComponent(q); return; } // mode test : la vraie recherche passe par un vrai compte
+  const real = await LSAuth.user().catch(() => null);
+  if(!real){ location.href = "../?login=1"; return; }
+  runDeep.gen = (runDeep.gen || 0) + 1; runDeep.busy = false; S.deepRun = null;
+  S.searching = { q, t0:Date.now() }; S.page = "feed"; prodRender();
+  const tick = setInterval(() => { if(!S.searching) return clearInterval(tick); if(S.page === "feed") $("view").innerHTML = pageSearching(); }, 2000);
+  const ts = await tsToken().catch(() => "");
+  const d = await fetch(API + "/acq-onboard", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ k:"public", url:q, ts }) }).then(r => r.ok ? r.json() : null).catch(() => null);
+  clearInterval(tick); S.searching = null;
+  if(!d || !d.ok || !(d.competitors || []).length){ prodRender(); toast("We couldn't read that one. Try your website (like yourapp.com) or one sentence about what you sell.", 7000); return; }
+  d.input = q; d.at = new Date().toISOString(); d.joined = true; d.deep = {}; d.short = [];
+  // gratuit : les 3 concurrents les plus proches (TikTok + Instagram) ; Pro : le scan complet part tout seul (prodLoad → runDeep)
+  const direct = d.competitors.filter(c => c.type === "direct");
+  d.spy = PRO() ? [] : (direct.length >= 3 ? direct : d.competitors).slice(0, 3).map(c => ({ competitor:c, posts:[] }));
+  try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
+  LSAuth.saveScan(d).then(id => { if(!id) return; const o = LS.get("radar_onboard", null); if(o && o.at === d.at){ o.scan_id = id; LS.set("radar_onboard", o); } LSAuth.listScans().then(l => { S.remote = l; sideRender(); }).catch(() => {}); }).catch(() => {});
+  S.deepMem = null; S.shown = 40; S.psort = "signal"; S.fmt = "";
+  prodLoad();
+  toast(PRO() ? `${d.competitors.length} competitors found. Full scan started: posts appear as they come.` : `${d.competitors.length} competitors found. Loading their first posts…`, 5000);
+}
+/* fenêtre « New search » */
 function newSearch(){
   if($("nsr")) $("nsr").remove();
   const u = LS.get("radar_user", null) || {}, pro = ["pro","agency"].includes(u.plan);
+  if(!pro && !u.test && searches().length) return upgrade(); // 1 scan gratuit par personne : la suivante est en Pro
   document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="nsr" role="dialog" aria-label="New search"><div class="upgc nsc">
     <button class="x" type="button" aria-label="Close" id="nsrX">×</button><h3>New search</h3>
     <p>Paste a website or an app store link. Lemonspy finds the competitors, then the posts and ads bringing them users.</p>
     <form id="nsrF"><input class="field" name="q" placeholder="yourapp.com" required autocomplete="off" autofocus>
       <button class="btn dark" type="submit">Start the search</button></form>
-    <ul class="nsl"><li>About 1 minute for the competitors and first posts.</li><li>${pro ? "Then the deep scan runs on every competitor (TikTok, Instagram, YouTube, X, Meta ads, Same audience): about 5 to 10 minutes." : "The deep scan on every competitor comes with Pro."}</li>
+    <ul class="nsl"><li>About 1 minute for the competitors and first posts.</li><li>${pro ? "Then the full scan starts on its own: every competitor and everything your customers watch, on TikTok, Instagram, YouTube, X and Meta ads. About 5 to 10 minutes, posts appear as they come." : "The full scan on every competitor comes with Pro."}</li>
       ${u.test ? `<li><b>You're in test mode.</b> This search is real: log in with your account when asked.</li>` : ""}</ul></div></div>`);
   $("nsrX").onclick = () => $("nsr").remove(); $("nsr").onclick = e => { if(e.target.id === "nsr") $("nsr").remove(); };
   $("nsrF").onsubmit = e => { e.preventDefault(); const q = e.target.q.value.trim(); if(!q) return;
-    if(u.test) localStorage.removeItem("radar_user");
-    location.href = "../?scan=" + encodeURIComponent(q); };
+    $("nsr").remove(); startSearch(q); };
   setTimeout(() => { const i = document.querySelector("#nsrF input"); if(i) i.focus(); }, 50);
 }
 
@@ -2142,7 +2198,7 @@ async function boot(){
   prodLoad();
   if(qs.get("paid")){ history.replaceState(null, "", location.pathname); toast("Payment received. Activating your plan…", 4000);
     for(let i = 0; i < 15; i++){ await new Promise(r => setTimeout(r, 2000)); const p = await LSAuth.profile(true);
-      if(p && p.plan !== "free"){ acctBtn(); prodLoad(); toast("Welcome to " + (p.plan === "agency" ? "Agency" : "Pro") + ". Everything is unlocked.", 5000); return; } }
+      if(p && p.plan !== "free"){ acctBtn(); prodLoad(); toast("Welcome to " + (p.plan === "agency" ? "Agency" : "Pro") + ". The full scan has started: posts appear as they come.", 6000); return; } }
     toast("Your payment is being confirmed. Refresh in a minute.", 6000); }
 }
 function newPassword(){
