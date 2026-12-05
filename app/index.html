@@ -228,6 +228,7 @@ dialog::backdrop{background:rgba(10,10,8,.5);backdrop-filter:blur(4px)}
 .vbox{position:absolute;inset:0;overflow:hidden;background:#000}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .vbox.yt{inset:auto 0;top:50%;transform:translateY(-50%);aspect-ratio:16/9}
+.vbox.yt.ytshort{inset:0;top:0;transform:none;aspect-ratio:auto}
 .vbox.yt iframe,.vbox.yt #ytp{position:absolute;left:0;width:100%;top:-70px;height:calc(100% + 140px);pointer-events:none}
 .vbox.still img{width:100%;height:100%;object-fit:contain}
 .vbox.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
@@ -536,6 +537,7 @@ dialog.wide{width:min(1180px,96vw)}
 .fm:focus-visible{outline:2px solid #FFD400;outline-offset:2px}
 .vbox.xtext{display:flex;align-items:center;justify-content:center;background:#fff;padding:34px;overflow:auto}
 .vbox.xtext p{font-size:20px;line-height:1.45;white-space:pre-wrap;color:#0A0A0A;max-width:420px;margin:0}
+.ssb.ytsb{background:#FF0033;color:#fff}
 .mkapp{font-size:12px;font-weight:700;color:var(--ink);background:#FFF6BF;border-radius:6px;padding:2px 7px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ssb{position:absolute;left:8px;bottom:44px;z-index:2;font-size:11px;font-weight:700;background:#FFD400;color:#0A0A0A;border-radius:6px;padding:2px 7px}
 .soonb{float:right;margin-top:6px;border:1.5px dashed #0A0A0A;background:#fff;font-weight:650}
@@ -729,7 +731,7 @@ body{background:#F6F4EC}
 <div class="toast" id="toast" role="status"></div>
 <script>
 const API = "https://n8n.webstorm.fr/webhook";
-const PLAT = { tiktok:{n:"TikTok",c:"#111827",l:"tiktok"}, instagram:{n:"Instagram",c:"#D62976",l:"instagram"}, youtube:{n:"YouTube",c:"#FF0033",l:"youtube",pad:1}, x:{n:"X",c:"#4B5563",l:"x"}, facebook:{n:"Facebook",c:"#1877F2",l:"facebook"}, meta_ads:{n:"Meta ads",c:"#0866FF",l:"meta",pad:1} };
+const PLAT = { tiktok:{n:"TikTok",c:"#111827",l:"tiktok"}, instagram:{n:"Instagram",c:"#D62976",l:"instagram"}, yt_shorts:{n:"YouTube Shorts",c:"#FF0033",l:"youtube",pad:1}, youtube:{n:"YouTube",c:"#FF0033",l:"youtube",pad:1}, x:{n:"X",c:"#4B5563",l:"x"}, facebook:{n:"Facebook",c:"#1877F2",l:"facebook"}, meta_ads:{n:"Meta ads",c:"#0866FF",l:"meta",pad:1} };
 const TAGS = { aff:{n:"Affiliate",c:"var(--aff)"}, partner:{n:"Partner",c:"var(--partner)"}, recur:{n:"Recurring",c:"var(--recur)"}, tuto:{n:"Tutorial",c:"var(--tuto)"}, cmp:{n:"Comparison",c:"var(--cmp)"}, out:{n:"Outlier",c:"var(--out)"} };
 const SIGNALS = [["all","All"],["aff","Link / affiliate"],["partner","Paid partner"],["recur","Recurring creator"],["tuto","Tutorial / demo"],["cmp","Comparison"],["out","Outliers"]];
 const ANGLES = [
@@ -784,7 +786,7 @@ const pct = (a,b) => b ? Math.round(a/b*100) : 0;
 const reW = w => new RegExp("(^|[^a-z0-9])" + w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])");
 function toast(msg, ms){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.t); if(ms!==0) toast.t=setTimeout(()=>t.classList.remove("on"), ms||3500); }
 const ytId = u => (String(u||"").match(/[?&]v=([\w-]{11})/)||String(u||"").match(/shorts\/([\w-]{11})/)||String(u||"").match(/youtu\.be\/([\w-]{11})/)||[])[1];
-const thumbFor = r => { if(r.platform==="youtube"){ const id = ytId(r.url); if(id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } return r.thumbnail || ""; };
+const thumbFor = r => { if(r.platform==="youtube"){ const id = ytId(r.url); if(id) return `https://i.ytimg.com/vi/${id}/${r._short ? "oardefault" : "hqdefault"}.jpg`; } return r.thumbnail || ""; };
 const img = r => { const th = thumbFor(r); return th ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(th)}" alt="" data-fb="1">` : ""; };
 
 const CTX = ["build","built","building","coding","vibe coding","vibecoding","vibe code","prompt","saas","website","web app","webapp","landing page","no-code","nocode","no code","mvp","startup","supabase","cursor","replit","chatgpt","claude","gpt","ai agent","tutorial","developer","full-stack","full stack","fullstack","deploy","github","figma","n8n","automation","app builder","ai app","ai tool","ai tools","ai coding","frontend","backend","lovable","bolt.new","v0","windsurf","prototype","indie hacker","side project"];
@@ -1233,7 +1235,7 @@ function openDetail(id){
   const r = (S.data?.contents||[]).find(x => String(x.id)===String(id)); if(!r) return;
   const e = r.extra||{}, isAd = r.platform==="meta_ads", [rk,rn] = isAd ? ["off","Ad"] : relOf(r), w = isAd ? [] : why(r);
   const saved = LS.get("radar_saved",[]).includes(r.url), inList = LS.get("radar_contacts",[]).includes(ckey(r));
-  const wide = r.platform==="youtube" || r.platform==="x" || r.platform==="facebook" || isAd;
+  const wide = plKey(r)==="youtube" || r.platform==="x" || r.platform==="facebook" || isAd;
   const mine = (isAd || PROD) ? [] : all(r.app).filter(x => x.platform!=="meta_ads" && ckey(x)===ckey(r)).sort((a,b)=>(b.views||0)-(a.views||0));
   const kv = [["Posted", fdate(r.posted_at)]];
   if(cleanHandle(r.author_handle)) kv.push(["Account", esc(cleanHandle(r.author_handle))]);
@@ -1297,7 +1299,7 @@ const PI = { play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><
 const tfmt = t => { t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); };
 function playerHtml(r){
   const ctrls = playerHtml.ctrls;
-  if(r.platform==="youtube" && ytId(r.url)) return `<div class="vbox yt"><div id="ytp"></div></div>${ctrls(true)}`;
+  if(r.platform==="youtube" && ytId(r.url)) return `<div class="vbox yt ${r._short ? "ytshort" : ""}"><div id="ytp"></div></div>${ctrls(true)}`;
   return playerHtml2(r);
 }
 playerHtml.ctrls = (vol) => `<div class="vclick" id="vclick"><span class="bigplay" id="bigplay" hidden>${PI.play}</span></div>
@@ -1441,11 +1443,11 @@ function prodLoad(){
   // deep scan : toutes les vidéos pertinentes du concurrent (YouTube, TikTok, Instagram), pépites comprises
   (OBD && OBD.competitors || []).forEach(c => { if(!hasDeep(c.domain)) return; const rk = {};
     deep[c.domain].posts.forEach(x => { rk[x.platform] = (rk[x.platform] || 0) + 1; push({ competitor:c }, x, rk[x.platform] - 1, x.platform);
-      const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true });
+      const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true, _short:!!x.short });
       if(x.kind === "slideshow" || x.kind === "carousel"){ rec.kind = "slideshow"; rec.extra = Object.assign({}, rec.extra, { images:(x.images || []).slice(0, 20) }); } }); });
   if(hasDeep("__market")){ const rk = {};
     deep.__market.posts.forEach(x => { rk[x.platform] = (rk[x.platform] || 0) + 1; push({ competitor:Object.assign({}, MK, { name:x.app || "Other app" }) }, x, rk[x.platform] - 1, x.platform);
-      const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true, _market:true });
+      const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true, _market:true, _short:!!x.short });
       if(x.kind === "slideshow" || x.kind === "carousel"){ rec.kind = "slideshow"; rec.extra = Object.assign({}, rec.extra, { images:(x.images || []).slice(0, 20) }); } }); }
   S.data = { apps:[], contents:recs, runs:[] }; enrich();
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
@@ -1537,11 +1539,13 @@ const estVisits = r => { if(!r || !r.views || r.is_official || r.platform === "m
 const isGem = r => r._deep ? !!r._gem : ((r.views || 0) < 100000 && estVisits(r) >= 300);
 const nfmt = n => "≈" + Number(n).toLocaleString("en-US");
 // format d'un post : vidéo, slideshow (carrousel / photos qui défilent) ou post simple (image, texte)
+const plKey = r => r.platform === "youtube" && r._short ? "yt_shorts" : r.platform;
+const isShortForm = r => ["tiktok","instagram","yt_shorts"].includes(plKey(r));
 const fmtOf = r => r.kind === "slideshow" ? "slideshow" : (r.platform === "youtube" || r.platform === "tiktok" || r.kind === "reel" || r.kind === "video" || (r.extra||{}).video_url) ? "video" : "post";
 function prodCard(r){
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null, bd = BADGE.find(t => r._tags.includes(t));
   const sv = isSaved(r);
-  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}${r._lock ? "" : `<button class="bm ${sv?"on":""}" data-bm="${r.id}" aria-label="${sv?"Remove from saved":"Save"}" title="${sv?"Saved":"Save"}">${sv ? ICO.bookmarkOn : ICO.bookmark}</button>`}${r.kind === "slideshow" ? `<span class="ssb">🖼️ Slideshow${((r.extra||{}).images||[]).length > 1 ? " · " + r.extra.images.length : ""}</span>` : ""}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
+  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}${r._lock ? "" : `<button class="bm ${sv?"on":""}" data-bm="${r.id}" aria-label="${sv?"Remove from saved":"Save"}" title="${sv?"Saved":"Save"}">${sv ? ICO.bookmarkOn : ICO.bookmark}</button>`}${plKey(r) === "yt_shorts" ? `<span class="ssb ytsb">▶ YouTube Short</span>` : ""}${r.kind === "slideshow" ? `<span class="ssb">🖼️ Slideshow${((r.extra||{}).images||[]).length > 1 ? " · " + r.extra.images.length : ""}</span>` : ""}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
       <span class="cf" title="${esc(r._comp.name)}"><img src="${pfav(r._comp.domain)}" alt="${esc(r._comp.name)}"></span>
       <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${S.showX && r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)}</span>`:""}</div></div>
     <div class="cbody">
@@ -1552,7 +1556,7 @@ function prodCard(r){
       ${!r._lock && r._gem && r._ratio ? `<div class="gemb" title="Views compared with the creator's followers">×${fmt(Math.round(r._ratio))} its audience · ${fmt(r.author_followers)} followers</div>` : ""}
       ${!r._lock && estVisits(r) ? `<div class="evis ${isGem(r) ? "gem" : ""}" title="Estimate: views × the usual click rate for posts with these signals">${isGem(r) ? "Hidden gem · " : ""}${nfmt(estVisits(r))} visitors</div>` : ""}
     </div>`;
-  return `<article class="card sm ${r.platform === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
+  return `<article class="card sm ${plKey(r) === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
 }
 /* ---------- dashboard : barre latérale (compte, navigation, recherches enregistrées, outils), pages ---------- */
 S.page = "overview"; S.psort = "signal"; S.minv = 0; S.since = 0; S.fmt = "";
@@ -1671,8 +1675,8 @@ function headScope(){
 }
 function pageExplore(){
   const pro = PRO(); let L = scoped();
-  const pc = {}; L.forEach(r => pc[r.platform] = (pc[r.platform]||0) + 1);
-  if(S.plats.size) L = L.filter(r => S.plats.has(r.platform));
+  const pc = {}; L.forEach(r => pc[plKey(r)] = (pc[plKey(r)]||0) + 1);
+  if(S.plats.size) L = L.filter(r => S.plats.has(plKey(r)));
   L = applyFilters(L);
   const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
   if(S.pang !== "all") L = L.filter(r => r._angle === S.pang);
@@ -1682,10 +1686,12 @@ function pageExplore(){
   const open_ = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc); L = [];
   while(open_.length || lk.length){ if(open_.length) L.push(open_.shift()); if(lk.length) L.push(lk.shift()); if(open_.length) L.push(open_.shift()); }
   const tv = L.reduce((s,r) => s + (r.views||0), 0), crs = new Set(L.filter(r=>!r.is_official).map(r => r.author_name)).size;
-  const sh = L.filter(r => r.platform !== "youtube"), yt = L.filter(r => r.platform === "youtube");
+  // short-form d'abord (TikTok, Reels, YouTube Shorts), puis X et pubs, puis YouTube long
+  const rankSf = r => isShortForm(r) ? 0 : 1;
+  const sh = L.filter(r => plKey(r) !== "youtube").sort((a, b) => rankSf(a) - rankSf(b)), yt = L.filter(r => plKey(r) === "youtube");
   S.nav = sh.concat(yt).filter(r => !r._lock).map(r => r.id);
   const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
-    .concat(["tiktok","instagram","youtube","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k))).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
+    .concat(["tiktok","instagram","yt_shorts","youtube","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k))).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
     .concat(pro ? [] : SOON.filter(k => !pc[k]).map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
   const fmts = `<div class="fmts" role="group" aria-label="Format">${[["","All formats",fc.video+fc.slideshow+fc.post],["video","🎬 Videos",fc.video],["slideshow","🖼️ Slideshows",fc.slideshow],["post","📝 Posts & images",fc.post]].filter(([k,,n]) => !k || n || S.fmt === k).map(([k,n,c]) => `<button class="fm ${S.fmt===k?"on":""}" data-fmt="${k || "all"}" aria-pressed="${S.fmt===k}">${n}<span class="c">${c}</span></button>`).join("")}</div>`;
   const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
@@ -1697,14 +1703,15 @@ function pageExplore(){
     <div class="frow">${pills}${fmts}</div>
     ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
     ${!sh.length && !yt.length && !S.shortWait ? `<div class="empty2"><b>Nothing matches these filters.</b><p>Loosen a filter or reset them.</p><button class="btn" id="fReset2">Reset filters</button></div>` : `<div class="cols3 ${(sh.length || S.shortWait) && yt.length ? "" : "one"}">
-      ${sh.length || S.shortWait ? `<div><div class="colh">${["tiktok","instagram","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => r.platform === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div></div>` : ""}
-      ${yt.length ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}</div>`}`;
+      ${sh.length || S.shortWait ? `<div><div class="colh">${["tiktok","instagram","yt_shorts","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => plKey(r) === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div></div>` : ""}
+      ${yt.length ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube videos</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}</div>`}`;
 }
 function pageOverview(){
   const all = S.data.contents, open = all.filter(r => !r._lock), cs = OBD.competitors, pro = PRO();
   const gems = open.filter(r => r._gem), ads = open.filter(r => r.platform === "meta_ads"), tv = all.reduce((s,r) => s + (r.views||0), 0);
   const creators = new Set(all.filter(r => !r.is_official).map(r => r.author_name)).size;
-  const best = open.filter(r => r.platform !== "meta_ads").sort(sorter("signal")).slice(0, 8);
+  const sf = open.filter(isShortForm).sort(sorter("signal")), rest = open.filter(r => !isShortForm(r) && r.platform !== "meta_ads").sort(sorter("signal"));
+  const best = sf.slice(0, 8).concat(sf.length < 8 ? rest.slice(0, 8 - sf.length) : []);
   S.nav = best.map(r => r.id);
   const byComp = cs.map(c => { const L = all.filter(r => r._comp.domain === c.domain); return { c, n:L.length, v:L.reduce((s,r) => s + (r.views||0), 0), g:L.filter(r => r._gem).length }; }).sort((a,b) => b.v - a.v);
   const vmax = Math.max(1, ...byComp.map(x => x.v));
@@ -1718,7 +1725,7 @@ function pageOverview(){
       <div class="ptools"><button class="btn dark" data-page="explore">Explore all posts</button></div></div>
     ${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done.</p>` : ""}
     <div class="kps">${kpi(fmt(all.length), "posts found", `data-page="explore"`)}${kpi(fmt(tv), "views in total", `data-page="explore" data-sort="views"`)}${kpi(fmt(gems.length), "hidden gems", `data-page="best" data-best="gems"`)}${kpi(fmt(creators), "creators", `data-page="explore"`)}${kpi(fmt(ads.length), "ads found", `data-page="best" data-best="ads"`)}</div>
-    <section class="ovs"><div class="ovh"><h2>Best posts right now</h2><button class="link2" data-page="best">See the ranking</button></div>
+    <section class="ovs"><div class="ovh"><h2>Best short-form right now</h2><button class="link2" data-page="best">See the ranking</button></div>
       <div class="feed ov4">${best.map(prodCard).join("") || `<p class="lead">No posts yet.</p>`}</div></section>
     <div class="ov2c">
       <section class="ovs panel"><div class="ovh"><h2>Competitors by reach</h2></div>
@@ -1865,6 +1872,7 @@ document.addEventListener("click", ev => {
   if(T.id==="more"){ S.shown += 36; render(); return; }
 });
 document.addEventListener("error", ev => { const im = ev.target; if(im.tagName!=="IMG" || !im.dataset.fb) return;
+  if(/oardefault/.test(im.src)){ im.src = im.src.replace("oardefault", "hqdefault"); return; } // Short sans vignette verticale
   const holder = im.closest("[data-id]") || im.closest(".card")?.querySelector("[data-id]"); const r = holder && (S.data?.contents||[]).find(x=>String(x.id)===holder.dataset.id);
   if(r && r.platform==="tiktok" && !im.dataset.re){ im.dataset.re="1"; fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(r.url)).then(x=>x.json()).then(j=>{ if(!j.thumbnail_url) throw 0; r.thumbnail=j.thumbnail_url; im.src=j.thumbnail_url; }).catch(()=>{ const tx = im.parentElement.querySelector(".txt"); im.remove(); if(tx) tx.hidden=false; }); return; }
   const tx = im.parentElement.querySelector(".txt"); im.remove(); if(tx) tx.hidden = false; }, true);
