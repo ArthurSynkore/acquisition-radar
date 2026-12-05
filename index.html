@@ -719,41 +719,54 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-a.in svg{background:var(--lemon)}
 .hw-a.in b{opacity:1;transform:none}
 
-/* étape 2 : radar. Au centre ton produit, en gris les concurrents connus, en jaune ceux qu'on trouve en plus */
-.hw-radar{position:relative;width:min(440px,100%);aspect-ratio:1;margin:0 auto}
+/* étape 2 : radar. Le balayage Lemonspy avance avec le scroll et révèle les produits qui vendent la même valeur */
+.hw-radar{position:relative;width:min(420px,100%);aspect-ratio:1;margin:0 auto}
 .hw-ring{position:absolute;border-radius:50%;border:1.5px dashed #DCD8CC;left:50%;top:50%;transform:translate(-50%,-50%)}
-.hw-ring.r1{width:60%;height:60%}
-.hw-ring.r2{width:92%;height:92%}
-.hw-sweep{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,212,0,0) 0deg,rgba(255,212,0,0) 300deg,rgba(255,212,0,.35) 360deg);animation:hwSweep 4s linear infinite;-webkit-mask:radial-gradient(circle,#000 0 99%,transparent 100%);mask:radial-gradient(circle,#000 0 99%,transparent 100%)}
-@keyframes hwSweep{to{transform:rotate(360deg)}}
-.hw-core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:22px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,212,0,.18);z-index:2}
-.hw-core img,.hw-core .hw-brand-fb{width:44px;height:44px;border-radius:12px;filter:blur(1.5px)}
+.hw-ring.r1{width:56%;height:56%}
+.hw-ring.r2{width:90%;height:90%}
+.hw-sweep{position:absolute;inset:5%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,212,0,0) 0deg 280deg,rgba(255,212,0,.42) 360deg);will-change:transform}
+.hw-arm{position:absolute;left:50%;top:5%;width:2px;height:45%;margin-left:-1px;background:linear-gradient(to top,rgba(10,10,8,0),var(--ink));transform-origin:50% 100%;will-change:transform;z-index:3}
+.hw-arm img{position:absolute;left:50%;top:-22px;width:34px;height:34px;margin-left:-17px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.hw-core{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:20px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;z-index:2}
+.hw-core img,.hw-core .hw-brand-fb{width:42px;height:42px;border-radius:12px;filter:blur(1.5px)}
 .hw-core img + .hw-brand-fb{display:none}
-.hw-n{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;z-index:1}
+.hw-n{position:absolute;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;z-index:1}
 .hw-n.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.hw-n.k{width:52px;height:52px;background:#EDEAE1;border:1.5px solid #D6D2C6;color:#8F8A7C;font-weight:700;font-size:15px}
-.hw-n.g{width:34px;height:34px;background:var(--lemon);border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,212,0,.22)}
-.hw-n.g i{width:14px;height:6px;border-radius:3px;background:var(--ink);filter:blur(2px);opacity:.7}
+.hw-n.k{background:#EDEAE1;border:2px solid #D6D2C6;color:#8F8A7C;font-weight:700;font-size:14px}
+.hw-n.g{background:var(--lemon);border:2px solid var(--ink)}
+.hw-n.g i{width:18px;height:6px;border-radius:3px;background:var(--ink);filter:blur(2.2px);opacity:.65}
+.hw-hat{position:absolute;right:-10px;top:-12px;width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.hw-legend{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.hw-legend span{display:inline-flex;align-items:center;gap:7px}
+.hw-legend i{width:12px;height:12px;border-radius:50%}
+.hw-legend i.k{background:#EDEAE1;border:1.5px solid #D6D2C6}
+.hw-legend i.g{background:var(--lemon);border:1.5px solid var(--ink)}
+.hw-legend img,.hw-by img{width:18px;height:18px;margin:0 -2px 0 1px}
 
-/* étape 3 : des têtes. Quelques gros comptes en gris, beaucoup de petits en jaune */
-.hw-cr{display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:start;max-width:560px}
-.hw-grp{display:flex;flex-direction:column;gap:14px}
-.hw-heads{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-end;min-height:150px}
-.hw-grp.small .hw-heads{gap:8px}
+/* étape 3 : un seul bloc de têtes. 2 grises = ce que tu trouves seul, le reste = trouvé par Lemonspy */
+.hw-crowd{display:flex;flex-direction:column;max-width:440px}
+.hw-alone{position:relative;display:flex;align-items:flex-end;gap:10px;margin:0 0 10px;padding-left:76px}
+.hw-alone span{font-size:13px;color:#A39E90;font-weight:600;padding-bottom:4px}
+.hw-alone .hw-loop{position:absolute;left:24px;top:2px;width:50px;height:54px}
+.hw-heads{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
 .hw-p{opacity:0;transform:translateY(10px) scale(.85);transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1)}
 .hw-p.in{opacity:1;transform:none}
-.hw-p svg{display:block;width:44px;height:44px;border-radius:50%;padding:5px;background:var(--lemon);border:1.5px solid var(--ink);fill:var(--ink)}
-.hw-p.xl svg{width:68px;height:68px;background:#ECE9E0;border-color:#D6D2C6;fill:#B9B5A9}
+.hw-p svg{display:block;width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;border-radius:50%;padding:12%;background:var(--lemon);border:1.5px solid var(--ink);fill:var(--ink)}
+.hw-p.gr svg{background:#ECE9E0;border-color:#CFCabd;border-color:#CFCBBF;fill:#ADA899}
 .hw-num{white-space:nowrap;font-size:30px;letter-spacing:-.045em;line-height:1;color:#A39E90;opacity:0;transition:opacity .5s}
 .hw-num small{font-size:14px;letter-spacing:0;font-weight:600}
-.hw-out3{display:flex;align-items:flex-end;gap:4px;margin-top:2px}
-.hw-num.y{font-size:48px;color:var(--ink);background:var(--lemon);border-radius:10px;padding:4px 12px;margin-bottom:-14px}
+.hw-out3{display:flex;align-items:flex-start;gap:6px;margin-top:4px;padding-left:20px}
+.hw-out3 > div{padding-top:46px;display:flex;flex-direction:column;gap:6px}
+.hw-num.y{font-size:46px;color:var(--ink);background:var(--lemon);border-radius:10px;padding:4px 12px}
 .hw-num.y small{color:var(--ink)}
-.hw-s.lk .hw-num:not(.y),.hw-s.mt .hw-num.y{opacity:1}
-.hw-loop{flex:none;width:100px;height:76px;overflow:visible;fill:none;stroke:#E6B800;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hw-by{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .5s .3s}
+.hw-s.lk .hw-alone .hw-num,.hw-s.lk .hw-alone span,.hw-s.mt .hw-num.y,.hw-s.mt .hw-by{opacity:1}
+.hw-alone span{opacity:0;transition:opacity .5s .2s}
+.hw-loop{flex:none;width:96px;height:72px;overflow:visible;fill:none;stroke:#E6B800;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hw-loop.gr{stroke:#B9B5A9;stroke-width:1.6}
 .hw-loop path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out}
 .hw-loop .hd{transition-delay:.75s;transition-duration:.25s}
-.hw-s.mt .hw-loop path{stroke-dashoffset:0}
+.hw-s.lk .hw-loop.gr path,.hw-s.mt .hw-out3 .hw-loop path{stroke-dashoffset:0}
 
 /* étape 4 : les vidéos extraites descendent dans le bouton IA */
 .hw-ai{position:relative;max-width:560px;display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -818,14 +831,17 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-s{justify-content:flex-start;padding-top:8px}
   .hw-attrs{grid-template-columns:1fr}
   .hw-a:nth-child(n+3){display:none}
-  .hw-radar{width:min(300px,100%)}
-  .hw-cr{gap:16px}
-  .hw-heads{min-height:0}
-  .hw-p svg{width:32px;height:32px}
-  .hw-p.xl svg{width:48px;height:48px}
+  .hw-radar{width:min(290px,100%)}
+  .hw-n{width:34px;height:34px}
+  .hw-n.k{font-size:12px}
+  .hw-hat{width:18px;height:18px;right:-8px;top:-9px}
+  .hw-core{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px}
+  .hw-core img,.hw-core .hw-brand-fb{width:32px;height:32px}
+  .hw-heads{gap:6px;padding:10px}
   .hw-num{font-size:22px}
   .hw-num.y{font-size:32px}
-  .hw-loop{width:64px;height:48px}
+  .hw-out3 .hw-loop{width:64px;height:48px}
+  .hw-out3 > div{padding-top:30px}
   .hw-outs{grid-template-columns:1fr}
   .hw-out:nth-child(3){display:none}
   .hw-clips{height:150px;gap:10px}
@@ -1015,23 +1031,21 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 
           <div class="hw-s" data-s="1">
             <div class="hw-radar">
-              <i class="hw-ring r1"></i><i class="hw-ring r2"></i><i class="hw-sweep"></i>
+              <i class="hw-ring r1"></i><i class="hw-ring r2"></i>
+              <i class="hw-sweep" id="hwSweep"></i>
+              <i class="hw-arm" id="hwArm"><img src="assets/lemonspy.png" alt=""></i>
               <span class="hw-core"><img src="assets/logos/lovable.png" alt="" onerror="this.remove()"><span class="hw-brand-fb"></span></span>
-              <span class="hw-n k" style="left:35.0%;top:24.0%">B</span><span class="hw-n k" style="left:76.0%;top:35.0%">v0</span><span class="hw-n k" style="left:65.0%;top:76.0%">R</span><span class="hw-n k" style="left:24.0%;top:65.0%">B</span>
-              <span class="hw-n g" style="left:10.2%;top:27.0%"><i></i></span><span class="hw-n g" style="left:42.4%;top:6.7%"><i></i></span><span class="hw-n g" style="left:69.9%;top:7.4%"><i></i></span><span class="hw-n g" style="left:94.3%;top:42.2%"><i></i></span><span class="hw-n g" style="left:90.4%;top:64.7%"><i></i></span><span class="hw-n g" style="left:83.2%;top:83.2%"><i></i></span><span class="hw-n g" style="left:53.9%;top:94.8%"><i></i></span><span class="hw-n g" style="left:30.6%;top:91.7%"><i></i></span><span class="hw-n g" style="left:6.2%;top:53.8%"><i></i></span><span class="hw-n g" style="left:7.4%;top:30.1%"><i></i></span><span class="hw-n g" style="left:27.5%;top:11.0%"><i></i></span><span class="hw-n g" style="left:58.0%;top:4.7%"><i></i></span>
+              <span class="hw-n k" style="left:69.8%;top:30.2%">B</span><span class="hw-n k" style="left:69.8%;top:69.8%">v0</span><span class="hw-n k" style="left:30.2%;top:69.8%">R</span><span class="hw-n k" style="left:30.2%;top:30.2%">B</span>
+              <span class="hw-n g" data-a="18" style="left:63.9%;top:7.2%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="62" style="left:89.7%;top:28.9%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="90" style="left:78.0%;top:50.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="112" style="left:91.7%;top:66.9%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="160" style="left:65.4%;top:92.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="200" style="left:34.6%;top:92.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="270" style="left:22.0%;top:50.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="245" style="left:9.2%;top:69.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="295" style="left:9.2%;top:31.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="338" style="left:33.1%;top:8.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span>
             </div>
+            <div class="hw-legend"><span><i class="k"></i>Known</span><span><i class="g"></i>Found by <img src="assets/lemonspy.png" alt="">Lemonspy</span></div>
           </div>
 
           <div class="hw-s" data-s="2">
-            <div class="hw-cr">
-              <div class="hw-grp big">
-                <div class="hw-heads"><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
-                <b class="hw-num">860K <small>views</small></b>
-              </div>
-              <div class="hw-grp small">
-                <div class="hw-heads"><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
-                <div class="hw-out3"><svg class="hw-loop" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M14 4C10 30 22 52 46 50C66 48 68 28 54 26C38 24 36 52 54 66C66 75 84 79 106 80"/><path pathLength="1" class="hd" d="M95 71L107 80L94 87"/></svg><b class="hw-num y">3.4M <small>views</small></b></div>
-              </div>
+            <div class="hw-crowd">
+              <div class="hw-alone"><b class="hw-num">860K <small>views</small></b><span>What you'd find alone</span><svg class="hw-loop gr" viewBox="0 0 60 64" aria-hidden="true"><path pathLength="1" d="M58 12C40 4 22 8 24 20C26 31 39 28 35 19C31 11 15 20 14 36L13 58"/><path pathLength="1" class="hd" d="M7 50L13 60L19 50"/></svg></div>
+              <div class="hw-heads"><span class="hw-p gr"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p gr"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
+              <div class="hw-out3"><svg class="hw-loop" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M14 4C10 30 22 52 46 50C66 48 68 28 54 26C38 24 36 52 54 66C66 75 84 79 106 80"/><path pathLength="1" class="hd" d="M95 71L107 80L94 87"/></svg><div><b class="hw-num y">3.4M <small>views</small></b><span class="hw-by">Found by <img src="assets/lemonspy.png" alt="">Lemonspy</span></div></div>
             </div>
           </div>
 
@@ -1726,10 +1740,11 @@ $("resClose").onclick = closeRes;
   const on = (el, c, v) => el && el.classList.toggle(c, v);
   const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
   const S1 = scenes[0] ? [...scenes[0].querySelectorAll(".hw-a")] : [];
+  const sweep = $("hwSweep"), arm = $("hwArm");
   const S2k = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.k")] : [];
   const S2g = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.g")] : [];
-  const S3b = scenes[2] ? [...scenes[2].querySelectorAll(".big .hw-p")] : [];
-  const S3s = scenes[2] ? [...scenes[2].querySelectorAll(".small .hw-p")] : [];
+  const S3b = scenes[2] ? [...scenes[2].querySelectorAll(".hw-p.gr")] : [];
+  const S3s = scenes[2] ? [...scenes[2].querySelectorAll(".hw-p:not(.gr)")] : [];
   function onHow(){
     if(!track) return;
     const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
@@ -1748,13 +1763,17 @@ $("resClose").onclick = closeRes;
     const u = a === i ? clamp(t / .8, 0, 1) : (a > i ? 0 : 1);
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
-      stagger(S2k, u, .04, .3);
-      stagger(S2g, u, .4, 1);
+      stagger(S2k, u, .02, .2);
+      // le balayage fait un tour complet au scroll ; chaque trouvaille apparaît quand il passe dessus
+      const ang = clamp((u - .25) / .7, 0, 1) * 360;
+      const tf = "rotate(" + ang.toFixed(1) + "deg)";
+      if(sweep) sweep.style.transform = tf; if(arm) arm.style.transform = tf;
+      S2g.forEach(x => on(x, "in", ang >= +x.dataset.a));
     }
     if(a === 2){
-      stagger(S3b, u, .04, .2);
-      on(scenes[2], "lk", u >= .2);
-      stagger(S3s, u, .3, .7);
+      stagger(S3b, u, .02, .1);
+      on(scenes[2], "lk", u >= .12);
+      stagger(S3s, u, .32, .7);
       on(scenes[2], "mt", u >= .75);
     }
     if(a === 3){
