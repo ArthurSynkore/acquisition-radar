@@ -86,6 +86,17 @@
       if(!data) return null;
       return { ok:true, scan_id:data.id, input:data.input, product:data.product, competitors:data.competitors || [], spy:data.spy || [], short:data.short || undefined, at:data.created_at };
     },
+    // toutes les recherches du compte (métadonnées) et chargement d'une recherche
+    async listScans(){
+      const u = await Auth.user(); if(!u) return [];
+      const { data } = await sb.from("scans").select("id,input,product,competitors,created_at").eq("user_id", u.id).order("created_at", { ascending:false }).limit(30);
+      return (data || []).map(d => ({ scan_id:d.id, name:(d.product && d.product.name) || d.input, domain:(d.product && d.product.domain) || d.input, at:d.created_at, n:(d.competitors || []).length }));
+    },
+    async loadScan(id){
+      const { data } = await sb.from("scans").select("*").eq("id", id).maybeSingle();
+      if(!data) return null;
+      return { ok:true, scan_id:data.id, input:data.input, product:data.product, competitors:data.competitors || [], spy:data.spy || [], short:data.short || undefined, at:data.created_at };
+    },
     // paiement
     async checkout(plan){
       const p = await Auth.profile(true); const link = PAY[plan] || PAY[String(plan).replace(/_y$/, "")] || PAY.pro;

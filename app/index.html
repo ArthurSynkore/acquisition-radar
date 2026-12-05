@@ -705,6 +705,18 @@ body{background:#F6F4EC}
 }
 @media (prefers-reduced-motion:reduce){.sb{transition:none}}
 .acct{top:70px;left:16px;right:auto}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:#0A0A0A !important;color:#FFD400 !important;font-weight:700 !important;font-size:14.5px;margin-bottom:10px;text-align:center !important}
+.newbtn:hover{background:#262626 !important}
+.ssrow{display:flex;align-items:center;gap:2px}
+.ssrow .ssb2{flex:1;min-width:0}
+.sstog{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;transform:rotate(-90deg);transition:transform .15s}
+.ss.open .sstog{transform:none}
+.sstog:hover{background:rgba(10,10,10,.08)}
+.nsc{max-width:520px}
+.nsc form{display:flex;gap:8px;margin:14px 0 12px}
+.nsc .field{flex:1;font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px}
+.nsc .field:focus{outline:none;border-color:#0A0A0A;box-shadow:0 0 0 3px #FFE97A}
+.nsl{margin:0;padding-left:18px;color:var(--mute);font-size:13.5px;display:grid;gap:4px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1572,10 +1584,12 @@ function toggleSave(r){
 
 /* recherches enregistrées (métadonnées seulement : le scan lui-même reste dans radar_onboard ou dans le compte) */
 function searches(){
-  const list = LS.get("radar_searches", []);
+  let list = LS.get("radar_searches", []);
+  (S.remote || []).forEach(r => { const i = list.findIndex(x => (r.scan_id && x.scan_id === r.scan_id) || (!x.scan_id && !x.replay && x.domain === r.domain)); if(i < 0) list.push(r); else list[i] = Object.assign({}, r, list[i], { scan_id:r.scan_id }); });
   if(OBD && OBD.product){ const d = OBD.product.domain || OBD.input || "", i = list.findIndex(x => x.domain === d);
-    const cur = { name:prodName(), domain:d, at:OBD.at || new Date().toISOString(), replay:OBD.replay || null, n:(S.data && S.data.contents.length) || 0 };
+    const cur = { name:prodName(), domain:d, at:OBD.at || new Date().toISOString(), replay:OBD.replay || null, scan_id:OBD.scan_id || null, n:(S.data && S.data.contents.length) || 0 };
     if(i < 0) list.unshift(cur); else list[i] = Object.assign(list[i], cur);
+    list.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
     try{ LS.set("radar_searches", list.slice(0, 20)); }catch(e){} }
   return list;
 }
@@ -1626,11 +1640,13 @@ function sideRender(){
     return `<button class="sc2 ${S.page==="explore" && S.comp===c.domain?"on":""}" ${lock ? "data-upgrade" : n ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(c.name)}</span><em>${lock ? "🔒" : n || "–"}</em></button>`; }).join("");
   $("sb").innerHTML = `
     <button class="sbacct" id="btnUser" type="button" aria-label="Account">${avatar(u.name || u.email || "?")}<span class="who"><b>${esc(u.name || "Log in")}</b><small>${planN} plan${isTest() ? " · test" : ""}</small></span>${ICO.chev}</button>
+    <button class="newbtn" type="button" data-new>${ICO.plus}<span>New search</span></button>
     <nav class="sbnav">${nav("overview", ICO.home, "Overview")}${nav("explore", ICO.explore, "Explore", all.length || null)}${nav("best", ICO.trophy, "Best posts")}${nav("saved", ICO.bookmark, "Saved", nSaved || null)}</nav>
-    <div class="sbh"><span>Saved searches</span><button class="sbadd" type="button" id="newSearch" aria-label="New search" title="New search">${ICO.plus}</button></div>
-    <div class="sbsearch">${ss.map(s => { const cur = s.domain === curD;
-      return `<div class="ss ${cur?"cur":""}"><button class="ssb2" ${cur ? `data-comp="all"` : `data-open-search="${esc(s.replay || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(s.domain)}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>
-        ${cur ? `<div class="sscomp"><button class="sc2 mk ${S.page==="explore" && S.comp==="__market"?"on":""}" ${pro ? (cnt("__market") ? `data-comp="__market"` : `data-nocomp="Same audience"`) : "data-upgrade"}><span class="ic">🎯</span><span>Same audience</span><em>${pro ? (cnt("__market") || (S.deepRun ? "…" : "–")) : "🔒"}</em></button>
+    <div class="sbh"><span>Saved searches</span><button class="sbadd" type="button" data-new aria-label="New search" title="New search">${ICO.plus}</button></div>
+    <div class="sbsearch">${ss.map(s => { const cur = s.domain === curD, open = cur && !(LS.get("radar_folded", {})[s.domain]);
+      return `<div class="ss ${cur?"cur":""} ${open?"open":""}"><div class="ssrow"><button class="ssb2" ${cur ? `data-fold="${esc(s.domain)}" aria-expanded="${open}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(s.domain)}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>
+        <button class="sstog" type="button" ${cur ? `data-fold="${esc(s.domain)}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`} aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(s.name)}">${ICO.chev}</button></div>
+        ${open ? `<div class="sscomp"><button class="sc2 mk ${S.page==="explore" && S.comp==="__market"?"on":""}" ${pro ? (cnt("__market") ? `data-comp="__market"` : `data-nocomp="Same audience"`) : "data-upgrade"}><span class="ic">🎯</span><span>Same audience</span><em>${pro ? (cnt("__market") || (S.deepRun ? "…" : "–")) : "🔒"}</em></button>
         <div class="sbsub">Competitors</div>${comps}</div>` : ""}</div>`; }).join("") || `<p class="sbempty">No search yet.</p>`}</div>
     <div class="sbh"><span>Create</span></div>
     <nav class="sbnav"><button class="nv soon" data-soon="video">${ICO.film}<span>Video creator</span><i>Soon</i></button><button class="nv soon" data-soon>${ICO.slides}<span>Slideshow maker</span><i>Soon</i></button><button class="nv soon" data-soon="hooks">${ICO.pen}<span>Hook writer</span><i>Soon</i></button></nav>
@@ -1749,15 +1765,16 @@ document.addEventListener("change", ev => { const t = ev.target; if(!t.closest |
 document.addEventListener("click", ev => {
   const T = ev.target;
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
-  const el = T.closest("#fBtn,#fReset,#fReset2,#newSearch,#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
+  const el = T.closest("#fBtn,#fReset,#fReset2,[data-new],[data-fold],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
   if(el.id === "fBtn"){ S.flt = !S.flt; prodRender(); return; }
   if(el.id === "fReset" || el.id === "fReset2"){ Object.assign(S, { psort:"signal", minv:0, since:0, onlyGem:false, onlyLink:false, onlyX:false, fmt:"", pang:"all" }); S.plats.clear(); prodRender(); return; }
   if(el.id === "sbOpen"){ document.body.classList.toggle("sbo"); return; }
-  if(el.id === "newSearch"){ if(isTest()){ toast("Test mode: new searches are off, so no credits are used.", 4500); return; } location.href = "../"; return; }
+  if(el.dataset.new !== undefined){ newSearch(); return; }
+  if(el.dataset.fold){ const f = LS.get("radar_folded", {}); f[el.dataset.fold] = !f[el.dataset.fold]; LS.set("radar_folded", f); sideRender(); return; }
   if(el.dataset.bm){ const r = S.data.contents.find(x => String(x.id) === el.dataset.bm); if(!r) return; const on = toggleSave(r);
     if($("dlg").open){ el.classList.toggle("on", on); el.innerHTML = (on ? ICO.bookmarkOn : ICO.bookmark) + "<span>" + (on ? "Saved" : "Save") + "</span>"; sideRender(); } else prodRender(); return; }
-  if(el.dataset.openSearch !== undefined){ if(el.dataset.openSearch) location.href = "?replay=" + encodeURIComponent(el.dataset.openSearch); else toast(el.dataset.sname + " is saved in your account.", 4000); return; }
+  if(el.dataset.openSearch !== undefined){ openSearch(el.dataset.openSearch, el.dataset.scanId, el.dataset.sname); return; }
   if(el.dataset.soon !== undefined){ const k = el.dataset.soon;
     toast(k === "video" ? "Coming soon: Lemonspy will turn the videos that work in your market into scripts and edits for your product." : k === "hooks" ? "Coming soon: hooks written for your product from the angles that work. Meanwhile, use “Adapt to my product” on any post." : "Coming soon: Lemonspy will turn the slideshows that work in your market into ready-to-post slideshows for your product.", 6000); return; }
   if(el.dataset.best){ S.bestTab = el.dataset.best; if(el.dataset.page) S.page = el.dataset.page; S.page = "best"; prodRender(); return; }
@@ -1768,6 +1785,32 @@ document.addEventListener("click", ev => {
   if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; goPage("explore"); return; }
   if(el.dataset.pang){ S.pang = el.dataset.pang; prodRender(); }
 }, true);
+
+/* ouvrir une recherche enregistrée : rejouée (test) ou chargée depuis le compte */
+async function openSearch(replay, id, name){
+  if(id){ toast("Opening " + name + "…", 2000); const o = await LSAuth.loadScan(id).catch(() => null);
+    if(!o){ toast("Couldn't open " + name + ".", 4000); return; }
+    LS.set("radar_onboard", o); S.deepMem = null; S.comp = "all"; S.page = "overview"; runDeep.busy = false; prodLoad(); return; }
+  if(replay){ location.href = "?replay=" + encodeURIComponent(replay); return; }
+  toast(name + " isn't stored on this device.", 4000);
+}
+/* nouvelle recherche : vraie recherche (crédits), lancée sur la page d'accueil puis retour ici */
+function newSearch(){
+  if($("nsr")) $("nsr").remove();
+  const u = LS.get("radar_user", null) || {}, pro = ["pro","agency"].includes(u.plan);
+  document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="nsr" role="dialog" aria-label="New search"><div class="upgc nsc">
+    <button class="x" type="button" aria-label="Close" id="nsrX">×</button><h3>New search</h3>
+    <p>Paste a website or an app store link. Lemonspy finds the competitors, then the posts and ads bringing them users.</p>
+    <form id="nsrF"><input class="field" name="q" placeholder="yourapp.com" required autocomplete="off" autofocus>
+      <button class="btn dark" type="submit">Start the search</button></form>
+    <ul class="nsl"><li>About 1 minute for the competitors and first posts.</li><li>${pro ? "Then the deep scan runs on every competitor (TikTok, Instagram, YouTube, X, Meta ads, Same audience): about 5 to 10 minutes." : "The deep scan on every competitor comes with Pro."}</li>
+      ${u.test ? `<li><b>You're in test mode.</b> This search is real: log in with your account when asked.</li>` : ""}</ul></div></div>`);
+  $("nsrX").onclick = () => $("nsr").remove(); $("nsr").onclick = e => { if(e.target.id === "nsr") $("nsr").remove(); };
+  $("nsrF").onsubmit = e => { e.preventDefault(); const q = e.target.q.value.trim(); if(!q) return;
+    if(u.test) localStorage.removeItem("radar_user");
+    location.href = "../?scan=" + encodeURIComponent(q); };
+  setTimeout(() => { const i = document.querySelector("#nsrF input"); if(i) i.focus(); }, 50);
+}
 
 /* lecteur : précédent / suivant (boutons + flèches du clavier), enregistrer */
 const _openDetail = openDetail;
@@ -1892,6 +1935,7 @@ async function boot(){
   let u = null; try{ u = await LSAuth.user(); }catch(e){}
   if(!u){ localStorage.removeItem("radar_user"); location.replace("../?login=1"); return; }
   await LSAuth.profile(true); acctBtn();
+  LSAuth.listScans().then(l => { S.remote = l; try{ sideRender(); }catch(e){} }).catch(() => {});
   if(qs.get("reset")){ newPassword(); }
   const o = LS.get("radar_onboard", null);
   if(o && !o.test && !o.scan_id){ const id = await LSAuth.saveScan(o).catch(() => null); if(id){ o.scan_id = id; LS.set("radar_onboard", o); } }

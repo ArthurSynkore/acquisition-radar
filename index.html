@@ -1375,6 +1375,8 @@ document.querySelectorAll(".overlay").forEach(o => o.addEventListener("click", e
 document.addEventListener("keydown", e => { if(e.key === "Escape") { if(document.querySelector(".overlay.on")) closeAll(); else if($("res").classList.contains("on")) closeRes(); else if($("ob").classList.contains("on")) closeOb(); } });
 $("navLogin").onclick = async () => { if(await LSAuth.user()) { location.href = "app/"; return; } lastApp = ""; pendingApp = "__dash"; signupMode(true); open("ovSignup"); };
 if(/[?&]login\b/.test(location.search)) setTimeout(() => { pendingApp = "__dash"; signupMode(true); open("ovSignup"); }, 300);
+// nouvelle recherche lancée depuis le dashboard : app/ → ?scan=site.com (recherche réelle, hors mode test)
+{ const sc = new URLSearchParams(location.search).get("scan"); if(sc){ try{ sessionStorage.removeItem("ls_test"); }catch(e){} history.replaceState(null, "", location.pathname); setTimeout(() => runScan(sc), 500); } }
 $("toLogin").onclick = () => { signupMode(true); };
 $("toSignup").onclick = () => { signupMode(false); };
 $("toReset").onclick = async () => { const em = $("fSignup").email.value.trim(); if(!em){ suErr("Type your email above first."); return; }
