@@ -22,6 +22,12 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 
 `https://lemonspy.com/?test` : simulation de A à Z sur 0tobillions.com (`assets/demo-scan.json` pour le scan light, `assets/replays/0tobillions.json` pour le deep scan). Dans le dashboard, menu du compte → Test mode : bascule Free / Pro / Agency, et le bouton Unlock simule l'achat. Le passage en Pro/Agency rejoue le deep scan avec sa progression. `app/?replay=0tobillions` ouvre directement le dashboard enregistré.
 
+## Deep scan et scan « Same audience » (Pro / Agency)
+
+- Deep scan par concurrent (`POST /webhook/acq-spy-deep`) : YouTube, TikTok (vidéos + slideshows), Instagram (reels + carrousels), X (tweets texte / photos / vidéo), pubs Meta (bibliothèque publicitaire : créa, texte, bouton, lien, durée de diffusion). Tri IA (Gemini), pépites, 340 posts + 60 pubs max.
+- Scan « Same audience » (`POST /webhook/acq-spy-market {product, competitors, t}`, workflow yCbjlVbCuE7BHt1T) : l'IA écrit les requêtes de la niche, recherche sur les 5 réseaux, puis garde les posts et pubs d'autres apps / jeux (hors concurrents connus) qui visent la même audience, avec le nom de l'app trouvée. Résultat : `acq-deep-result?k=__market|<domaine>`.
+- Dashboard : filtre de format (Vidéos / Slideshows / Posts & images), ligne « Same audience » dans la barre latérale.
+
 ## Dashboard (prod)
 
 `app/` n'affiche plus que le marché du client (scan stocké dans `localStorage.radar_onboard`) : concurrents à gauche, contenu au centre en 2 colonnes short form (TikTok + Instagram) + 1 colonne YouTube, lecteur intégré au clic.
