@@ -662,7 +662,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 
 /* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
 .ls-how{padding:120px 0 0}
-.hw-track{position:relative;height:520vh;margin-left:auto;margin-right:auto}
+.hw-track{position:relative;height:420vh;margin-left:auto;margin-right:auto}
 .hw-stage{position:sticky;top:0;height:100vh;will-change:transform;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
 .hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
 .hw-vis{position:relative}
@@ -719,30 +719,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-a.in svg{background:var(--lemon)}
 .hw-a.in b{opacity:1;transform:none}
 
-/* étape 2 : radar. Le balayage Lemonspy avance avec le scroll et révèle les produits qui vendent la même valeur */
-.hw-radar{position:relative;width:min(420px,100%);aspect-ratio:1;margin:0 auto}
-.hw-ring{position:absolute;border-radius:50%;border:1.5px dashed #DCD8CC;left:50%;top:50%;transform:translate(-50%,-50%)}
-.hw-ring.r1{width:56%;height:56%}
-.hw-ring.r2{width:90%;height:90%}
-.hw-sweep{position:absolute;inset:5%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,212,0,0) 0deg 280deg,rgba(255,212,0,.42) 360deg);will-change:transform}
-.hw-arm{position:absolute;left:50%;top:5%;width:2px;height:45%;margin-left:-1px;background:linear-gradient(to top,rgba(10,10,8,0),var(--ink));transform-origin:50% 100%;will-change:transform;z-index:3}
-.hw-arm img{position:absolute;left:50%;top:-22px;width:34px;height:34px;margin-left:-17px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-.hw-core{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:20px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;z-index:2}
-.hw-core img,.hw-core .hw-brand-fb{width:42px;height:42px;border-radius:12px;filter:blur(1.5px)}
-.hw-core img + .hw-brand-fb{display:none}
-.hw-n{position:absolute;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;z-index:1}
-.hw-n.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.hw-n.k{background:#EDEAE1;border:2px solid #D6D2C6;color:#8F8A7C;font-weight:700;font-size:14px}
-.hw-n.g{background:var(--lemon);border:2px solid var(--ink)}
-.hw-n.g i{width:18px;height:6px;border-radius:3px;background:var(--ink);filter:blur(2.2px);opacity:.65}
-.hw-hat{position:absolute;right:-10px;top:-12px;width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-.hw-legend{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--mute)}
-.hw-legend span{display:inline-flex;align-items:center;gap:7px}
-.hw-legend i{width:12px;height:12px;border-radius:50%}
-.hw-legend i.k{background:#EDEAE1;border:1.5px solid #D6D2C6}
-.hw-legend i.g{background:var(--lemon);border:1.5px solid var(--ink)}
-.hw-legend img,.hw-by img{width:18px;height:18px;margin:0 -2px 0 1px}
-
 /* étape 3 : un seul bloc de têtes. 2 grises = ce que tu trouves seul, le reste = trouvé par Lemonspy */
 .hw-crowd{display:flex;flex-direction:column;max-width:440px}
 .hw-alone{position:relative;display:flex;align-items:flex-end;gap:10px;margin:0 0 10px;padding-left:76px}
@@ -759,6 +735,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-out3 > div{padding-top:46px;display:flex;flex-direction:column;gap:6px}
 .hw-num.y{font-size:46px;color:var(--ink);background:var(--lemon);border-radius:10px;padding:4px 12px}
 .hw-num.y small{color:var(--ink)}
+.hw-by img{width:18px;height:18px;margin:0 -2px 0 1px}
 .hw-by{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--ink);opacity:0;transition:opacity .5s .3s}
 .hw-s.lk .hw-alone .hw-num,.hw-s.lk .hw-alone span,.hw-s.mt .hw-num.y,.hw-s.mt .hw-by{opacity:1}
 .hw-alone span{opacity:0;transition:opacity .5s .2s}
@@ -768,58 +745,23 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-loop .hd{transition-delay:.75s;transition-duration:.25s}
 .hw-s.lk .hw-loop.gr path,.hw-s.mt .hw-out3 .hw-loop path{stroke-dashoffset:0}
 
-/* étape 4 : les vidéos extraites descendent dans le bouton IA */
-.hw-ai{position:relative;max-width:560px;display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.hw-s.c4 .hw-ai{transform:translateY(-90px)}
-.hw-clips{display:flex;gap:26px;justify-content:center;height:170px}
-.hw-clip{position:relative;width:86px;height:150px;border-radius:12px;overflow:hidden;border:2px solid var(--ink);background:#111;opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .7s cubic-bezier(.5,0,.3,1)}
-.hw-clip small{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:10.5px;font-weight:600;color:var(--mute);white-space:nowrap}
-.hw-clip{overflow:visible}
-.hw-clip > div,.hw-clip > span{border-radius:10px}
-.hw-clip-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b),var(--a));background-size:100% 260%;filter:blur(2px);animation:hwPan 5s ease-in-out infinite alternate;overflow:hidden}
-.hw-fig{position:absolute;left:50%;top:34%;width:40px;height:56px;margin-left:-20px;border-radius:20px 20px 8px 8px;background:rgba(255,255,255,.32);filter:blur(5px);animation:hwBob 2.4s ease-in-out infinite}
-.hw-cap-l{position:absolute;left:12px;right:12px;bottom:22px;height:7px;border-radius:4px!important;background:rgba(255,255,255,.75);filter:blur(1.2px);animation:hwCap 2.4s steps(1) infinite}
-.hw-prog{position:absolute;left:8px;right:8px;bottom:8px;height:3px;background:rgba(255,255,255,.25);overflow:hidden}
-.hw-prog:after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--lemon);transform-origin:left;animation:hwProg 4s linear infinite}
-.hw-clip:nth-child(2) .hw-clip-bg,.hw-clip:nth-child(2) .hw-fig,.hw-clip:nth-child(2) .hw-prog:after{animation-delay:-1.3s}
-.hw-clip:nth-child(3) .hw-clip-bg,.hw-clip:nth-child(3) .hw-fig,.hw-clip:nth-child(3) .hw-prog:after{animation-delay:-2.6s}
-@keyframes hwPan{to{background-position:0 100%}}
-@keyframes hwBob{50%{transform:translateY(-4px) scale(1.04)}}
-@keyframes hwCap{50%{right:34px}}
-@keyframes hwProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hw-s.c1 .hw-clip{opacity:1;transform:none}
-.hw-s.c1 .hw-clip:nth-child(2){transition-delay:.12s}.hw-s.c1 .hw-clip:nth-child(3){transition-delay:.24s}
-.hw-s.c2 .hw-clip{opacity:0;transform:translateY(150px) scale(.35);transition-duration:.45s,.8s}
-.hw-s.c2 .hw-clip:nth-child(1){transform:translate(100px,150px) scale(.35)}
-.hw-s.c2 .hw-clip:nth-child(3){transform:translate(-100px,150px) scale(.35)}
-.hw-s.c2 .hw-clip:nth-child(1),.hw-s.c2 .hw-clip:nth-child(2),.hw-s.c2 .hw-clip:nth-child(3){transition-delay:0s,0s}
-.hw-s.c2 .hw-clip{transition:opacity .5s .3s,transform .8s cubic-bezier(.5,0,.3,1)}
-.hw-btn-wrap{position:relative;margin:26px 0 22px}
-.hw-btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;background:var(--lemon);border:2px solid var(--ink);font-weight:700;font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.hw-btn svg{width:20px;height:20px;fill:var(--ink)}
-.hw-btn:after{content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid var(--lemon);opacity:0}
-.hw-s.c3 .hw-btn{animation:hwPress .7s ease both}
-.hw-s.c3 .hw-btn:after{animation:hwRing .9s .15s ease-out both}
-@keyframes hwPress{0%{transform:none;box-shadow:0 4px 0 var(--ink)}35%{transform:translateY(4px) scale(.97);box-shadow:0 0 0 var(--ink)}100%{transform:none;box-shadow:0 4px 0 var(--ink)}}
-@keyframes hwRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.9)}}
-.hw-cur{position:absolute;right:-30px;bottom:-34px;width:26px;height:26px;fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;opacity:0;transform:translate(30px,30px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.hw-s.c2 .hw-cur{opacity:1;transform:translate(-44px,-30px)}
-.hw-s.c3 .hw-cur{transform:translate(-44px,-30px) scale(.85)}
-.hw-s.c4 .hw-cur{opacity:0}
-.hw-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.hw-out{display:flex;gap:9px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px;opacity:0;transform:translateY(-16px) scale(.95);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.hw-s.c4 .hw-out{opacity:1;transform:none}
-.hw-s.c4 .hw-out:nth-child(2){transition-delay:.12s}.hw-s.c4 .hw-out:nth-child(3){transition-delay:.24s}
-.hw-out-th{width:34px;height:56px;border-radius:6px;background:linear-gradient(160deg,#FFE45C,var(--lemon));border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}
-.hw-out-th span{border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
-.hw-out em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;background:var(--lemon);border-radius:5px;padding:0 6px}
-.hw-out b{display:block;font-size:12.5px;line-height:1.25;margin:4px 0 3px}
-.hw-out small{font-size:10.5px;color:var(--mute)}
+/* étape 3 : logos des réseaux en orbite 3D autour de Lemonspy, avec vues et trafic */
+.hw-orb{position:relative;width:min(540px,100%);height:440px;margin:0 auto}
+.hw-orb-ring{position:absolute;left:6%;right:6%;top:50%;height:150px;margin-top:-75px;border-radius:50%;border:1.5px dashed #DCD8CC}
+.hw-orb-core{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-60px 0 0 -48px;border-radius:28px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,212,0,.35),0 24px 40px -20px rgba(120,90,0,.5);z-index:50}
+.hw-orb-core img{width:66px;height:66px}
+.hw-orb-i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;will-change:transform,opacity}
+.hw-orb-i > img{display:block;width:64px;height:64px;border-radius:16px;background:#fff;border:2px solid var(--ink);padding:9px;box-sizing:border-box;object-fit:contain;box-shadow:0 10px 20px -12px rgba(0,0,0,.35)}
+.hw-orb-t{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:5px 10px;opacity:0;transition:opacity .35s}
+.hw-orb-t b{display:block;font-size:14px;letter-spacing:-.02em}
+.hw-orb-t em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--lemon)}
+.hw-orb-i.front .hw-orb-t{opacity:1}
+@media (max-width:860px){.hw-orb{height:330px}.hw-orb-core{width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:22px}.hw-orb-core img{width:54px;height:54px}.hw-orb-i,.hw-orb-i > img{width:48px;height:48px}.hw-orb-i{margin:-24px 0 0 -24px}.hw-orb-ring{height:110px;margin-top:-55px}}
 
 .ls-visit{background:var(--lemon);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px}
 
 @media (max-width:860px){
-  .hw-track{height:500vh}
+  .hw-track{height:400vh}
   .hw-stage{padding-top:100px;align-items:flex-start}
   .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:178px minmax(0,1fr);height:calc(100vh - 110px)}
   .hw-rail{display:none}
@@ -831,21 +773,11 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-s{justify-content:flex-start;padding-top:8px}
   .hw-attrs{grid-template-columns:1fr}
   .hw-a:nth-child(n+3){display:none}
-  .hw-radar{width:min(290px,100%)}
-  .hw-n{width:34px;height:34px}
-  .hw-n.k{font-size:12px}
-  .hw-hat{width:18px;height:18px;right:-8px;top:-9px}
-  .hw-core{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px}
-  .hw-core img,.hw-core .hw-brand-fb{width:32px;height:32px}
   .hw-heads{gap:6px;padding:10px}
   .hw-num{font-size:22px}
   .hw-num.y{font-size:32px}
   .hw-out3 .hw-loop{width:64px;height:48px}
   .hw-out3 > div{padding-top:30px}
-  .hw-outs{grid-template-columns:1fr}
-  .hw-out:nth-child(3){display:none}
-  .hw-clips{height:150px;gap:10px}
-  .hw-clip{width:72px;height:126px}
 }
 
 /* ---- 03 : le dashboard, annoté ---- */
@@ -1008,7 +940,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
   </div>
   <div class="hw-track" id="howTrack">
-    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><span class="hw-fillbox"><i class="hw-fill" id="hwFill"></i></span><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div><div></div></div>
+    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><span class="hw-fillbox"><i class="hw-fill" id="hwFill"></i></span><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span></div><div></div></div>
     <div class="hw-stage">
       <div class="wrap ls-w hw-grid">
         <div class="hw-vis" aria-hidden="true">
@@ -1033,18 +965,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
           </div>
 
           <div class="hw-s" data-s="1">
-            <div class="hw-radar">
-              <i class="hw-ring r1"></i><i class="hw-ring r2"></i>
-              <i class="hw-sweep" id="hwSweep"></i>
-              <i class="hw-arm" id="hwArm"><img src="assets/lemonspy.png" alt=""></i>
-              <span class="hw-core"><img src="assets/logos/lovable.png" alt="" onerror="this.remove()"><span class="hw-brand-fb"></span></span>
-              <span class="hw-n k" style="left:69.8%;top:30.2%">B</span><span class="hw-n k" style="left:69.8%;top:69.8%">v0</span><span class="hw-n k" style="left:30.2%;top:69.8%">R</span><span class="hw-n k" style="left:30.2%;top:30.2%">B</span>
-              <span class="hw-n g" data-a="18" style="left:63.9%;top:7.2%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="62" style="left:89.7%;top:28.9%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="90" style="left:78.0%;top:50.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="112" style="left:91.7%;top:66.9%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="160" style="left:65.4%;top:92.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="200" style="left:34.6%;top:92.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="270" style="left:22.0%;top:50.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="245" style="left:9.2%;top:69.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="295" style="left:9.2%;top:31.0%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span><span class="hw-n g" data-a="338" style="left:33.1%;top:8.3%"><i></i><img class="hw-hat" src="assets/lemonspy.png" alt=""></span>
-            </div>
-            <div class="hw-legend"><span><i class="k"></i>Known</span><span><i class="g"></i>Found by <img src="assets/lemonspy.png" alt="">Lemonspy</span></div>
-          </div>
-
-          <div class="hw-s" data-s="2">
             <div class="hw-crowd">
               <div class="hw-alone"><b class="hw-num">860K <small>views</small></b><span>What you'd find alone</span><svg class="hw-loop gr" viewBox="0 0 60 64" aria-hidden="true"><path pathLength="1" d="M58 12C40 4 22 8 24 20C26 31 39 28 35 19C31 11 15 20 14 36L13 58"/><path pathLength="1" class="hd" d="M7 50L13 60L19 50"/></svg></div>
               <div class="hw-heads"><span class="hw-p gr"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p gr"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
@@ -1052,22 +972,11 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
             </div>
           </div>
 
-          <div class="hw-s" data-s="3">
-            <div class="hw-ai">
-              <div class="hw-clips">
-                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#7a5a3c;--b:#2a1d12"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@ana.builds</small></div>
-                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#4b4f86;--b:#171a33"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@nocode.jules</small></div>
-                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#3d6b5a;--b:#10261d"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@formsbyleo</small></div>
-              </div>
-              <div class="hw-btn-wrap">
-                <span class="hw-btn"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Adapt to Lovable with AI</span>
-                <svg class="hw-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>
-              </div>
-              <div class="hw-outs">
-                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>I built a client portal in one prompt</b><small>Hook from @ana.builds</small></div></div>
-                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>Stop paying a dev for your MVP</b><small>Angle from @nocode.jules</small></div></div>
-                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>3 apps I shipped this weekend</b><small>Format from @formsbyleo</small></div></div>
-              </div>
+          <div class="hw-s" data-s="2">
+            <div class="hw-orb" id="hwOrb">
+              <i class="hw-orb-ring"></i>
+              <span class="hw-orb-core"><img src="assets/lemonspy.png" alt="Lemonspy"></span>
+              <div class="hw-orb-i"><img src="assets/logos/youtube.png" alt=""><span class="hw-orb-t"><b>2.4M views</b><em>≈3.1K visitors</em></span></div><div class="hw-orb-i"><img src="assets/logos/tiktok.png" alt=""><span class="hw-orb-t"><b>1.8M views</b><em>≈2.6K visitors</em></span></div><div class="hw-orb-i"><img src="assets/logos/instagram.png" alt=""><span class="hw-orb-t"><b>940K views</b><em>≈1.2K visitors</em></span></div><div class="hw-orb-i"><img src="assets/logos/x.png" alt=""><span class="hw-orb-t"><b>610K views</b><em>≈830 visitors</em></span></div><div class="hw-orb-i"><img src="assets/logos/meta.png" alt=""><span class="hw-orb-t"><b>4.2M views</b><em>≈5.4K visitors</em></span></div><div class="hw-orb-i"><img src="assets/logos/facebook.png" alt=""><span class="hw-orb-t"><b>380K views</b><em>≈410 visitors</em></span></div>
             </div>
           </div>
 
@@ -1075,9 +984,9 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
         <div></div>
         <div class="hw-txt">
           <div class="hw-t on"><span class="ls-k">01</span><h3>It understands your product</h3><p>Paste your link. Lemonspy reads your site and gets what you sell, how you position it and who it's for.</p></div>
-          <div class="hw-t"><span class="ls-k">02</span><h3>It finds everyone selling the same value</h3><p>Your known competitors, and every product that promises your customers the same result. Even the small ones nobody talks about.</p></div>
-          <div class="hw-t"><span class="ls-k">03</span><h3>It finds the creators who bring them users</h3><p>Not the big accounts. The small creators with a link, a code or a tutorial who quietly send thousands of visitors.</p></div>
-          <div class="hw-t"><span class="ls-k">04</span><h3>It turns their winning videos into yours</h3><p>Pick what worked. One click, and AI rewrites the hook, the script and the shots for your product.</p></div>
+          <div class="hw-t"><span class="ls-k">02</span><h3>It finds the creators who bring them users</h3><p>Not the big accounts. The small creators with a link, a code or a tutorial who quietly send thousands of visitors.</p></div>
+          <div class="hw-t"><span class="ls-k">03</span><h3>It finds every video that worked, in every format</h3><p>Shorts, TikToks, Reels, carousels, tweets and ads. With the views and the traffic each one sent.</p></div>
+
         </div>
       </div>
     </div>
@@ -1749,11 +1658,27 @@ $("resClose").onclick = closeRes;
   const on = (el, c, v) => el && el.classList.toggle(c, v);
   const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
   const S1 = scenes[0] ? [...scenes[0].querySelectorAll(".hw-a")] : [];
-  const sweep = $("hwSweep"), arm = $("hwArm");
-  const S2k = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.k")] : [];
-  const S2g = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.g")] : [];
-  const S3b = scenes[2] ? [...scenes[2].querySelectorAll(".hw-p.gr")] : [];
-  const S3s = scenes[2] ? [...scenes[2].querySelectorAll(".hw-p:not(.gr)")] : [];
+  const S3b = scenes[1] ? [...scenes[1].querySelectorAll(".hw-p.gr")] : [];
+  const S3s = scenes[1] ? [...scenes[1].querySelectorAll(".hw-p:not(.gr)")] : [];
+  /* orbite 3D : rotation continue + un coup de pouce au scroll ; boucle active seulement quand l'étape est visible */
+  const orb = $("hwOrb"), orbI = orb ? [...orb.querySelectorAll(".hw-orb-i")] : [];
+  let orbOn = false, orbA = 0, orbLast = 0, orbScroll = 0;
+  const orbFrame = t => {
+    if(!orbOn) return;
+    const dt = orbLast ? Math.min(50, t - orbLast) : 16; orbLast = t;
+    orbA += dt * (RM ? 0 : .00035);
+    const W = orb.clientWidth, Rx = W * .44, Ry = orb.clientHeight * .16;
+    orbI.forEach((el, k) => {
+      const th = orbA + orbScroll + k * (Math.PI * 2 / orbI.length);
+      const x = Math.sin(th) * Rx, z = Math.cos(th), y = z * Ry;
+      const sc = .62 + .38 * (z + 1) / 2;
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + sc.toFixed(3) + ")";
+      el.style.zIndex = z > 0 ? 60 + Math.round(z * 10) : 10 + Math.round((z + 1) * 10);
+      el.style.opacity = (.45 + .55 * (z + 1) / 2).toFixed(2);
+      el.classList.toggle("front", z > .72);
+    });
+    requestAnimationFrame(orbFrame);
+  };
   function onHow(){
     if(!track) return;
     const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
@@ -1772,26 +1697,14 @@ $("resClose").onclick = closeRes;
     const u = a === i ? clamp(t / .8, 0, 1) : (a > i ? 0 : 1);
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
-      stagger(S2k, u, .02, .2);
-      // le balayage fait un tour complet au scroll ; chaque trouvaille apparaît quand il passe dessus
-      const ang = clamp((u - .25) / .7, 0, 1) * 360;
-      const tf = "rotate(" + ang.toFixed(1) + "deg)";
-      if(sweep) sweep.style.transform = tf; if(arm) arm.style.transform = tf;
-      S2g.forEach(x => on(x, "in", ang >= +x.dataset.a));
-    }
-    if(a === 2){
       stagger(S3b, u, .02, .1);
-      on(scenes[2], "lk", u >= .12);
+      on(scenes[1], "lk", u >= .12);
       stagger(S3s, u, .32, .7);
-      on(scenes[2], "mt", u >= .75);
+      on(scenes[1], "mt", u >= .75);
     }
-    if(a === 3){
-      on(scenes[3], "c1", u >= .04);
-      on(scenes[3], "c2", u >= .4);
-      on(scenes[3], "c3", u >= .58);
-      on(scenes[3], "c4", u >= .72);
-    }
-    if(RM){ [...S1, ...S2k, ...S2g, ...S3b, ...S3s].forEach(x => x.classList.add("in")); }
+    if(a === 2){ orbScroll = u * Math.PI * 1.5; if(!orbOn && orb){ orbOn = true; orbLast = 0; requestAnimationFrame(orbFrame); } }
+    else orbOn = false;
+    if(RM){ [...S1, ...S3b, ...S3s].forEach(x => x.classList.add("in")); }
   }
 
   /* 03 : flèches jaunes qui se dessinent sur le dashboard */
