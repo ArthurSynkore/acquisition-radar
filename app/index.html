@@ -1230,7 +1230,7 @@ function prodLoad(){
   OBD = LS.get("radar_onboard", null);
   if(OBD && S.deepMem) OBD.deep = Object.assign({}, OBD.deep || {}, S.deepMem);
   const deep = (OBD && OBD.deep) || {};
-  const hasDeep = d => deep[d] && deep[d].status === "done" && (deep[d].posts || []).length;
+  const hasDeep = d => DEEP() && deep[d] && deep[d].status === "done" && (deep[d].posts || []).length;
   const recs = [], spied = (OBD && OBD.spy || []).filter(r => r && r.competitor).map(r => r.competitor);
   const push = (r, x, i, pl) => recs.push({
     id:"p" + recs.length, app:r.competitor.name, platform:pl, url:x.url, text:(x.desc && x.title && x.desc.startsWith(x.title)) ? x.desc : (x.title || "") + (x.desc && x.desc !== x.title ? "\n" + x.desc : ""),
@@ -1248,28 +1248,36 @@ function prodLoad(){
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
   recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
   S.apps = []; prodRender();
-  if(DEEP() && OBD && !OBD.test && !runDeep.busy) runDeep(false);
+  if(DEEP() && OBD && !runDeep.busy) runDeep(false);
   const missing = spied.filter(c => !(OBD.short || []).some(r => r && r.competitor && r.competitor.domain === c.domain));
   if(missing.length && !prodLoad.busy){ prodLoad.busy = true; S.shortWait = true; prodRender();
     shortTicket(missing).then(t => Promise.all(missing.map(c => fetchShort(c, t)))).then(res => { const o = LS.get("radar_onboard", null); if(!o) return;
       o.short = (o.short || []).concat(res.filter(r => r && r.competitor)); LS.set("radar_onboard", o); S.shortWait = false; prodLoad.busy = false; prodLoad(); }); }
 }
 /* ---------- deep scan (Pro, Agency, dev) : tous les concurrents, toutes les vidéos pertinentes, contrôle IA ---------- */
-const DEEP = () => PRO() || isDev();
+const DEEP = () => PRO(); // Pro / Agency (en dev : bascule de plan dans le menu du compte)
 const deepKey = c => (String(c.name || "").trim().toLowerCase() + "|" + String(c.domain || "").trim().toLowerCase()).slice(0, 200);
 async function runDeep(fresh){
   const o = LS.get("radar_onboard", null);
-  if(runDeep.busy || !o || o.test || !(o.competitors || []).length) return;
+  if(runDeep.busy || !o || !(o.competitors || []).length) return;
   const cur0 = Object.assign({}, o.deep || {}, S.deepMem || {});
   const all = o.competitors.slice(0, 15);
   const list = all.filter(c => fresh || !(cur0[c.domain] && ["done","failed"].includes(cur0[c.domain].status)));
   if(!list.length) return;
   runDeep.busy = true; S.deepRun = { total:all.length, left:list.length }; prodRender();
+  if(o.test){ // simulation : résultats enregistrés, délais réalistes, aucun appel payant
+    const rp = await fetch("../assets/replays/" + (o.replay || "0tobillions") + ".json", { cache:"no-store" }).then(r => r.json()).catch(() => ({}));
+    const q = list.slice();
+    await Promise.all([0, 1, 2].map(async () => { while(q.length){ const c = q.shift(); await new Promise(z => setTimeout(z, 2500 + Math.random() * 3500));
+      const d = (rp.deep || {})[c.domain] || { status:"done", posts:[], stats:{} };
+      S.deepMem = Object.assign(S.deepMem || {}, { [c.domain]:{ status:d.status, posts:d.posts || [], stats:d.stats || {}, at:Date.now() } }); S.deepRun.left--; prodLoad(); } }));
+    runDeep.busy = false; S.deepRun = null; prodRender(); return;
+  }
   const tk = await LSAuth.ticket(list).catch(() => null);
   if(!tk || !tk.ok || tk.plan === "free"){ runDeep.busy = false; S.deepRun = null; prodRender(); if(tk && tk.reason !== "used") toast("Deep scan unavailable: " + ((tk && tk.reason) || "network"), 5000); return; }
   const kind = (o.product || {}).kind || "";
   const keep = (c, r) => {
-    const posts = (r.posts || []).slice(0, 100).map(x => Object.assign({}, x, { desc:String(x.desc || "").slice(0, 300) }));
+    const posts = (r.posts || []).map(x => Object.assign({}, x, { desc:String(x.desc || "").slice(0, 300) }));
     const v = { status:r.status, posts, stats:r.stats || {}, at:Date.now() };
     S.deepMem = Object.assign(S.deepMem || {}, { [c.domain]:v });
     const cur = LS.get("radar_onboard", null); if(cur){ cur.deep = Object.assign(cur.deep || {}, { [c.domain]:v }); try{ localStorage.setItem("radar_onboard", JSON.stringify(cur)); }catch(e){} }
@@ -1446,7 +1454,7 @@ function acctMenu(){
     <form id="acctF"><label>First name<input name="n" value="${esc(u.name || "")}" autocomplete="given-name"></label><label>Email<input name="e" type="email" value="${esc(u.email || "")}" autocomplete="email"></label>
     <div class="row2"><button class="btn dark" type="submit">Save</button>${pro ? (u.real ? `<button class="btn" type="button" id="acctBill">Manage subscription</button>` : "") : `<button class="btn" type="button" data-upgrade>Go Pro</button>`}</div></form>
     ${p ? `<hr><div class="ph" style="margin:0 0 8px">Saved scan</div><div class="sc"><img src="${pfav(p.domain)}" alt=""><div><b>${esc(p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product")}</b><br><small style="color:var(--mute)">${(o.competitors||[]).length} competitors${o.at ? " · " + new Date(o.at).toLocaleDateString() : ""}</small></div><a class="btn sm ml" href="../">New scan</a></div>` : ""}
-    ${isDev() ? `<div class="dev"><b>Dev mode</b><div class="seg" id="devPlan">${["free","pro","agency"].map(k => `<button type="button" data-devplan="${k}" class="${(u.plan||"free")===k?"on":""}">${k.charAt(0).toUpperCase() + k.slice(1)}</button>`).join("")}</div>
+    ${isDev() || u.test ? `<div class="dev"><b>${u.test ? "Test mode" : "Dev mode"}</b><div class="seg" id="devPlan">${["free","pro","agency"].map(k => `<button type="button" data-devplan="${k}" class="${(u.plan||"free")===k?"on":""}">${k.charAt(0).toUpperCase() + k.slice(1)}</button>`).join("")}</div>
       <div class="row2"><button class="btn sm" type="button" id="devDeep">Rerun deep scan</button><button class="btn sm" type="button" id="devShort">Refetch TikTok/IG</button><button class="btn sm" type="button" id="devClear">Clear scan</button></div></div>` : ""}
     <hr><button class="link" type="button" id="acctOut">Log out</button></div>`);
   $("acctF").onsubmit = async e => { e.preventDefault(); const f = e.target, name = f.n.value.trim(), email = f.e.value.trim();
@@ -1460,7 +1468,7 @@ function acctMenu(){
   document.querySelectorAll("[data-devplan]").forEach(x => x.onclick = async () => { const pl = x.dataset.devplan;
     if(u.real){ try{ await LSAuth.devPlan(pl); }catch(err){ toast(err.message, 5000); return; } } else LS.set("radar_user", Object.assign({}, LS.get("radar_user", {}), { plan:pl }));
     $("acct").remove(); acctBtn(); prodLoad(); toast("Plan: " + pl.charAt(0).toUpperCase() + pl.slice(1)); });
-  if($("devDeep")) $("devDeep").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.deep; localStorage.setItem("radar_onboard", JSON.stringify(o2)); } S.deepMem = null; $("acct").remove(); prodLoad(); runDeep(true); };
+  if($("devDeep")) $("devDeep").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.deep; localStorage.setItem("radar_onboard", JSON.stringify(o2)); } S.deepMem = null; $("acct").remove(); prodLoad(); if(!runDeep.busy) runDeep(true); };
   if($("devShort")) $("devShort").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.short; LS.set("radar_onboard", o2); } $("acct").remove(); prodLoad(); };
   if($("devClear")) $("devClear").onclick = () => { localStorage.removeItem("radar_onboard"); $("acct").remove(); prodLoad(); };
 }
@@ -1478,7 +1486,9 @@ function upgrade(){
     <p class="fine">Secure payment with Stripe. ${u.test ? "<b>Test mode: no payment.</b>" : ""}</p></div></div>`);
   $("upgX").onclick = () => $("upg").remove(); $("upg").onclick = e => { if(e.target.id === "upg") $("upg").remove(); };
   document.querySelectorAll("#upg [data-plan]").forEach(b => b.onclick = async () => {
-    if(!u.real){ toast(u.test ? "Test mode: payment skipped." : "Log in first."); if(!u.test) location.href = "../?login=1"; return; }
+    if(!u.real && u.test){ LS.set("radar_user", Object.assign({}, u, { plan:b.dataset.plan })); $("upg").remove(); acctBtn(); prodLoad();
+      toast("Test mode: " + (b.dataset.plan === "agency" ? "Agency" : "Pro") + " activated, no payment. Deep scan starting.", 5000); return; }
+    if(!u.real){ toast("Log in first."); location.href = "../?login=1"; return; }
     b.disabled = true; b.querySelector("em").textContent = "Opening Stripe…"; await LSAuth.checkout(b.dataset.plan); });
 }
 async function boot(){

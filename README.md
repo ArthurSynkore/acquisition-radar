@@ -20,7 +20,9 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 
 ## Mode test
 
-`https://lemonspy.com/?test` : rejoue un scan complet enregistré (`assets/demo-scan.json`, Tally) avec les mêmes animations et délais. Aucun appel IA, Serper ou YouTube ; la popup de compte s'affiche mais rien n'est envoyé dans `lemonspy_leads`, et le compte test est oublié au scan suivant. Le mode reste actif dans l'onglet (petit point jaune en bas à gauche) ; fermer l'onglet le désactive. Pour changer le scan de démo : regénérer `assets/demo-scan.json`.
+`https://lemonspy.com/?test` : simulation de A à Z sur 0tobillions.com (`assets/demo-scan.json` pour le scan light, `assets/replays/0tobillions.json` pour le deep scan). Dans le dashboard, menu du compte → Test mode : bascule Free / Pro / Agency, et le bouton Unlock simule l'achat. Le passage en Pro/Agency rejoue le deep scan avec sa progression. `app/?replay=0tobillions` ouvre directement le dashboard enregistré.
+
+Ancien texte : rejoue un scan complet enregistré avec les mêmes animations et délais. Aucun appel IA, Serper ou YouTube ; la popup de compte s'affiche mais rien n'est envoyé dans `lemonspy_leads`, et le compte test est oublié au scan suivant. Le mode reste actif dans l'onglet (petit point jaune en bas à gauche) ; fermer l'onglet le désactive. Pour changer le scan de démo : regénérer `assets/demo-scan.json`.
 
 ## Dashboard (prod)
 
