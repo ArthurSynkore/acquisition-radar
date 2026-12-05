@@ -809,6 +809,39 @@ body{background:#F6F4EC}
 .tsk{border:0;background:none;color:#9A968A;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
 .lhid{font-size:13px;color:#6F6C63;margin:-8px 0 14px}.lhid button{border:0;background:none;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;color:#111;padding:0}
 .ytog.lang{border-style:solid}
+
+/* plan de la semaine + hooks */
+.ptabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ptabs button{border:0;background:none;font:inherit;font-size:15px;font-weight:650;color:#6F6C63;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.ptabs button.on{color:#111;border-bottom-color:#FFD400}
+.psum{display:flex;gap:12px;align-items:flex-start;background:#111;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 16px}.psum span{font-size:22px}.psum p{margin:0;font-size:16px;line-height:1.45;font-weight:550}
+.plays{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.play{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.plh{display:flex;gap:12px;align-items:center}.pn{flex:none;width:34px;height:34px;border-radius:10px;background:#FFD400;font-weight:800;display:grid;place-items:center;font-size:17px}
+.plh small{font-size:12px;color:#8A867B;font-weight:600}.plh h3{margin:2px 0 0;font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.phook{background:#FFF6C7;border-radius:12px;padding:12px 14px}.phook small{font-size:11.5px;font-weight:700;color:#8a6d00;text-transform:none}.phook b{display:block;font-size:17px;line-height:1.3;margin-top:3px}.phook p{margin:6px 0 0;font-size:13px;color:#6F6C63}
+.pwhy{margin:0;font-size:14px;line-height:1.5;color:#3d3a33}
+.pproof small{font-size:12px;color:#8A867B;font-weight:600}.pproof>div{display:flex;gap:8px;margin-top:6px}
+.pp{position:relative;flex:1;max-width:25%;aspect-ratio:9/16;border:0;padding:0;border-radius:10px;overflow:hidden;background:#eee;cursor:pointer}
+.pp img{width:100%;height:100%;object-fit:cover}.pp span{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(0,0,0,.72);color:#fff;border-radius:6px;font-size:11px;padding:2px 4px;text-align:center}.pp span b{font-weight:800}
+.pscript{border-top:1px solid var(--line);padding-top:10px}.pscript summary{cursor:pointer;font-weight:650;font-size:14px}
+.pscript ol{margin:8px 0 6px;padding-left:20px;font-size:14px;line-height:1.5}.pscript li{margin:3px 0}.pscript p{margin:6px 0 0;font-size:13.5px;color:#3d3a33}
+.pact{display:flex;gap:8px}
+.play.lk>*:not(.lko){filter:blur(5px);pointer-events:none;user-select:none}
+.play .lko,.hk .lko{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.35);text-align:center}
+.play .lko i{font-style:normal;font-size:12px;font-weight:700;background:#111;color:#FFD400;border-radius:999px;padding:3px 10px}
+.pfoot{margin:16px 0 0;font-size:13px;color:#6F6C63}.pfoot button{border:0;background:none;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.pwait{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}.pwait>span{font-size:22px}.pwait b{font-size:16px}.pwait p{margin:4px 0 10px;color:#6F6C63;font-size:14px}
+.skelp{min-height:340px;gap:14px}.skelp i{display:block;height:18px;border-radius:8px;background:linear-gradient(90deg,#f1efe7,#f8f7f2,#f1efe7);background-size:200% 100%;animation:sk 1.4s infinite}.skelp i:nth-child(2){height:60px}.skelp i:nth-child(3){height:120px}
+@keyframes sk{to{background-position:-200% 0}}
+.hlead{margin:-4px 0 14px}
+.hks{display:grid;gap:10px}
+.hk{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
+.hk.lk>*:not(.lko){filter:blur(5px);pointer-events:none}
+.hko small,.hkn small{font-size:11.5px;color:#8A867B;font-weight:700}.hko p{margin:4px 0 8px;font-size:15px;line-height:1.4;color:#3d3a33}
+.hksrc{display:flex;align-items:center;gap:8px;border:0;background:#F6F4EC;border-radius:10px;padding:5px 8px 5px 5px;font:inherit;font-size:12.5px;cursor:pointer}.hksrc img{width:28px;height:40px;object-fit:cover;border-radius:6px}
+.hkn{background:#FFF6C7;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.hkn b{font-size:16px;line-height:1.35}
+@media (max-width:700px){.hk{grid-template-columns:1fr}.plays{grid-template-columns:1fr}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1939,13 +1972,76 @@ function tuneClick(el){
     if(last){ S.tuneStep = 0; S.tuneAns = {}; S.tuneKeys = null; if(OBD) toast("Thanks. Your feed is tuned.", 2500); } }
   if(S.searching) $("view").innerHTML = pageSearching(); else prodRender();
 }
+/* ---------- Plan de la semaine + Hooks : la réponse « quoi poster », écrite par l'IA à partir des vidéos trouvées ---------- */
+const planKey = () => OBD ? [String((OBD.product || {}).domain || OBD.input || "x").toLowerCase().replace(/[^a-z0-9.]/g, ""), new Date(OBD.at || 0).getTime() || 0, OBD.since || 0, OBD.planGen || 0, (prefs().langs || []).join(""), Date.now().toString(36)].join("|") : ""; // unique : une demande = un résultat
+function planPosts(){
+  return S.data.contents.filter(inFeed).filter(langOk).sort(sorter("signal")).slice(0, 80).map(r => ({ r, x:{ platform:plKey(r), kind:fmtOf(r), views:r.views || 0, followers:r.author_followers ?? null, ratio:r._ratio ? Math.round(r._ratio * 10) / 10 : null, app:r._market ? r.app : (r._comp && r._comp.name) || "", signals:r._sig2 || [], text:(r._hook ? r._hook + " — " : "") + String(r.text || "").slice(0, 240) } }));
+}
+async function ensurePlan(force){
+  if(!OBD || S.planBusy || (OBD.plan && !force)) return;
+  const P = planPosts();
+  if(P.length < 12 && !force) return;
+  // pendant le scan complet : on attend d'avoir assez de matière (sauf demande explicite)
+  if(!force && S.deepRun && (S.deepRun.total - S.deepRun.left) < Math.ceil(S.deepRun.total / 2) && P.length < 40) return;
+  if(force) OBD.planGen = (OBD.planGen || 0) + 1;
+  S.planBusy = Date.now(); S.planErr = ""; prodRender();
+  const key = planKey(), urls = P.map(p => p.r.url), fail = m => { S.planBusy = 0; S.planErr = m; prodRender(); };
+  const r = await fetch(API + "/acq-plan", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ key, product:OBD.product || {}, prefs:prefs(), posts:P.map(p => p.x) }) }).then(x => x.json()).catch(() => null);
+  if(!r || !r.ok) return fail(r && r.reason === "limit" ? "Too many plans written today. Try again tomorrow." : r && r.reason === "input" ? "Not enough videos yet to write a plan." : "Couldn't write the plan. Try again.");
+  for(let i = 0; i < 40; i++){
+    await new Promise(z => setTimeout(z, i ? 5000 : 15000));
+    const d = await fetch(API + "/acq-deep-result?k=" + encodeURIComponent(r.key), { cache:"no-store" }).then(x => x.json()).catch(() => null);
+    if(d && d.status === "done" && d.stats && d.stats.plan){
+      const o = LS.get("radar_onboard", null) || OBD; o.plan = Object.assign({}, d.stats.plan, { urls, at:Date.now() }); o.planGen = OBD.planGen || 0;
+      try{ localStorage.setItem("radar_onboard", JSON.stringify(o)); }catch(e){} OBD.plan = o.plan; OBD.planGen = o.planGen; S.planBusy = 0;
+      if(S.ptab === "feed" && !force) toast("Your plan of the week is ready.", 4000); prodRender(); return; }
+    if(d && d.status === "failed") break;
+  }
+  fail("Couldn't write the plan. Try again.");
+}
+const noK = t => String(t || "").replace(/\s*\(?\b[kK]\d{1,2}\b\)?(?=[\s,.;:)'’]|$)/g, "").replace(/\s{2,}/g, " ").trim();
+const planPost = k => { const u = ((OBD.plan || {}).urls || [])[k]; return u ? S.data.contents.find(r => r.url === u) : null; };
+function pagePlan(){
+  const pl = OBD.plan, pro = PRO();
+  if(!pl){
+    if(S.planBusy) return `<div class="pwait"><span class="spin"></span><div><b>Writing your plan of the week…</b><p>The AI is studying the best videos in your market to pick 3 videos for you to post, with hooks and scripts. About a minute.</p></div></div>
+      <div class="plays">${[1, 2, 3].map(() => `<div class="play skelp"><i></i><i></i><i></i><i></i></div>`).join("")}</div>`;
+    const n = planPosts().length;
+    return `<div class="pwait"><span>📝</span><div><b>${S.planErr ? esc(S.planErr) : n < 12 ? "Your plan is coming" : "Ready to write your plan"}</b><p>${n < 12 ? `We need a few more videos (${n}/12). The scan is still running: the plan writes itself as soon as there is enough.` : "3 videos to post this week, with hooks and scripts, written from the best videos in your market."}</p>
+      ${n >= 12 || S.planErr ? `<button class="btn dark" type="button" data-plan-go>${S.planErr ? "Try again" : "Write my plan now"}</button>` : `<button class="btn" type="button" data-ptab="feed">See the videos found so far</button>`}</div></div>`;
+  }
+  const plays = (pl.plays || []).slice(0, 3); S.nav = [];
+  return `<div class="psum"><span>💡</span><p>${esc(noK(pl.summary))}</p></div>
+    <div class="plays">${plays.map((p, i) => { const lock = !pro && i > 0, proof = (p.proof || []).map(planPost).filter(Boolean).slice(0, 4); if(!lock) proof.forEach(r => S.nav.push(r.id));
+      return `<article class="play ${lock ? "lk" : ""}">
+        <div class="plh"><span class="pn">${i + 1}</span><div><small>Video ${i + 1} this week${p.effort ? ` · ${esc(p.effort)} effort` : ""}</small><h3>${esc(p.title || "")}</h3></div></div>
+        <div class="phook"><small>Your hook</small><b>“${esc(p.hook || "")}”</b>${(p.alt_hooks || []).length ? `<p>or “${p.alt_hooks.slice(0, 2).map(esc).join("” · “")}”</p>` : ""}</div>
+        <p class="pwhy">${esc(noK(p.why))}</p>
+        ${proof.length ? `<div class="pproof"><small>Proof: it works in your market</small><div>${proof.map(r => `<button type="button" class="pp" data-id="${r.id}" title="${esc((r._hook || r.text || "").slice(0, 90))}">${img(r)}<span><b>${fmt(r.views || 0)}</b>${r._ratio && r._ratio >= 2 ? ` ×${fmt(Math.round(r._ratio))}` : ""}</span></button>`).join("")}</div></div>` : ""}
+        <details class="pscript" ${i === 0 ? "open" : ""}><summary>Script, shots and ending</summary><ol>${(p.script || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+          ${(p.shots || []).length ? `<p><b>Film:</b> ${p.shots.map(esc).join(" · ")}</p>` : ""}${p.cta ? `<p><b>End with:</b> ${esc(p.cta)}</p>` : ""}</details>
+        <div class="pact"><button class="btn dark sm" type="button" data-copy-play="${i}">Copy hook + script</button></div>
+        ${lock ? `<div class="lko"><i>Ready for you</i><b>Video ${i + 1} of your plan</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}
+      </article>`; }).join("")}</div>
+    <p class="pfoot">Written from the ${(pl.urls || []).length} best videos in your market · <button type="button" data-plan-go>Write a new plan</button></p>`;
+}
+function pageHooks(){
+  const pl = OBD.plan, pro = PRO();
+  if(!pl) return pagePlan();
+  const hs = (pl.hooks || []).slice(0, 10); S.nav = [];
+  return `<p class="lead hlead">The strongest first lines found in your market, even off-topic, and the same trick rewritten for ${esc(prodName())}.</p>
+    <div class="hks">${hs.map((h, i) => { const r = planPost(h.k), lock = !pro && i >= 3; if(r && !lock) S.nav.push(r.id);
+      return `<div class="hk ${lock ? "lk" : ""}"><div class="hko"><small>${esc(h.pattern || "")}</small><p>“${esc(h.original || "")}”</p>${r ? `<button type="button" class="hksrc" data-id="${r.id}">${img(r)}<span>${fmt(r.views || 0)} views${r._ratio && r._ratio >= 2 ? ` · ×${fmt(Math.round(r._ratio))} its audience` : ""}</span></button>` : ""}</div>
+        <div class="hkn"><small>For ${esc(prodName())}</small><b>“${esc(h.ours || "")}”</b><button class="btn sm" type="button" data-copy="${esc(h.ours || "")}">Copy</button></div>
+        ${lock ? `<div class="lko"><b>Hook ${i + 1}</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</div>`; }).join("")}</div>`;
+}
 /* ---------- un seul flux : tout ce qui ramène des utilisateurs (concurrents + même ICP), short-form d'abord ---------- */
 // short-form = TikTok, Reels, YouTube Shorts + pubs Meta et posts X en vidéo / slideshow ; YouTube long seulement dans la colonne optionnelle
 const inFeed = r => !isLong(r) && (isShortForm(r) || ((r.platform === "meta_ads" || r.platform === "x") && fmtOf(r) !== "post"));
 const FSORT = [["signal","Best"],["views","Most viewed"],["recent","Newest"]];
 function ytRow(r){ return `<button class="ytr" data-id="${r.id}"><span class="th">${img(r)}</span><span class="tx"><b>${esc((r._hook || r.text || "").slice(0, 80))}</b><small>${fmt(r.views || 0)} views · ${esc(r._market ? r.app : r._comp.name)}</small></span></button>`; }
 function pageFeed(){
-  const pro = PRO(), all = S.data.contents;
+  const pro = PRO(), all = S.data.contents, tab = ["plan","hooks","feed"].includes(S.ptab) ? S.ptab : "plan";
   const L0 = all.filter(inFeed); let L = L0.filter(langOk); const hidLang = L0.length - L.length; if(S.fmt) L = L.filter(r => fmtOf(r) === S.fmt);
   const sc = sorter(S.psort || "signal"), open = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc), out = [];
   // gratuit : une carte floutée (les meilleures) toutes les 3 idées
@@ -1959,16 +2055,18 @@ function pageFeed(){
   const seg = (items, cur, attr) => `<div class="seg" role="group">${items.map(([k, n]) => `<button type="button" class="${cur === k ? "on" : ""}" ${attr}="${k}" aria-pressed="${cur === k}">${n}</button>`).join("")}</div>`;
   return `<div class="fhead"><div><h1>${esc(prodName())}</h1>
       <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `full scan ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} · 10 to 20 min, posts appear as each one finishes` : "loading"}</span>` : ""}</p></div>
-      <div class="ftools">${seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
+      <div class="ftools">${tab !== "feed" ? "" : seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow && tab === "feed" ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
         <button type="button" class="ytog lang" data-tune title="Languages, audience, formats">🌐 ${esc(((prefs().langs || ["all"]).includes("all") ? ["All"] : (prefs().langs || [])).map(x => x.toUpperCase()).join(" · ") || "All")}</button>
-        ${long.length ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
+        ${long.length && tab === "feed" ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
     ${(() => { const left = OBD && !prefs().done ? (S.tuneKeys || (S.tuneKeys = ["langs","who","formats","goal"].filter(k => prefs()[k] === undefined))) : []; return left.length ? tuneCard(left) : coach(); })()}
+    <div class="ptabs" role="tablist">${[["plan", "📝 Plan of the week"], ["hooks", "🪝 Hooks"], ["feed", "🎬 All videos" + (nOpen ? " · " + nOpen : "")]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-ptab="${k}">${n}</button>`).join("")}</div>
+    ${tab === "plan" ? pagePlan() : tab === "hooks" ? pageHooks() : `
     ${hidLang ? `<p class="lhid">${hidLang} videos in other languages hidden · <button type="button" data-alllang>${S.allLang ? "Hide them again" : "Show them"}</button> · <button type="button" data-tune>Change languages</button></p>` : ""}
     <div class="fgrid ${yt ? "withyt" : ""}"><div class="feed ov4">${shown.map(prodCard).join("")}${busy && shown.length < 8 ? skel(8 - shown.length) : ""}
       ${!pro && shown.length ? `<div class="upcard"><b>See every post</b><p>The best ones are blurred. Pro scans every competitor and everything your customers watch, on TikTok, Instagram, YouTube, X and Meta ads.</p><button class="btn dark" data-upgrade>Unlock everything</button></div>` : ""}</div>
       ${yt ? `<aside class="ytcol" aria-label="YouTube videos"><div class="ytch"><b>YouTube videos</b><button type="button" class="chipx" data-yt aria-label="Hide YouTube">✕</button></div>${long.slice(0, 40).map(ytRow).join("")}</aside>` : ""}</div>
     ${out.length > lim ? `<div class="fmore"><button class="btn" type="button" data-more>Show more (${out.length - lim} left)</button></div>` : ""}
-    ${!shown.length && !busy ? `<div class="empty2"><b>Nothing here yet.</b><p>${pro ? "Rescan this project to look again." : "Your scan found no short videos yet."}</p>${pro ? `<button class="btn dark" data-rescan>Rescan</button>` : ""}</div>` : ""}`;
+    ${!shown.length && !busy ? `<div class="empty2"><b>Nothing here yet.</b><p>${pro ? "Rescan this project to look again." : "Your scan found no short videos yet."}</p>${pro ? `<button class="btn dark" data-rescan>Rescan</button>` : ""}</div>` : ""}`}`;
 }
 /* projet : relancer (efface les anciens résultats) ou supprimer */
 function projMenu(btn){
@@ -2009,6 +2107,7 @@ function prodRender(){
   if(!OBD || !(OBD.competitors||[]).length){
     $("view").innerHTML = `<div class="empty2 big"><h1>No search yet</h1><p class="lead">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
   $("view").innerHTML = S.page === "saved" ? pageSaved() : pageFeed();
+  if(OBD && !OBD.plan && !S.planBusy && !S.planErr) setTimeout(() => ensurePlan(false), 50);
   document.body.classList.remove("sbo");
 }
 function goPage(p){ S.page = p; S.flt = false; prodRender(); $("view").scrollTo ? scrollTo({top:0}) : 0; }
@@ -2023,8 +2122,14 @@ document.addEventListener("click", ev => {
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
   if(T.closest("#coachOk")){ LS.set("radar_coach", 1); prodRender(); return; }
   if($("pmenu") && !T.closest("#pmenu,[data-pmenu]")) $("pmenu").remove();
-  const tu = T.closest("[data-tq],[data-tnext],[data-tune],[data-alllang]");
+  const tu = T.closest("[data-tq],[data-tnext],[data-tune],[data-alllang],[data-ptab],[data-plan-go],[data-copy-play],[data-copy]");
   if(tu){ ev.stopImmediatePropagation();
+    if(tu.dataset.ptab){ S.ptab = tu.dataset.ptab; prodRender(); return; }
+    if(tu.dataset.planGo !== undefined){ S.planErr = ""; S.ptab = "plan"; ensurePlan(true); return; }
+    if(tu.dataset.copyPlay !== undefined){ const p = ((OBD.plan || {}).plays || [])[+tu.dataset.copyPlay] || {};
+      const txt = [p.title, "", "Hook: " + (p.hook || ""), "", ...(p.script || []), "", (p.shots || []).length ? "Film: " + p.shots.join(" · ") : "", p.cta ? "End with: " + p.cta : ""].filter(x => x !== undefined).join("\n");
+      navigator.clipboard.writeText(txt).then(() => toast("Copied: hook + script"), () => toast("Couldn't copy")); return; }
+    if(tu.dataset.copy !== undefined){ navigator.clipboard.writeText(tu.dataset.copy).then(() => toast("Hook copied"), () => toast("Couldn't copy")); return; }
     if(tu.dataset.tune !== undefined){ S.tuneKeys = ["langs","who","formats","goal"]; if(OBD){ OBD.prefs = Object.assign({}, OBD.prefs || {}, { done:false }); const o = LS.get("radar_onboard", null); if(o){ o.prefs = OBD.prefs; LS.set("radar_onboard", o); } } S.tuneStep = 0; S.tuneAns = {}; prodRender(); scrollTo({ top:0, behavior:"smooth" }); return; }
     if(tu.dataset.alllang !== undefined){ S.allLang = !S.allLang; prodRender(); return; }
     tuneClick(tu); return; }
