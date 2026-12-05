@@ -707,6 +707,17 @@ body{background:#F6F4EC}
 }
 @media (prefers-reduced-motion:reduce){.sb{transition:none}}
 .acct{top:70px;left:16px;right:auto}
+.coach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:4px 0 18px}
+.cst{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}
+.cst .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#FFD400;font-weight:800;display:grid;place-items:center;font-size:14px}
+.cst b{font-size:14.5px}
+.cst p{margin:0;font-size:13px;color:var(--mute);line-height:1.35}
+.cst svg{width:13px;height:13px;vertical-align:-2px}
+.upcard{background:#0A0A0A;color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:220px}
+.upcard b{color:#FFD400;font-size:18px;line-height:1.2}
+.upcard p{margin:0 0 6px;font-size:14px;color:rgba(255,255,255,.78)}
+.upcard .btn{background:#FFD400;color:#0A0A0A;border-color:#FFD400;align-self:flex-start}
+@media (max-width:900px){.coach{grid-template-columns:1fr}}
 .newbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 12px;border-radius:12px;background:#0A0A0A !important;color:#FFD400 !important;font-weight:700 !important;font-size:14.5px;margin-bottom:10px;text-align:center !important}
 .newbtn:hover{background:#262626 !important}
 .ssrow{display:flex;align-items:center;gap:2px}
@@ -1706,7 +1717,31 @@ function pageExplore(){
       ${sh.length || S.shortWait ? `<div><div class="colh">${["tiktok","instagram","yt_shorts","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => plKey(r) === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div></div>` : ""}
       ${yt.length ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube videos</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}</div>`}`;
 }
+/* première vue (light / nouvel inscrit) : seulement des idées de contenu short-form, un mini-tuto, les meilleures floutées */
+function coach(){
+  if(LS.get("radar_coach", 0)) return "";
+  return `<div class="coach" role="note"><div class="cst"><span class="n">1</span><b>Watch</b><p>Posts that brought users to your competitors.</p></div>
+    <div class="cst"><span class="n">2</span><b>Save</b><p>Tap ${ICO.bookmark} on the ones worth copying.</p></div>
+    <div class="cst"><span class="n">3</span><b>Adapt</b><p>Turn one into a post for ${esc(prodName())}.</p></div>
+    <button class="btn sm" type="button" id="coachOk">Got it</button></div>`;
+}
+function pageLight(){
+  const all = S.data.contents;
+  const ideas = all.filter(r => !r._lock && isShortForm(r)).sort(sorter("signal")).slice(0, 9);
+  const blur = all.filter(r => r._lock && isShortForm(r)).sort(sorter("signal")).slice(0, 6);
+  while(blur.length < 3){ const r = all.find(x => x._lock && !blur.includes(x)); if(!r) break; blur.push(r); }
+  S.nav = ideas.map(r => r.id);
+  const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
+  const nComp = (OBD.competitors || []).length;
+  return `<div class="ptop"><div><p class="eyebrow2">${esc(prodName())} · light scan</p><h1>Your first content ideas</h1>
+      <p class="lead">Short videos that brought users to apps like yours. Save the ones you'd copy.</p></div></div>
+    ${coach()}
+    <div class="feed ov4 ideas">${ideas.map(prodCard).join("")}${S.shortWait && ideas.length < 6 ? skel(6 - ideas.length) : ""}${blur.map(prodCard).join("")}
+      <div class="upcard"><b>${Math.max(0, nComp - 5) + 5} competitors, every network</b><p>The best ideas are blurred. Pro unlocks all of them, plus X, Meta ads and apps reaching the same audience.</p><button class="btn dark" data-upgrade>Unlock everything</button></div></div>
+    ${!ideas.length && !S.shortWait ? `<p class="lead" style="margin-top:12px">Short videos are still loading. Open <a href="#" data-page="explore">Explore</a> to see everything found so far.</p>` : ""}`;
+}
 function pageOverview(){
+  if(!PRO()) return pageLight();
   const all = S.data.contents, open = all.filter(r => !r._lock), cs = OBD.competitors, pro = PRO();
   const gems = open.filter(r => r._gem), ads = open.filter(r => r.platform === "meta_ads"), tv = all.reduce((s,r) => s + (r.views||0), 0);
   const creators = new Set(all.filter(r => !r.is_official).map(r => r.author_name)).size;
@@ -1779,6 +1814,7 @@ document.addEventListener("change", ev => { const t = ev.target; if(!t.closest |
 document.addEventListener("click", ev => {
   const T = ev.target;
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
+  if(T.closest("#coachOk")){ LS.set("radar_coach", 1); prodRender(); return; }
   const el = T.closest("#fBtn,#fReset,#fReset2,[data-new],[data-fold],[data-proj],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
   if(el.id === "fBtn"){ S.flt = !S.flt; prodRender(); return; }
