@@ -935,6 +935,21 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .acard .live-mini{margin:0 0 10px}
 .gate .acard,.overlay .acard{max-height:calc(100vh - 40px);overflow:auto}
 @media (max-width:480px){.acard{padding:26px 20px 20px}.acard .at{font-size:22px}}
+
+/* compteurs par réseau (étape 5 de l'analyse) */
+.lines .lrw.hasnets{max-height:none;overflow:visible}
+.lines .lrw .nets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.lines .lrw .nets span.nt{width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px 9px;border-radius:14px;background:#fff;opacity:.5;transition:opacity .3s,transform .3s;animation:none;overflow:visible}
+.lines .lrw .nets span.nt.on{opacity:1;transform:translateY(-2px)}
+.lines .lrw .nets span.nt img{width:30px;height:30px;object-fit:contain}
+.lines .lrw .nets span.nt b{min-width:30px;text-align:center;font-size:17px;font-weight:800;line-height:1.35;padding:0 9px;border-radius:999px;background:#FFD400;color:#111;font-variant-numeric:tabular-nums}
+.lines .lrw .nets span.nt b.bump{animation:nbump .35s cubic-bezier(.3,1.6,.6,1)}
+.lines .lrw .nets span.nt small{font-size:11px;color:var(--mute);white-space:nowrap}
+.lines .lrw .nets span.nt.lk{opacity:.55}
+.lines .lrw .nets span.nt.lk b{background:#EFEDE6;color:#8A867B;font-size:11px;line-height:24px}
+@keyframes nbump{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (max-width:480px){.lines .lrw .nets{gap:5px}.lines .lrw .nets span.nt{padding:9px 2px 7px}.lines .lrw .nets span.nt img{width:24px;height:24px}.lines .lrw .nets span.nt b{font-size:14px;padding:0 6px}.lines .lrw .nets span.nt small{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){.lines .lrw .nets span.nt b.bump{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/auth.js"></script>
@@ -1535,6 +1550,16 @@ function stepAt(i, state){ const l = li(i); if(!l) return; l.className = state; 
 function fill(i, pct){ const l = li(i); if(l) l.querySelector(".pbar i").style.width = Math.min(100, pct) + "%"; }
 function count(i, n){ const l = li(i); if(l) l.querySelector(".c").textContent = n || ""; }
 function chip(i, html){ const l = li(i); if(l) l.querySelector(".lrw").insertAdjacentHTML("beforeend", html); }
+/* étape « Collecting the posts » : les réseaux en gros, avec un compteur jaune qui monte à chaque post trouvé */
+const NETS = [["tiktok","TikTok","tiktok"],["instagram","Instagram","instagram"],["youtube","YouTube","youtube"],["meta_ads","Meta ads","meta"],["x","X","x"]];
+function nets(){ const l = li(4); if(!l || l.querySelector(".nets")) return; const w = l.querySelector(".lrw"); w.classList.add("hasnets");
+  w.insertAdjacentHTML("beforeend", `<div class="nets">${NETS.map(([k, n, f]) => `<span class="nt" data-net="${k}"><img src="assets/logos/${f}.png" alt=""><b>0</b><small>${n}</small></span>`).join("")}</div>`); }
+function netOf(p){ const pl = String(p.platform || ""), u = String(p.url || "");
+  if(/meta|facebook/.test(pl)) return "meta_ads"; if(/^(tiktok|instagram|youtube|x)$/.test(pl)) return pl;
+  return /instagram\.com/.test(u) ? "instagram" : /youtu/.test(u) ? "youtube" : /(twitter|x)\.com/.test(u) ? "x" : "tiktok"; }
+function netAdd(p){ nets(); const l = li(4); if(!l) return; const e = l.querySelector(`[data-net="${netOf(p)}"]`); if(!e) return;
+  const b = e.querySelector("b"); b.textContent = (parseInt(b.textContent, 10) || 0) + 1; e.classList.add("on"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+function netsDone(){ const l = li(4); if(!l) return; l.querySelectorAll(".nt:not(.on)").forEach(e => { e.classList.add("lk"); e.querySelector("b").textContent = "Pro"; }); }
 function creep(i, id, upto, ms){ let p = 0; const t = setInterval(() => { if(id !== OB || !li(i) || li(i).className === "ok"){ clearInterval(t); return; } p += (upto - p) * .12; fill(i, p); }, ms || 300); }
 
 function runScan(input){
@@ -1625,16 +1650,14 @@ async function spy(id, list){
   stepAt(3, "run"); targets.forEach((c,i) => setTimeout(() => { if(id === OB) chip(3, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`); }, i * 200));
   creep(3, id, 85, 200); let done = 0;
   const shortP = Promise.all(targets.map(c => apiShort(c).catch(() => ({ posts:[] })).then(r => { r.competitor = c; if(id !== OB) return r;
-    if(li(4).className !== "run") stepAt(4, "run");
-    (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts);
-      if(li(4).querySelectorAll(".lrw span").length < 9 && p.thumb) chip(4, `<span class="th"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>`);
+    if(li(4).className !== "run"){ stepAt(4, "run"); nets(); }
+    (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts); netAdd(p);
       fill(4, Math.min(95, L.posts * 4)); }, j * 220));
     return r; })));
   const res = await Promise.all(targets.map(c => apiSpy(c, hint).catch(() => ({ posts:[] }))
     .then(r => { r.competitor = c; if(id !== OB) return r; done++; fill(3, 30 + 70 * done / targets.length);
-      if(li(4).className !== "run"){ stepAt(4, "run"); }
-      (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts);
-        if(li(4).querySelectorAll(".lrw span").length < 9) chip(4, `<span class="th"><img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer"></span>`);
+      if(li(4).className !== "run"){ stepAt(4, "run"); nets(); }
+      (r.posts||[]).forEach((p,j) => setTimeout(() => { if(id !== OB) return; L.posts++; count(4, L.posts); netAdd(p);
         fill(4, Math.min(95, L.posts * 6)); }, j * 240));
       L.cr += r.creators || 0; return r; })));
   if(id !== OB) return;
@@ -1644,7 +1667,7 @@ async function spy(id, list){
   const short = await Promise.race([shortP, wait(45000).then(() => null)]);
   if(id !== OB) return;
   if(short){ OBR.short = short; try{ localStorage.setItem("radar_onboard", JSON.stringify(OBR)); }catch(e){} }
-  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); OBR.done = true; end(); }, 1800);
+  setTimeout(() => { if(id !== OB) return; stepAt(4, "ok"); netsDone(); OBR.done = true; end(); }, 1800);
 }
 function end(){
   const u = user(); saveScan();
