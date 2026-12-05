@@ -737,6 +737,9 @@ body{background:#F6F4EC}
 .npwr button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#6F6C63;padding:6px 8px;cursor:pointer}
 .npwe{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:13.5px}
 .npwc .btn{width:100%;margin-top:14px;height:46px}
+.pill.longp{opacity:.75;border-style:dashed;margin-left:auto}.pill.longp.sel{opacity:1;border-style:solid}.pill.longp small{font-size:11px;color:inherit;opacity:.7;margin-left:2px}
+@media (max-width:700px){.kps{display:flex!important;overflow-x:auto;gap:8px;scrollbar-width:none;margin-bottom:6px}.kps::-webkit-scrollbar{display:none}.kps .kp{flex:0 0 auto;min-width:118px;padding:10px 12px}.kps .kp .n{font-size:22px}
+.feed.ov4,.ideas .feed{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1660,7 +1663,7 @@ const fltBtn = () => `<div class="fwrap"><button class="fbtn ${S.flt?"on":""}" i
 /* ---------- barre latérale ---------- */
 function sideRender(){
   const u = LS.get("radar_user", null) || {}, pro = PRO(), planN = u.plan === "agency" ? "Agency" : pro ? "Pro" : "Free";
-  const all = (S.data && S.data.contents) || [], cs = (OBD && OBD.competitors) || [];
+  const all = ((S.data && S.data.contents) || []).filter(r => !isLong(r)), cs = (OBD && OBD.competitors) || [];
   const cnt = d => all.filter(r => r._comp.domain === d).length;
   const nSaved = savedUrls().length;
   const nav = (pg, ico, label, n) => `<button class="nv ${S.page===pg?"on":""}" data-page="${pg}">${ico}<span>${label}</span>${n != null ? `<em>${n}</em>` : ""}</button>`;
@@ -1685,7 +1688,10 @@ function sideRender(){
 }
 
 /* ---------- pages ---------- */
-function scoped(){ const all = S.data.contents; return all.filter(r => S.comp === "all" || r._comp.domain === S.comp); }
+/* short-form d'abord : les vidéos YouTube longues restent cachées partout, sauf si on coche « Long videos » dans Explore */
+const isLong = r => plKey(r) === "youtube";
+const LONGON = () => S.plats.has("youtube");
+function scoped(withLong){ const all = S.data.contents; return all.filter(r => (S.comp === "all" || r._comp.domain === S.comp) && (withLong || LONGON() || !isLong(r))); }
 function headScope(){
   const cs = OBD.competitors, sel = cs.find(c => c.domain === S.comp);
   const name = S.comp === "__market" ? "Same audience" : sel ? sel.name : "All competitors";
@@ -1693,7 +1699,7 @@ function headScope(){
 }
 function pageExplore(){
   const pro = PRO(); let L = scoped();
-  const pc = {}; L.forEach(r => pc[plKey(r)] = (pc[plKey(r)]||0) + 1);
+  const pc = {}; scoped(true).forEach(r => pc[plKey(r)] = (pc[plKey(r)]||0) + 1);
   if(S.plats.size) L = L.filter(r => S.plats.has(plKey(r)));
   L = applyFilters(L);
   const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
@@ -1709,8 +1715,9 @@ function pageExplore(){
   const sh = L.filter(r => plKey(r) !== "youtube").sort((a, b) => rankSf(a) - rankSf(b)), yt = L.filter(r => plKey(r) === "youtube");
   S.nav = sh.concat(yt).filter(r => !r._lock).map(r => r.id);
   const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
-    .concat(["tiktok","instagram","yt_shorts","youtube","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k))).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
+    .concat(["tiktok","instagram","yt_shorts","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k))).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
     .concat(pro ? [] : SOON.filter(k => !pc[k]).map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
+  const longPill = pc.youtube ? `<button class="pill chk longp ${LONGON()?"sel":""}" data-plat="youtube" title="Long YouTube videos are hidden by default"><span class="ck"></span>Long videos <small>${pc.youtube}</small></button>` : "";
   const fmts = `<div class="fmts" role="group" aria-label="Format">${[["","All formats",fc.video+fc.slideshow+fc.post],["video","🎬 Videos",fc.video],["slideshow","🖼️ Slideshows",fc.slideshow],["post","📝 Posts & images",fc.post]].filter(([k,,n]) => !k || n || S.fmt === k).map(([k,n,c]) => `<button class="fm ${S.fmt===k?"on":""}" data-fmt="${k || "all"}" aria-pressed="${S.fmt===k}">${n}<span class="c">${c}</span></button>`).join("")}</div>`;
   const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
   const title = S.comp === "__market" ? "Other apps and games reaching your users" : S.comp !== "all" ? "What brings them users" : "What brings your competitors users";
@@ -1718,7 +1725,7 @@ function pageExplore(){
     <div class="ptop"><div><h1>${title}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b>${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p></div>
       <div class="ptools">${fltBtn()}<button class="btn soonb" type="button" data-soon>🖼️ Create my slideshows <em>Coming soon</em></button></div></div>
     ${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done. New posts appear as they come in.</p>` : ""}
-    <div class="frow">${pills}${fmts}</div>
+    <div class="frow">${pills.replace(/<\/div>$/, longPill + "</div>")}${fmts}</div>
     ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
     ${!sh.length && !yt.length && !S.shortWait ? `<div class="empty2"><b>Nothing matches these filters.</b><p>Loosen a filter or reset them.</p><button class="btn" id="fReset2">Reset filters</button></div>` : `<div class="cols3 ${(sh.length || S.shortWait) && yt.length ? "" : "one"}">
       ${sh.length || S.shortWait ? `<div><div class="colh">${["tiktok","instagram","yt_shorts","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => plKey(r) === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div></div>` : ""}
@@ -1749,7 +1756,7 @@ function pageLight(){
 }
 function pageOverview(){
   if(!PRO()) return pageLight();
-  const all = S.data.contents, open = all.filter(r => !r._lock), cs = OBD.competitors, pro = PRO();
+  const all = S.data.contents.filter(r => !isLong(r)), open = all.filter(r => !r._lock), cs = OBD.competitors, pro = PRO();
   const gems = open.filter(r => r._gem), ads = open.filter(r => r.platform === "meta_ads"), tv = all.reduce((s,r) => s + (r.views||0), 0);
   const creators = new Set(all.filter(r => !r.is_official).map(r => r.author_name)).size;
   const sf = open.filter(isShortForm).sort(sorter("signal")), rest = open.filter(r => !isShortForm(r) && r.platform !== "meta_ads").sort(sorter("signal"));
@@ -1780,7 +1787,7 @@ function pageOverview(){
     </div>`;
 }
 function pageBest(){
-  const open = S.data.contents.filter(r => !r._lock); S.bestTab = S.bestTab || "gems";
+  const open = S.data.contents.filter(r => !r._lock && !isLong(r)); S.bestTab = S.bestTab || "gems";
   const tabs = [["gems","Hidden gems"],["views","Most viewed"],["outlier","Biggest outliers"],["ads","Longest-running ads"]];
   let L = applyFilters(S.bestTab === "ads" ? open.filter(r => r.platform === "meta_ads") : open.filter(r => r.platform !== "meta_ads"));
   if(S.bestTab === "gems") L = L.filter(r => r._gem).sort(sorter("gems"));
@@ -1799,7 +1806,7 @@ function pageSaved(){
   const urls = savedUrls(), snaps = LS.get("radar_saved_posts", {}), all = S.data.contents;
   const live = urls.map(u => all.find(r => r.url === u)).filter(Boolean), gone = urls.filter(u => !all.some(r => r.url === u)).map(u => snaps[u]).filter(Boolean);
   S.nav = live.map(r => r.id);
-  return `<div class="ptop"><div><h1>Saved</h1><p class="lead">Your library of posts to copy, adapt or send to a creator. Saved on this device.</p></div></div>
+  return `<div class="ptop"><div><h1>Saved</h1><p class="lead">Posts worth copying. Adapt one, or send it to a creator. Synced to your account.</p></div></div>
     ${!urls.length ? `<div class="empty2"><span class="bigic">${ICO.bookmark}</span><b>No saved posts yet.</b><p>Use the bookmark on any post to keep it here.</p><button class="btn dark" data-page="explore">Explore posts</button></div>` : ""}
     ${live.length ? `<div class="feed ov4">${live.map(prodCard).join("")}</div>` : ""}
     ${gone.length ? `<h2 class="mini" style="margin-top:28px">From other searches</h2><div class="rank">${gone.map(s => `<a class="rr" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="no">${logo(s.platform,"pf")}</span><span class="th">${s.thumbnail ? `<img src="${esc(s.thumbnail)}" alt="" referrerpolicy="no-referrer">` : ""}</span><span class="tx"><b>${esc((s.text || "").slice(0, 110))}</b><small>${esc(s.author_name || "")} · ${esc(s.app || "")}</small></span><span class="st"><b class="n">${fmt(s.views)}</b><small>views</small></span></a>`).join("")}</div>` : ""}`;
