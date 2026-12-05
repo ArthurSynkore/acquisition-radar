@@ -674,7 +674,9 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-railwrap{position:absolute!important;left:0;right:0;top:0;height:100%!important;pointer-events:none;z-index:0}
 .hw-rail{position:relative}
 .hw-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
-.hw-fill{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:top;transform:scaleY(0);will-change:transform}
+.hw-rail{clip-path:inset(0)}
+.hw-fillbox{position:absolute;left:0;right:0;top:-100%;height:200%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.hw-fill{position:sticky;bottom:60vh;height:50%;width:4px;flex:none;background:var(--ink);border-radius:2px}
 .hw-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .3s,border-color .3s}
 .hw-dot.on{background:var(--lemon);border-color:var(--ink)}
 
@@ -717,47 +719,41 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-a.in svg{background:var(--lemon)}
 .hw-a.in b{opacity:1;transform:none}
 
-/* étape 2 : concurrents connus, puis les moins connus en jaune */
-.hw-panel{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:20px 22px 22px;max-width:560px}
-.hw-hd{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
-.hw-hd b{color:var(--ink);font-size:15px}
-.hw-hd em{font-style:normal;color:var(--ink);background:var(--tint);border-radius:6px;padding:1px 8px;font-size:13px}
-.hw-lab{display:flex;align-items:center;gap:8px;margin:16px 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
-.hw-lab.y span{background:var(--lemon);color:var(--ink);border-radius:6px;padding:1px 8px}
-.hw-count{margin-left:auto;font-size:22px;letter-spacing:-.04em;color:var(--ink);background:var(--lemon);border:2px solid var(--ink);border-radius:8px;padding:0 9px;line-height:1.3;opacity:0;transition:opacity .4s}
-.hw-s.lk .hw-count{opacity:1}
-.hw-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hw-c{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px 5px 5px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.hw-c.in{opacity:1;transform:none}
-.hw-c > i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;flex:none}
-.hw-c.k{border:1.5px solid var(--line);background:var(--tint);color:var(--body)}
-.hw-c.k > i{background:#E2DED3;color:var(--mute)}
-.hw-c.g{border:2px solid var(--ink);background:#FFF6C2}
-.hw-c.g > i{background:var(--lemon);border:1.5px solid var(--ink)}
-.hw-c .bl{filter:blur(4px);user-select:none}
-.hw-c.g small{font-size:11px;font-weight:600;color:#7a6400;background:var(--lemon);border-radius:999px;padding:0 7px;line-height:1.6}
+/* étape 2 : radar. Au centre ton produit, en gris les concurrents connus, en jaune ceux qu'on trouve en plus */
+.hw-radar{position:relative;width:min(440px,100%);aspect-ratio:1;margin:0 auto}
+.hw-ring{position:absolute;border-radius:50%;border:1.5px dashed #DCD8CC;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hw-ring.r1{width:60%;height:60%}
+.hw-ring.r2{width:92%;height:92%}
+.hw-sweep{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,212,0,0) 0deg,rgba(255,212,0,0) 300deg,rgba(255,212,0,.35) 360deg);animation:hwSweep 4s linear infinite;-webkit-mask:radial-gradient(circle,#000 0 99%,transparent 100%);mask:radial-gradient(circle,#000 0 99%,transparent 100%)}
+@keyframes hwSweep{to{transform:rotate(360deg)}}
+.hw-core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:22px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,212,0,.18);z-index:2}
+.hw-core img,.hw-core .hw-brand-fb{width:44px;height:44px;border-radius:12px;filter:blur(1.5px)}
+.hw-core img + .hw-brand-fb{display:none}
+.hw-n{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;z-index:1}
+.hw-n.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hw-n.k{width:52px;height:52px;background:#EDEAE1;border:1.5px solid #D6D2C6;color:#8F8A7C;font-weight:700;font-size:15px}
+.hw-n.g{width:34px;height:34px;background:var(--lemon);border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,212,0,.22)}
+.hw-n.g i{width:14px;height:6px;border-radius:3px;background:var(--ink);filter:blur(2px);opacity:.7}
 
-/* étape 3 : créateurs, gros comptes vs petits comptes qui convertissent */
-.hw-cr{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;max-width:560px}
-.hw-cr-col{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column}
-.hw-cr-col.small{border:2px solid var(--ink)}
-.hw-cr-col .hw-lab{margin-top:0}
-.hw-ppl{display:flex;flex-wrap:wrap;gap:10px;min-height:108px;align-content:flex-start}
-.hw-p{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0;transform:translateY(10px) scale(.9);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+/* étape 3 : des têtes. Quelques gros comptes en gris, beaucoup de petits en jaune */
+.hw-cr{display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:start;max-width:560px}
+.hw-grp{display:flex;flex-direction:column;gap:14px}
+.hw-heads{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-end;min-height:150px}
+.hw-grp.small .hw-heads{gap:8px}
+.hw-p{opacity:0;transform:translateY(10px) scale(.85);transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1)}
 .hw-p.in{opacity:1;transform:none}
-.hw-p svg{width:40px;height:40px;border-radius:50%;padding:5px;background:var(--lemon);border:1.5px solid var(--ink);fill:var(--ink)}
-.hw-p.xl svg{width:58px;height:58px;background:#ECE9E0;border-color:#D6D2C6;fill:#B9B5A9}
-.hw-p small{font-size:11px;font-weight:600;color:var(--mute)}
-.hw-res{margin-top:auto;padding-top:12px;border-top:1.5px solid var(--line)}
-.hw-res b{display:block;font-size:30px;letter-spacing:-.045em;line-height:1.05;color:var(--mute)}
-.hw-res span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
-.hw-res.y b{font-size:40px;color:var(--ink);background:var(--lemon);display:inline-block;border-radius:8px;padding:0 8px;margin-left:-2px}
-.hw-meter{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
-.hw-meter i{display:block;height:100%;width:0;background:#B9B5A9;border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.hw-meter.y i{background:var(--lemon);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.hw-s.mt .hw-meter i{width:var(--w)}
-.hw-cap{font-size:21px;line-height:1.25;margin:16px 0 0;color:var(--ink);opacity:0;transition:opacity .5s}
-.hw-s.mt .hw-cap{opacity:1}
+.hw-p svg{display:block;width:44px;height:44px;border-radius:50%;padding:5px;background:var(--lemon);border:1.5px solid var(--ink);fill:var(--ink)}
+.hw-p.xl svg{width:68px;height:68px;background:#ECE9E0;border-color:#D6D2C6;fill:#B9B5A9}
+.hw-num{white-space:nowrap;font-size:30px;letter-spacing:-.045em;line-height:1;color:#A39E90;opacity:0;transition:opacity .5s}
+.hw-num small{font-size:14px;letter-spacing:0;font-weight:600}
+.hw-out3{display:flex;align-items:flex-end;gap:4px;margin-top:2px}
+.hw-num.y{font-size:48px;color:var(--ink);background:var(--lemon);border-radius:10px;padding:4px 12px;margin-bottom:-14px}
+.hw-num.y small{color:var(--ink)}
+.hw-s.lk .hw-num:not(.y),.hw-s.mt .hw-num.y{opacity:1}
+.hw-loop{flex:none;width:100px;height:76px;overflow:visible;fill:none;stroke:#E6B800;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hw-loop path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out}
+.hw-loop .hd{transition-delay:.75s;transition-duration:.25s}
+.hw-s.mt .hw-loop path{stroke-dashoffset:0}
 
 /* étape 4 : les vidéos extraites descendent dans le bouton IA */
 .hw-ai{position:relative;max-width:560px;display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -813,9 +809,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-track{height:500vh}
   .hw-stage{padding-top:100px;align-items:flex-start}
   .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:178px minmax(0,1fr);height:calc(100vh - 110px)}
-  .hw-c.g:nth-child(n+5){display:none}
-  .hw-hd em{display:none}
-  .hw-panel{padding:16px}
   .hw-rail{display:none}
   .hw-txt{grid-row:1}
   .hw-vis{grid-row:2}
@@ -825,14 +818,14 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-s{justify-content:flex-start;padding-top:8px}
   .hw-attrs{grid-template-columns:1fr}
   .hw-a:nth-child(n+3){display:none}
-  .hw-cr{grid-template-columns:1fr}
-  .hw-cr-col.big .hw-ppl{min-height:0}
-  .hw-cr-col.big{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
-  .hw-cr-col.big .hw-lab{width:100%}
-  .hw-cr-col.big .hw-res{margin:0;border:0;padding:0}
-  .hw-cr-col.big .hw-meter{display:none}
-  .hw-ppl{min-height:0}
-  .hw-cap{font-size:18px}
+  .hw-radar{width:min(300px,100%)}
+  .hw-cr{gap:16px}
+  .hw-heads{min-height:0}
+  .hw-p svg{width:32px;height:32px}
+  .hw-p.xl svg{width:48px;height:48px}
+  .hw-num{font-size:22px}
+  .hw-num.y{font-size:32px}
+  .hw-loop{width:64px;height:48px}
   .hw-outs{grid-template-columns:1fr}
   .hw-out:nth-child(3){display:none}
   .hw-clips{height:150px;gap:10px}
@@ -996,7 +989,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
   </div>
   <div class="hw-track" id="howTrack">
-    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><i class="hw-fill" id="hwFill"></i><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div><div></div></div>
+    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><span class="hw-fillbox"><i class="hw-fill" id="hwFill"></i></span><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div><div></div></div>
     <div class="hw-stage">
       <div class="wrap ls-w hw-grid">
         <div class="hw-vis" aria-hidden="true">
@@ -1021,49 +1014,25 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
           </div>
 
           <div class="hw-s" data-s="1">
-            <div class="hw-panel">
-              <div class="hw-hd">Same value as <b>Lovable</b><em>"Build an app by chatting with AI"</em></div>
-              <p class="hw-lab">Known competitors</p>
-              <div class="hw-chips">
-                <span class="hw-c k"><i>B</i>Bolt.new</span><span class="hw-c k"><i>V</i>v0</span><span class="hw-c k"><i>R</i>Replit</span><span class="hw-c k"><i>B</i>Base44</span>
-              </div>
-              <p class="hw-lab y"><span>Lesser-known, same value</span><b class="hw-count n" id="hwCount">+0</b></p>
-              <div class="hw-chips">
-                <span class="hw-c g"><i></i><span class="bl">Shipnest AI</span><small>3.2K users</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Promptly</span><small>Product Hunt #2</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Appmold</span><small>niche: agencies</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Formcraft AI</span><small>1.1K users</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Buildloop</span><small>niche: students</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Tinyship</span><small>launched 2025</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Makeway</span><small>niche: no-code</small></span>
-                <span class="hw-c g"><i></i><span class="bl">Quillapp</span><small>840 users</small></span>
-              </div>
+            <div class="hw-radar">
+              <i class="hw-ring r1"></i><i class="hw-ring r2"></i><i class="hw-sweep"></i>
+              <span class="hw-core"><img src="assets/logos/lovable.png" alt="" onerror="this.remove()"><span class="hw-brand-fb"></span></span>
+              <span class="hw-n k" style="left:35.0%;top:24.0%">B</span><span class="hw-n k" style="left:76.0%;top:35.0%">v0</span><span class="hw-n k" style="left:65.0%;top:76.0%">R</span><span class="hw-n k" style="left:24.0%;top:65.0%">B</span>
+              <span class="hw-n g" style="left:10.2%;top:27.0%"><i></i></span><span class="hw-n g" style="left:42.4%;top:6.7%"><i></i></span><span class="hw-n g" style="left:69.9%;top:7.4%"><i></i></span><span class="hw-n g" style="left:94.3%;top:42.2%"><i></i></span><span class="hw-n g" style="left:90.4%;top:64.7%"><i></i></span><span class="hw-n g" style="left:83.2%;top:83.2%"><i></i></span><span class="hw-n g" style="left:53.9%;top:94.8%"><i></i></span><span class="hw-n g" style="left:30.6%;top:91.7%"><i></i></span><span class="hw-n g" style="left:6.2%;top:53.8%"><i></i></span><span class="hw-n g" style="left:7.4%;top:30.1%"><i></i></span><span class="hw-n g" style="left:27.5%;top:11.0%"><i></i></span><span class="hw-n g" style="left:58.0%;top:4.7%"><i></i></span>
             </div>
           </div>
 
           <div class="hw-s" data-s="2">
             <div class="hw-cr">
-              <div class="hw-cr-col big">
-                <p class="hw-lab">Big accounts</p>
-                <div class="hw-ppl"><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>2.1M</small></span><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>860K</small></span></div>
-                <div class="hw-res"><b class="n" data-v="600">≈600</b><span>visitors sent</span></div>
-                <div class="hw-meter"><i style="--w:14%"></i></div>
+              <div class="hw-grp big">
+                <div class="hw-heads"><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
+                <b class="hw-num">860K <small>views</small></b>
               </div>
-              <div class="hw-cr-col small">
-                <p class="hw-lab y">Small creators with a link</p>
-                <div class="hw-ppl">
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>4.2K</small></span>
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>2.9K</small></span>
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>9.8K</small></span>
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>6.1K</small></span>
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>3.4K</small></span>
-                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>5.7K</small></span>
-                </div>
-                <div class="hw-res y"><b class="n" id="hwVisits">≈0</b><span>visitors sent</span></div>
-                <div class="hw-meter y"><i style="--w:100%"></i></div>
+              <div class="hw-grp small">
+                <div class="hw-heads"><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span><span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg></span></div>
+                <div class="hw-out3"><svg class="hw-loop" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M14 4C10 30 22 52 46 50C66 48 68 28 54 26C38 24 36 52 54 66C66 75 84 79 106 80"/><path pathLength="1" class="hd" d="M95 71L107 80L94 87"/></svg><b class="hw-num y">3.4M <small>views</small></b></div>
               </div>
             </div>
-            <p class="hw-cap ls-hand">7&times; more traffic, from accounts nobody watches.</p>
           </div>
 
           <div class="hw-s" data-s="3">
@@ -1757,11 +1726,10 @@ $("resClose").onclick = closeRes;
   const on = (el, c, v) => el && el.classList.toggle(c, v);
   const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
   const S1 = scenes[0] ? [...scenes[0].querySelectorAll(".hw-a")] : [];
-  const S2k = scenes[1] ? [...scenes[1].querySelectorAll(".hw-c.k")] : [];
-  const S2g = scenes[1] ? [...scenes[1].querySelectorAll(".hw-c.g")] : [];
+  const S2k = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.k")] : [];
+  const S2g = scenes[1] ? [...scenes[1].querySelectorAll(".hw-n.g")] : [];
   const S3b = scenes[2] ? [...scenes[2].querySelectorAll(".big .hw-p")] : [];
   const S3s = scenes[2] ? [...scenes[2].querySelectorAll(".small .hw-p")] : [];
-  const hwCount = $("hwCount"), hwVisits = $("hwVisits");
   function onHow(){
     if(!track) return;
     const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
@@ -1770,7 +1738,6 @@ $("resClose").onclick = closeRes;
     const t = clamp((p - i * seg) / seg, 0, 1);
     // comme avant : le remplissage noir suit le milieu de l'écran
     const mid = Y0, fillH = clamp(mid - r.top, 0, r.height);
-    if(hwFill) hwFill.style.transform = "scaleY(" + (fillH / r.height).toFixed(5) + ")";
     const a = clamp(Math.floor((fillH - Y0) / D + .02), 0, scenes.length - 1);
     dots.forEach((d, k) => d.classList.toggle("on", k <= a));
     if(a !== cur){ cur = a;
@@ -1782,16 +1749,13 @@ $("resClose").onclick = closeRes;
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
       stagger(S2k, u, .04, .3);
-      on(scenes[1], "lk", u >= .42);
-      stagger(S2g, u, .45, 1);
-      const n = S2g.filter(x => x.classList.contains("in") && x.offsetParent).length, tot = S2g.filter(x => x.offsetParent).length;
-      if(hwCount){ const v = "+" + (n ? n + (n === tot ? 18 : 0) : 0); if(hwCount.textContent !== v) hwCount.textContent = v; }
+      stagger(S2g, u, .4, 1);
     }
     if(a === 2){
       stagger(S3b, u, .04, .2);
-      stagger(S3s, u, .3, .65);
-      on(scenes[2], "mt", u >= .7);
-      if(hwVisits){ const v = "≈" + (Math.round(43 * smooth(clamp((u - .66) / .3, 0, 1))) * 100).toLocaleString("en-US"); if(hwVisits.textContent !== v) hwVisits.textContent = v; }
+      on(scenes[2], "lk", u >= .2);
+      stagger(S3s, u, .3, .7);
+      on(scenes[2], "mt", u >= .75);
     }
     if(a === 3){
       on(scenes[3], "c1", u >= .04);
