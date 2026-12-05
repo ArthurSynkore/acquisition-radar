@@ -14,7 +14,7 @@
 <meta name="description" content="Type any app or SaaS. Lemonspy finds the organic posts, creators, affiliate links and tutorials that brought it users.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A0A0A; --body:#3D3B35; --mute:#6F6C63; --soft:#A9A59A; --line:#ECE9E0; --bg:#FFFFFF; --tint:#FBFAF4;
@@ -498,6 +498,233 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .err{color:#B42318;font-size:13px;margin:6px 0 0;line-height:1.4}
 footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decoration:none;opacity:.8}footer .flinks a:hover{opacity:1;text-decoration:underline}
 .small.legal{font-size:11.5px;opacity:.7}.small.legal a{color:inherit}
+
+/* ============ Landing v3 : problème → méthode → dashboard ============ */
+:root{ --paper:#F4ECD3; --rule:#E2D6B0; --pencil:#55503F; --lemon:#FFD400; --marker:#F2C200; }
+.ls-w{max-width:1120px}
+.ls-h{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.048em;font-weight:700;margin:0;max-width:16ch;text-wrap:balance}
+.ls-sub{font-size:19px;line-height:1.5;color:var(--body);max-width:52ch;margin:22px 0 0}
+.ls-hand{font-family:"Kalam",cursive;font-weight:700}
+
+/* ---- 01 : le problème ---- */
+.ls-pain{padding:150px 0 40px}
+.ls-pain-grid{position:relative;margin:64px 0 0 auto;width:min(100%,600px);padding-bottom:40px}
+@media (min-width:1100px){.ls-pain-grid{margin-top:-120px}}
+.ls-note{position:relative;background-color:var(--paper);
+  background-image:linear-gradient(90deg,transparent 58px,rgba(200,70,50,.35) 58px,rgba(200,70,50,.35) 59.5px,transparent 59.5px),repeating-linear-gradient(180deg,transparent 0,transparent 37px,var(--rule) 37px,var(--rule) 38px);
+  background-position:0 0,0 22px;border-radius:3px 3px 6px 3px;padding:34px 36px 30px 82px;transform:rotate(-1.4deg);
+  box-shadow:0 1px 0 rgba(60,45,0,.08),0 22px 40px -26px rgba(60,45,0,.45)}
+.ls-note:before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,212,0,.55);transform:rotate(2.5deg)}
+.ls-note-t{font-size:34px;line-height:1;margin:0 0 18px;color:var(--ink)}
+.ls-note ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ls-note li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+.ls-note li b{display:block;font-family:"Kalam",cursive;font-weight:700;font-size:23px;line-height:1.2;color:var(--ink)}
+.ls-note li span{display:block;font-family:"Kalam",cursive;font-size:18px;line-height:1.3;color:var(--pencil)}
+.ls-ck{width:30px;height:30px;margin-top:2px;overflow:visible}
+.ls-ck .bx{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.ls-ck .tk{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s cubic-bezier(.6,0,.3,1)}
+.ls-note.in .tk{stroke-dashoffset:0}
+.ls-note.in li:nth-child(2) .tk{transition-delay:.35s}
+.ls-note.in li:nth-child(3) .tk{transition-delay:.7s}
+
+.ls-flop{position:relative;margin:-26px 0 0 -70px;width:340px;max-width:calc(100% + 40px);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px 18px 14px;transform:rotate(2deg);z-index:2}
+.ls-flop-top{display:flex;gap:12px;align-items:center}
+.ls-flop-th{width:44px;height:58px;border-radius:6px;background:linear-gradient(160deg,#3a3a36,#141412);position:relative;flex:none}
+.ls-flop-th:after{content:"";position:absolute;left:50%;top:50%;margin:-7px 0 0 -5px;border-left:12px solid rgba(255,255,255,.85);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ls-flop-top b{display:block;font-size:14.5px;line-height:1.3}
+.ls-flop-top small{color:var(--mute);font-size:13px}
+.ls-flop-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ls-flop-stats div{font-size:12.5px;color:var(--mute)}
+.ls-flop-stats b{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+.ls-flop-stats .z b{color:#C8372D}
+.ls-flop svg{display:block;width:100%;height:34px;margin-top:10px}
+.ls-flop-note{position:absolute;right:-118px;bottom:6px;font-size:22px;line-height:1.1;color:var(--pencil);transform:rotate(-4deg);width:110px}
+
+/* ---- 02 : la méthode, au scroll ---- */
+.ls-how{padding:120px 0 0}
+.ls-track{display:grid;grid-template-columns:minmax(0,1.12fr) 56px minmax(0,.88fr);margin-top:70px;position:relative}
+.ls-vis{position:sticky;top:calc(50vh - 250px);height:500px;align-self:start}
+.ls-v{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+.ls-v.on{opacity:1;transform:none;pointer-events:auto}
+.ls-rail{position:relative}
+.ls-rail:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.ls-rail i{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;height:0;background:var(--ink);border-radius:2px}
+.ls-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .3s,border-color .3s}
+.ls-dot.on{background:var(--lemon);border-color:var(--ink)}
+.ls-steps{list-style:none;margin:0;padding:0}
+.ls-steps > li{min-height:88vh;padding:calc(50vh - 120px) 0 0 18px}
+.ls-steps > li:first-child{padding-top:150px;min-height:80vh}
+.ls-steps > li:last-child{min-height:96vh}
+.ls-k{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.ls-steps h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
+.ls-steps p{margin:0;color:var(--body);font-size:17px;max-width:34ch}
+.ls-steps > li{opacity:.28;transition:opacity .35s}
+.ls-steps > li.on{opacity:1}
+
+/* étape 1 : ton SaaS scanné */
+.ls-site{position:relative;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;max-width:520px}
+.ls-site-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink)}
+.ls-site-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.ls-site-bar span{margin-left:10px;font-size:13px;font-weight:600;background:var(--tint);border-radius:6px;padding:2px 10px}
+.ls-site-body{padding:22px 24px 26px;filter:blur(2.6px);display:grid;gap:12px}
+.ls-sk{height:10px;border-radius:5px;background:#D9D5CA}
+.ls-sk.h{height:22px;background:#2b2b28;width:78%}
+.ls-sk.h2{height:22px;background:#2b2b28;width:52%}
+.ls-sk-row{display:flex;gap:10px;margin-top:6px}
+.ls-sk-row i{height:30px;border-radius:999px;background:#2b2b28;width:120px}
+.ls-sk-row i+i{background:#E5E1D6;width:96px}
+.ls-sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.ls-sk-g i{height:58px;border-radius:8px;background:#EFEBE0}
+.ls-scan{position:absolute;left:0;right:0;top:44px;height:64px;background:linear-gradient(180deg,rgba(255,212,0,0),rgba(255,212,0,.55) 70%,var(--lemon) 72%,rgba(255,212,0,0) 74%);mix-blend-mode:multiply;opacity:0}
+.ls-v.on .ls-scan{animation:lsScan 2.6s cubic-bezier(.5,0,.5,1) infinite;opacity:1}
+@keyframes lsScan{0%{transform:translateY(-60px)}100%{transform:translateY(260px)}}
+.ls-attrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:520px}
+.ls-attr{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;opacity:.35;transition:opacity .4s,border-color .4s}
+.ls-attr svg{width:34px;height:34px;flex:none;border-radius:8px;padding:6px;background:var(--tint);fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:background .4s}
+.ls-attr b{display:block;font-size:14.5px;line-height:1.2}
+.ls-attr span{font-size:13px;color:var(--mute)}
+.ls-v.on .ls-attr{opacity:1;border-color:var(--ink)}
+.ls-v.on .ls-attr svg{background:var(--lemon)}
+.ls-v.on .ls-attr:nth-child(1){transition-delay:.5s}.ls-v.on .ls-attr:nth-child(1) svg{transition-delay:.5s}
+.ls-v.on .ls-attr:nth-child(2){transition-delay:.9s}.ls-v.on .ls-attr:nth-child(2) svg{transition-delay:.9s}
+.ls-v.on .ls-attr:nth-child(3){transition-delay:1.3s}.ls-v.on .ls-attr:nth-child(3) svg{transition-delay:1.3s}
+.ls-v.on .ls-attr:nth-child(4){transition-delay:1.7s}.ls-v.on .ls-attr:nth-child(4) svg{transition-delay:1.7s}
+
+/* étape 2 : gros comptes vs pépites */
+.ls-cmp{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;max-width:560px}
+.ls-col h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mute)}
+.ls-col.gem h4{color:var(--ink)}
+.ls-acc{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;margin-bottom:8px}
+.ls-acc-h{display:flex;gap:9px;align-items:center}
+.ls-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;background:#E9E5DA;color:var(--mute)}
+.ls-acc-h b{font-size:13.5px;line-height:1.15;display:block}
+.ls-acc-h small{font-size:12px;color:var(--mute)}
+.ls-acc-m{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font-size:12.5px;color:var(--mute)}
+.ls-acc-m strong{font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.ls-col.dim .ls-acc{opacity:.6}
+.ls-col.gem .ls-acc{border:2px solid var(--ink)}
+.ls-col.gem .ls-av{background:var(--lemon);color:var(--ink)}
+.ls-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ls-tags span{font-size:11px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:0 7px;line-height:1.6}
+.ls-visit{background:var(--lemon);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px}
+.ls-col.gem .ls-acc{transform:translateX(16px);opacity:0;transition:transform .5s,opacity .5s}
+.ls-v.on .ls-col.gem .ls-acc{transform:none;opacity:1}
+.ls-v.on .ls-col.gem .ls-acc:nth-of-type(2){transition-delay:.25s}
+.ls-v.on .ls-col.gem .ls-acc:nth-of-type(3){transition-delay:.5s}
+.ls-cmp-cap{font-size:21px;line-height:1.25;margin:18px 0 0;max-width:30ch;color:var(--ink)}
+
+/* étape 3 : idée vidéo */
+.ls-idea{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:22px 24px;max-width:500px}
+.ls-idea-k{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600}
+.ls-idea-k em{font-style:normal;background:var(--lemon);color:var(--ink);border-radius:6px;padding:0 8px}
+.ls-idea h4{font-size:26px;line-height:1.18;letter-spacing:-.03em;margin:14px 0 18px;min-height:2.36em;font-weight:650}
+.ls-idea h4:after{content:"";display:inline-block;width:3px;height:.9em;background:var(--lemon);margin-left:3px;vertical-align:-.08em;animation:caret 1s steps(1) infinite}
+.ls-idea dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14.5px;border-top:1.5px solid var(--line);padding-top:14px}
+.ls-idea dt{color:var(--mute)}
+.ls-idea dd{margin:0;font-weight:550}
+.ls-idea ol{margin:16px 0 0;padding:14px 0 0 18px;border-top:1.5px solid var(--line);font-size:14px;color:var(--body);display:grid;gap:4px}
+.ls-idea ol li{opacity:0;transition:opacity .4s}
+.ls-v.on .ls-idea ol li{opacity:1}
+.ls-v.on .ls-idea ol li:nth-child(1){transition-delay:1.6s}
+.ls-v.on .ls-idea ol li:nth-child(2){transition-delay:1.9s}
+.ls-v.on .ls-idea ol li:nth-child(3){transition-delay:2.2s}
+
+/* ---- 03 : le dashboard, annoté ---- */
+.ls-inside{padding:40px 0 0}
+.ls-dtrack{position:relative;height:300vh;margin-top:10px}
+.ls-dstage{position:sticky;top:max(70px,calc(50vh - 370px));padding:96px 0 30px}
+.ls-dash{position:relative;width:calc(100% - 236px);display:grid;grid-template-columns:160px minmax(0,1fr) 270px;border:2px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;height:560px;font-size:13px}
+.ls-d-side{border-right:1.5px solid var(--line);padding:16px 12px;background:var(--tint)}
+.ls-d-logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;margin-bottom:18px}
+.ls-d-logo img{width:22px;height:22px}
+.ls-d-side h5{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600}
+.ls-d-c{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-weight:550}
+.ls-d-c.on{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.ls-d-c i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;flex:none}
+.ls-d-c span{margin-left:auto;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.ls-d-main{padding:16px 18px;overflow:hidden}
+.ls-d-top{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.ls-d-top b{font-size:16px;margin-right:8px;letter-spacing:-.02em}
+.ls-d-pill{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:550;font-size:12px}
+.ls-d-pill.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.ls-d-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ls-d-card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.ls-d-card.sel{border:2px solid var(--ink)}
+.ls-d-th{height:168px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:-.01em}
+.ls-d-th em{position:absolute;top:8px;left:8px;font-style:normal;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:0 7px}
+.ls-d-th s{position:absolute;top:8px;right:8px;text-decoration:none;font-size:11px;font-weight:600;color:#fff;opacity:.85}
+.ls-d-meta{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ls-d-meta b{font-size:14px;font-variant-numeric:tabular-nums}
+.ls-d-meta span{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-d-meta .ls-visit{font-size:11.5px;white-space:nowrap}
+.ls-d-det{border-left:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.ls-d-who{display:flex;gap:10px;align-items:center}
+.ls-d-who .ls-av{background:var(--lemon);color:var(--ink);width:34px;height:34px}
+.ls-d-who b{display:block;font-size:14px}
+.ls-d-who small{color:var(--mute)}
+.ls-d-st{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:10px}
+.ls-d-st div{padding:8px 10px;font-size:11.5px;color:var(--mute)}
+.ls-d-st div+div{border-left:1.5px solid var(--line)}
+.ls-d-st b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.02em}
+.ls-d-vis{display:flex;align-items:baseline;gap:8px;border-radius:10px;background:var(--lemon);padding:10px 12px}
+.ls-d-vis b{font-size:24px;letter-spacing:-.04em;line-height:1}
+.ls-d-vis span{font-size:12px}
+.ls-d-box{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.ls-d-box h6{margin:0 0 4px;font-size:11.5px;color:var(--mute);font-weight:600}
+.ls-d-box p{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+.ls-d-box ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--body)}
+.ls-d-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);background:var(--lemon);border-radius:999px;padding:10px;font-weight:700;font-size:14px}
+.ls-d-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ls-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.ls-arrows path{fill:none;stroke:var(--marker);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ls-ann{position:absolute;z-index:4;font-family:"Kalam",cursive;font-weight:700;font-size:21px;line-height:1.15;color:var(--ink);max-width:250px;opacity:0;transition:opacity .35s}
+.ls-ann.on{opacity:1}
+.ls-ann small{display:block;font-weight:400;font-size:17px;color:var(--pencil)}
+.ls-ann[data-a="1"]{left:200px;top:2px}
+.ls-ann[data-a="2"],.ls-ann[data-a="3"]{right:0;top:300px;width:206px}
+.ls-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 0 120px}
+.ls-cta p{margin:0;color:var(--body);font-size:17px}
+.ls-cta .btn{background:var(--lemon);color:var(--ink);border:2px solid var(--ink)}
+.ls-cta .btn:hover{background:#FFE14D}
+
+@media (max-width:980px){
+  .ls-dash{grid-template-columns:minmax(0,1fr) 280px}
+  .ls-d-side{display:none}
+  .ls-ann[data-a="1"]{left:0}
+  .ls-dash{grid-template-columns:minmax(0,1fr) 270px}
+}
+@media (max-width:860px){
+  .ls-pain{padding-top:110px}
+  .ls-pain-grid{margin-left:0}
+  .ls-flop{margin-left:-6px}
+  .ls-flop-note{position:static;width:auto;margin-top:10px;transform:none}
+  .ls-track{grid-template-columns:28px minmax(0,1fr);margin-top:40px}
+  .ls-vis{display:none}
+  .ls-steps > li > .ls-v{position:static;opacity:1;transform:none;margin-top:24px;pointer-events:auto}
+  .ls-steps > li,.ls-steps > li:first-child,.ls-steps > li:last-child{min-height:0;padding:36px 0 30px 10px;opacity:1}
+  .ls-dtrack{height:auto}
+  .ls-dstage{position:static;padding:0}
+  .ls-dash{grid-template-columns:1fr;height:auto;width:100%}
+  .ls-d-main{display:none}
+  .ls-d-det{border-left:0}
+  .ls-arrows{display:none}
+  .ls-ann{position:static;opacity:1;max-width:none;margin:0 0 14px;text-align:left!important;padding-left:30px;text-indent:-30px}
+  .ls-ann:before{content:attr(data-a);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--lemon);border:1.5px solid var(--ink);font-family:"Geist",sans-serif;font-size:12px;text-indent:0}
+  .ls-anns{display:block;margin-top:22px}
+}
+@media (max-width:560px){
+  .ls-note{padding:28px 20px 24px 54px;background-image:linear-gradient(90deg,transparent 38px,rgba(200,70,50,.35) 38px,rgba(200,70,50,.35) 39.5px,transparent 39.5px),repeating-linear-gradient(180deg,transparent 0,transparent 37px,var(--rule) 37px,var(--rule) 38px)}
+  .ls-flop{width:100%}
+  .ls-attrs{grid-template-columns:1fr}
+  .ls-attr:nth-child(n+3){display:none}
+  .ls-cmp{grid-template-columns:1fr}
+  .ls-col.dim{display:none}
+  .ls-vis{min-height:400px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ls-v.on .ls-scan{animation:none;opacity:.6;transform:translateY(90px)}
+  .ls-ck .tk{transition:none}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/auth.js"></script>
@@ -508,7 +735,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 <header class="hdr" id="hdr">
   <div class="bar">
     <a class="logo" href="#top"><img src="assets/lemonspy.png" width="34" height="34" alt="">Lemonspy</a>
-    <nav class="links"><a href="#how">How it works</a><a href="#example">Example</a><a href="#pricing">Pricing</a></nav>
+    <nav class="links"><a href="#how">How it works</a><a href="#inside">Dashboard</a><a href="#pricing">Pricing</a></nav>
     <div class="right"><button class="login" id="navLogin">Log in</button><button class="btn primary" data-start>Start free</button></div>
   </div>
 </header>
@@ -526,67 +753,123 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   <div class="stage"><div class="frame" id="heroVideo"></div></div>
 </section>
 
-<section class="s center" style="padding-top:70px">
-  <div class="wrap">
-    <h2 class="h2">Views are noise. Lemonspy looks for traffic.</h2>
-    <p class="lead">A video with 25K views and an affiliate link can bring more users than a viral clip with 8M. Lemonspy reads every post and flags the signals that send people to the app.</p>
-    <div class="signals">
-      <span class="chip" style="--c:#E0B400">Link or code</span>
-      <span class="chip" style="--c:#0D9488">Tutorial</span>
-      <span class="chip" style="--c:#F59E0B">Paid partner</span>
-      <span class="chip" style="--c:#6366F1">Posts about it often</span>
-      <span class="chip" style="--c:#EC4899">Beat its own audience</span>
-    </div>
-    <div class="proof" id="proof"></div>
-  </div>
-</section>
-
-<section class="s center" id="how" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="h2">Three steps. A few minutes.</h2>
-    <div class="steps">
-      <div class="step"><span class="k">1</span><h3>Type an app</h3><p>The name is enough. Add its website or official handles for sharper results.</p></div>
-      <div class="step"><span class="k">2</span><h3>Lemonspy reads every mention</h3><p>TikTok, Instagram, YouTube, X and Facebook, plus hashtags and every other video from each creator it finds.</p></div>
-      <div class="step"><span class="k">3</span><h3>See what sent users</h3><p>Posts ranked by intent signals, the creators behind them and when traction started.</p></div>
+<section class="ls-pain" id="problem">
+  <div class="wrap ls-w">
+    <h2 class="ls-h">You have a great product. But what should you post?</h2>
+    <div class="ls-pain-grid">
+      <div class="ls-note" id="lsNote">
+        <p class="ls-hand ls-note-t">Already tried</p>
+        <ul>
+          <li><svg class="ls-ck" viewBox="0 0 30 30" aria-hidden="true"><path class="bx" d="M4.5 5.2c6.8-.6 14.1-.7 21-.2.6 6.6.5 13.4.1 20.2-7 .5-14.1.6-21 .1-.6-6.7-.6-13.4-.1-20.1z"/><path class="tk" d="M8 15.5l5 5.5L25.5 4"/></svg><div><b>Posting blindly</b><span>Publishing without knowing what resonates.</span></div></li>
+          <li><svg class="ls-ck" viewBox="0 0 30 30" aria-hidden="true"><path class="bx" d="M4.8 4.9c6.9-.4 14-.4 20.8.2.4 6.7.4 13.4-.2 20.1-6.9.6-13.9.5-20.8 0-.4-6.8-.3-13.5.2-20.3z"/><path class="tk" d="M8 15.5l5 5.5L25.5 4"/></svg><div><b>Endless research</b><span>Spending hours looking for inspiration.</span></div></li>
+          <li><svg class="ls-ck" viewBox="0 0 30 30" aria-hidden="true"><path class="bx" d="M4.4 5.4c7-.7 14.2-.5 21.2 0 .5 6.6.3 13.3-.1 20-7 .6-14.1.5-21-.1-.5-6.6-.6-13.3-.1-19.9z"/><path class="tk" d="M8 15.5l5 5.5L25.5 4"/></svg><div><b>No clear direction</b><span>Finding ideas but not knowing how to adapt them.</span></div></li>
+        </ul>
+      </div>
+      <figure class="ls-flop" aria-label="Your last video: 312 views, 0 link clicks, 0 sign-ups">
+        <div class="ls-flop-top"><span class="ls-flop-th"></span><div><b>Your last video</b><small>Posted 3 days ago</small></div></div>
+        <div class="ls-flop-stats"><div><b class="n">312</b>views</div><div class="z"><b class="n">0</b>link clicks</div><div class="z"><b class="n">0</b>sign-ups</div></div>
+        <svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C30 22 50 27 80 29 S150 31 200 31 S270 32 300 32" fill="none" stroke="#0A0A0A" stroke-width="2"/></svg>
+        <p class="ls-flop-note ls-hand">…again.</p>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="s" id="features" style="padding-top:0">
-  <div class="wrap">
-    <div class="center"><h2 class="h2">The proof behind an app's growth.</h2></div>
-    <div class="feat">
-      <div class="txt"><h3>Hidden gems, not just viral hits</h3><p>Small, focused posts with a link or a tutorial often convert better than the big ones. Lemonspy puts them next to the hits.</p>
-        <ul><li>Posts under 100K views with strong intent signals</li><li>The hook and the call to action of each one</li><li>A direct link to the post and the creator</li></ul></div>
-      <div class="shot"><div style="font-weight:650;margin-bottom:12px" id="gemsTitle">Hidden gems</div><div class="gems" id="featGems"></div></div>
-    </div>
-    <div class="feat flip">
-      <div class="txt"><h3>The creators who keep coming back</h3><p>Every creator with all their posts about the app, their views, and whether they're paid.</p>
-        <ul><li>Spot affiliates who post about the app every week</li><li>See who's paid: #partner tags, promo codes, affiliate links</li><li>Open all their other videos in one click</li></ul></div>
-      <div class="shot" id="featCreators"></div>
-    </div>
-    <div class="feat">
-      <div class="txt"><h3>Where users come from, at a glance</h3><p>The share of views from organic creators, partners and the brand itself.</p>
-        <ul><li>Find the channel that started the growth</li><li>See when a partner program kicked in</li><li>Meta ads included, for the full picture</li></ul></div>
-      <div class="shot" id="featSplit"></div>
+<section class="ls-how" id="how">
+  <div class="wrap ls-w">
+    <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
+    <p class="ls-sub">Lemonspy researches your market, finds relevant creators and content, and turns the best insights into original video ideas for your SaaS.</p>
+    <div class="ls-track" id="howTrack">
+      <div class="ls-vis" aria-hidden="true">
+        <div class="ls-v on" data-v="0">
+          <div class="ls-site">
+            <div class="ls-site-bar"><i></i><i></i><i></i><span>yourapp.com</span></div>
+            <div class="ls-site-body"><div class="ls-sk" style="width:22%"></div><div class="ls-sk h"></div><div class="ls-sk h2"></div><div class="ls-sk" style="width:64%"></div><div class="ls-sk-row"><i></i><i></i></div><div class="ls-sk-g"><i></i><i></i><i></i></div></div>
+            <div class="ls-scan"></div>
+          </div>
+          <div class="ls-attrs">
+            <div class="ls-attr"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><div><b>Product</b><span>What it does</span></div></div>
+            <div class="ls-attr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><div><b>Positioning</b><span>How it sells</span></div></div>
+            <div class="ls-attr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.2 4.2 1.3 4.7 4.3"/></svg><div><b>Audience</b><span>Who it targets</span></div></div>
+            <div class="ls-attr"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg><div><b>Value proposition</b><span>Why customers choose it</span></div></div>
+          </div>
+        </div>
+        <div class="ls-v" data-v="1">
+          <div class="ls-cmp">
+            <div class="ls-col dim"><h4>What everyone finds</h4>
+              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">TR</span><div><b>@techreviewhub</b><small>2.1M followers</small></div></div><div class="ls-acc-m"><span><strong class="n">1.2M</strong> views</span><span>no link</span></div><div class="ls-acc-m"><span>≈600 visitors</span></div></div>
+              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">DA</span><div><b>@dailyai.tools</b><small>860K followers</small></div></div><div class="ls-acc-m"><span><strong class="n">410K</strong> views</span><span>no link</span></div><div class="ls-acc-m"><span>≈200 visitors</span></div></div>
+            </div>
+            <div class="ls-col gem"><h4>What Lemonspy finds</h4>
+              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">AB</span><div><b>@ana.builds</b><small>4.2K followers</small></div></div><div class="ls-tags"><span>Link in bio</span><span>Promo code</span><span>Tutorial</span></div><div class="ls-acc-m"><span><strong class="n">24.3K</strong> views</span><span class="ls-visit n">≈1,350 visitors</span></div></div>
+              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">NJ</span><div><b>@nocode.jules</b><small>2.9K followers</small></div></div><div class="ls-tags"><span>Promo code</span><span>Paid partner</span></div><div class="ls-acc-m"><span><strong class="n">31K</strong> views</span><span class="ls-visit n">≈1,260 visitors</span></div></div>
+              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">FL</span><div><b>@formsbyleo</b><small>9.8K followers</small></div></div><div class="ls-tags"><span>Link</span><span>Tutorial</span></div><div class="ls-acc-m"><span><strong class="n">15.1K</strong> views</span><span class="ls-visit n">≈690 visitors</span></div></div>
+            </div>
+          </div>
+          <p class="ls-cmp-cap ls-hand">Big accounts get views. Small ones with a link get users.</p>
+        </div>
+        <div class="ls-v" data-v="2">
+          <div class="ls-idea">
+            <div class="ls-idea-k"><span>Video idea for yourapp</span><em>New</em></div>
+            <h4 id="lsType" data-text="I replaced 4 tools with one form. Here's the setup."></h4>
+            <dl><dt>Format</dt><dd>Tutorial, 40 s</dd><dt>Angle</dt><dd>Before / after</dd><dt>Inspired by</dt><dd>3 posts that sent ≈3,300 visitors</dd></dl>
+            <ol><li>Show the 4 tabs you used to juggle.</li><li>Rebuild the same flow in yourapp, live.</li><li>End on the result and your link.</li></ol>
+          </div>
+        </div>
+      </div>
+      <div class="ls-rail" aria-hidden="true"><i id="howFill"></i><span class="ls-dot on"></span><span class="ls-dot"></span><span class="ls-dot"></span></div>
+      <ol class="ls-steps" id="howSteps">
+        <li class="on"><span class="ls-k">1</span><h3>Lemonspy researches your market</h3><p>It reads your site and learns what you sell, how you sell it and who buys it. Then it maps the competitors chasing the same customers.</p></li>
+        <li><span class="ls-k">2</span><h3>It finds the creators and posts that send users</h3><p>Not only the big accounts everyone already knows. The small ones with a link, a code or a tutorial that quietly bring sign-ups.</p></li>
+        <li><span class="ls-k">3</span><h3>It turns the best of them into video ideas for your SaaS</h3><p>Hooks, formats and angles that already worked in your market, rewritten for your product.</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="s" id="example" style="padding-top:0">
-  <div class="wrap">
-    <div class="case center">
-      <div class="blob b1" style="width:380px;height:380px;left:-80px;top:-60px;opacity:.45"></div>
-      <div class="blob b2" style="width:320px;height:320px;right:-60px;bottom:-80px;opacity:.4"></div>
-      <div class="wrapc">
-        <h2 class="h2">What Lemonspy found on Lovable</h2>
-        <div class="big n" id="caseBig">–</div>
-        <p class="cap" id="caseCap"></p>
-        <div class="vids" id="caseVids"></div>
-        <p class="t" id="caseText">Loading data…</p>
-        <button class="btn green lg" data-try="Lovable">Preview the analysis</button>
+<section class="ls-inside" id="inside">
+  <div class="wrap ls-w">
+    <h2 class="ls-h">See what actually sends users to your competitors.</h2>
+    <p class="ls-sub">This is your dashboard after a scan. Every post comes with its hook, the signals behind it and an estimate of the visitors it sent.</p>
+    <div class="ls-dtrack" id="dashTrack">
+      <div class="ls-dstage" id="dashStage">
+        <div class="ls-dash" aria-label="Lemonspy dashboard example">
+          <aside class="ls-d-side">
+            <div class="ls-d-logo"><img src="assets/lemonspy.png" alt="">Lemonspy</div>
+            <h5>Your market</h5>
+            <div class="ls-d-c on"><i style="background:#5B5BD6">F</i>Formloop<span>14</span></div>
+            <div class="ls-d-c"><i style="background:#0F9D7A">S</i>Surveyo<span>11</span></div>
+            <div class="ls-d-c"><i style="background:#E0662F">Q</i>Quillform<span>9</span></div>
+            <div class="ls-d-c"><i style="background:#1F2937">A</i>Askly<span>8</span></div>
+            <div class="ls-d-c"><i style="background:#C2410C">P</i>Pollen<span>6</span></div>
+          </aside>
+          <div class="ls-d-main">
+            <div class="ls-d-top"><b>Formloop</b><span class="ls-d-pill on">All</span><span class="ls-d-pill">TikTok</span><span class="ls-d-pill">Instagram</span><span class="ls-d-pill">YouTube</span></div>
+            <div class="ls-d-grid">
+              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#5d6b7c,#1b222b)"><s>TikTok</s>I tested 6 form builders so you don't have to</div><div class="ls-d-meta"><b class="n">1.2M</b><span>≈600 visitors</span></div></div>
+              <div class="ls-d-card sel"><div class="ls-d-th" style="background:linear-gradient(165deg,#7a5a3c,#2a1d12)"><em>Hidden gem</em><s>TikTok</s>stop paying for 4 form tools</div><div class="ls-d-meta"><b class="n">24.3K</b><span class="ls-visit n" data-t="1">≈1,350 visitors</span></div></div>
+              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#4b4f86,#171a33)"><em>Hidden gem</em><s>TikTok</s>my $0 client onboarding</div><div class="ls-d-meta"><b class="n">31K</b><span class="ls-visit n">≈1,260 visitors</span></div></div>
+              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#6b4b6e,#241526)"><s>Reels</s>the form trick nobody shows you</div><div class="ls-d-meta"><b class="n">410K</b><span>≈200 visitors</span></div></div>
+            </div>
+          </div>
+          <div class="ls-d-det">
+            <div class="ls-d-who"><span class="ls-av">AB</span><div><b>@ana.builds</b><small>TikTok · 4.2K followers</small></div></div>
+            <div class="ls-d-st"><div><b class="n">24.3K</b>views</div><div><b class="n">2.1K</b>likes</div><div><b class="n">186</b>comments</div></div>
+            <div class="ls-d-vis"><b class="n">≈1,350</b><span>estimated visitors to Formloop</span></div>
+            <div class="ls-d-box" data-t="2"><h6>Hook · Tutorial</h6><p>“I stopped paying for 4 form tools. Here's my $0 setup.”</p></div>
+            <div class="ls-d-box"><h6>Why it counts</h6><ul><li>Link in bio to the app</li><li>Promo code in the caption</li><li>Step-by-step tutorial</li></ul></div>
+            <div class="ls-d-btn" data-t="3"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>Adapt to my product</div>
+          </div>
+        </div>
+        <svg class="ls-arrows" id="dashArrows" aria-hidden="true"></svg>
+        <div class="ls-anns">
+          <p class="ls-ann" data-a="1">≈1,350 visitors from a 4.2K-follower account.<small>Nobody else finds these.</small></p>
+          <p class="ls-ann" data-a="2">The hook, pulled out and tagged.<small>See why it works.</small></p>
+          <p class="ls-ann" data-a="3">Make it yours in one click.</p>
+        </div>
       </div>
     </div>
+    <div class="ls-cta"><button class="btn lg" type="button" id="lsCta">Scan my market for free</button><p>Paste your site. Your competitors in under a minute.</p></div>
   </div>
 </section>
 
@@ -783,6 +1066,7 @@ const hdr = $("hdr"); const onScroll = () => hdr.classList.toggle("scrolled", wi
 
 async function boot(){
   drawFlow();
+  if(!$("proof")) return; // anciennes sections Lovable retirées (landing v3)
   try { DATA = await (await fetch(API + "/acq-data?app=Lovable", {cache:"no-store"})).json(); } catch(e){}
   const C = (DATA.contents||[]).filter(r => r.app === "Lovable");
   const posts = C.filter(r => r.platform !== "meta_ads"), ads = C.filter(r => r.platform === "meta_ads");
@@ -1100,6 +1384,100 @@ function closeOb(){ OB++; $("ob").classList.remove("on"); $("gate").classList.re
 $("obClose").onclick = closeOb;
 function closeRes(){ $("res").classList.remove("on"); lock(false); }
 $("resClose").onclick = closeRes;
+
+/* ===== Landing v3 : animations au scroll (carnet, méthode, dashboard annoté) ===== */
+(() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const vh = () => innerHeight;
+
+  /* 01 : les cases du carnet se cochent quand il apparaît */
+  const note = $("lsNote");
+  if(note){
+    if(RM || !("IntersectionObserver" in window)) note.classList.add("in");
+    else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ note.classList.add("in"); o.disconnect(); } }), { threshold:.55 }).observe(note);
+  }
+
+  /* 02 : barre verticale + étapes */
+  const track = $("howTrack"), steps = track ? [...track.querySelectorAll(".ls-steps > li")] : [], vis = track ? [...track.querySelectorAll(".ls-v")] : [], dots = track ? [...track.querySelectorAll(".ls-dot")] : [], fill = $("howFill");
+  let cur = 0, typed = -1, typeT = null;
+  const mobile = () => innerWidth <= 860;
+  function placeDots(){ const T = track.getBoundingClientRect().top; steps.forEach((li, i) => { const h = li.querySelector("h3").getBoundingClientRect(); dots[i].style.top = (h.top - T + 18) + "px"; }); }
+  function typeHook(){
+    const el = $("lsType"); if(!el) return; const t = el.dataset.text; clearTimeout(typeT);
+    if(RM){ el.textContent = t; return; }
+    el.textContent = ""; let i = 0;
+    const go = () => { if(cur !== 2) return; el.textContent = t.slice(0, ++i); if(i < t.length) typeT = setTimeout(go, 32 + Math.random() * 40); };
+    typeT = setTimeout(go, 350);
+  }
+  function onHow(){
+    if(!track) return;
+    const r = track.getBoundingClientRect(), mid = vh() * (mobile() ? .62 : .5);
+    const p = clamp((mid - r.top) / r.height, 0, 1);
+    fill.style.height = (p * r.height) + "px";
+    let a = 0; steps.forEach((li, i) => { if(li.querySelector("h3").getBoundingClientRect().top < mid + 4) a = i; });
+    if(a !== cur){ cur = a; if(cur === 2 && typed !== 2){ typeHook(); } typed = cur === 2 ? 2 : -1; }
+    steps.forEach((li, i) => li.classList.toggle("on", i === cur));
+    vis.forEach((v, i) => v.classList.toggle("on", i === cur));
+    dots.forEach((d, i) => d.classList.toggle("on", i <= cur));
+  }
+
+  /* 03 : flèches jaunes qui se dessinent sur le dashboard */
+  const dTrack = $("dashTrack"), stage = $("dashStage"), svg = $("dashArrows");
+  const anns = stage ? [...stage.querySelectorAll(".ls-ann")] : [];
+  let paths = [];
+  function buildArrows(){
+    if(!stage || mobile()){ if(svg) svg.innerHTML = ""; paths = []; return; }
+    const S = stage.getBoundingClientRect();
+    const box = el => { const b = el.getBoundingClientRect(); return { l:b.left - S.left, t:b.top - S.top, r:b.right - S.left, b:b.bottom - S.top, w:b.width, h:b.height }; };
+    const t1 = stage.querySelector('[data-t="1"]'), t2 = stage.querySelector('[data-t="2"]'), t3 = stage.querySelector('[data-t="3"]');
+    if(!t1 || !t2 || !t3) return;
+    const card = box(t1.closest(".ls-d-card")), B1 = box(t1), B2 = box(t2), B3 = box(t3);
+    // annotations : 1 au-dessus de la carte, 2 et 3 dans la marge droite, alignées sur leur cible
+    anns[0].style.left = Math.max(0, card.r - 150) + "px";
+    anns[1].style.top = (B2.t + B2.h / 2 - 16) + "px";
+    anns[2].style.top = (B3.t + B3.h / 2 - 16) + "px";
+    const A1 = box(anns[0]), A2 = box(anns[1]), A3 = box(anns[2]);
+    const head = (x, y, ang) => { const L = 14, sp = .5; return ` M${x - L * Math.cos(ang - sp)},${y - L * Math.sin(ang - sp)} L${x},${y} L${x - L * Math.cos(ang + sp)},${y - L * Math.sin(ang + sp)}`; };
+    // 1 : descend dans l'espace entre les cartes, entoure le badge visiteurs
+    const gx = card.r + 6, y1 = A1.b + 6, ey = B1.t + B1.h / 2, ex = B1.r + 12;
+    const cx = B1.l + B1.w / 2, cy = ey, rx = B1.w / 2 + 9, ry = B1.h / 2 + 7;
+    const d1 = `M${gx},${y1} C${gx + 4},${(y1 + ey) / 2} ${gx + 2},${ey - 8} ${ex},${ey}` + head(ex, ey, Math.atan2(ey - (ey - 8), ex - (gx + 2)));
+    const ring = `M${cx + rx * .2},${cy - ry} C${cx + rx * 1.15},${cy - ry * 1.05} ${cx + rx * 1.12},${cy + ry * 1.1} ${cx},${cy + ry} C${cx - rx * 1.15},${cy + ry * 1.05} ${cx - rx * 1.1},${cy - ry * 1.15} ${cx + rx * .35},${cy - ry * 1.12}`;
+    // 2 et 3 : flèches courtes depuis la marge droite
+    const side = (A, T) => { const x1 = A.l - 10, y1 = A.t + 16, x2 = T.r + 10, y2 = T.t + T.h / 2; return `M${x1},${y1} C${x1 - 26},${y1} ${x2 + 30},${y2} ${x2},${y2}` + head(x2, y2, Math.PI); };
+    svg.setAttribute("viewBox", `0 0 ${S.width} ${S.height}`);
+    svg.innerHTML = `<path d="${d1}"/><path d="${ring}"/><path d="${side(A2, B2)}"/><path d="${side(A3, B3)}"/>`;
+    paths = [...svg.querySelectorAll("path")].map(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; return { p, l }; });
+    onDash();
+  }
+  function onDash(){
+    if(!dTrack || mobile()) return;
+    const r = dTrack.getBoundingClientRect();
+    const p = RM ? 1 : clamp(-r.top / Math.max(1, r.height - vh()), 0, 1);
+    const at = s => RM ? 1 : clamp((p - s) / .2, 0, 1);
+    const ks = [at(.06), at(.2), at(.4), at(.66)];
+    paths.forEach((x, i) => { x.p.style.strokeDashoffset = x.l * (1 - ks[i]); });
+    [ks[0], ks[2], ks[3]].forEach((k, i) => anns[i] && anns[i].classList.toggle("on", k > .02));
+  }
+
+  const cta = $("lsCta");
+  if(cta) cta.onclick = () => { const i = document.querySelector(".hero [name=app]"); scrollTo({ top:0, behavior:RM ? "auto" : "smooth" }); setTimeout(() => i && i.focus({ preventScroll:true }), RM ? 0 : 600); };
+
+  let tick = false;
+  const frame = () => { tick = false; onHow(); onDash(); };
+  addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(frame); } }, { passive:true });
+  // mobile : chaque visuel passe sous son étape (pas de panneau collant)
+  const visBox = track ? track.querySelector(".ls-vis") : null; let inline = false;
+  const placeVis = () => { if(!track) return; const m = mobile(); if(m === inline) return; inline = m;
+    vis.forEach((v, i) => (m ? steps[i] : visBox).appendChild(v)); };
+  const layout = () => { placeVis(); if(track) placeDots(); buildArrows(); frame(); };
+  addEventListener("resize", layout);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener("load", layout);
+  layout();
+})();
+
 boot();
 </script>
 </body>
