@@ -1470,13 +1470,27 @@ function runScan(input){
   lastApp = dom || "your product";
   $("ob").classList.add("on"); $("ob").scrollTop = 0; $("obEnd").innerHTML = ""; $("gate").classList.remove("on"); mascot(true);
   steps([url ? `Reading ${esc(dom)}` : "Reading your description", "Understanding who you sell to", "Finding your competitors", "Spying on the closest ones", "Collecting the posts that bring them users"]);
-  stepAt(0, "run"); creep(0, id, 92, 120);
+  // pas de compte vérifié : l'analyse démarre à l'écran (sans aucun appel payant) et le compte est demandé tout de suite ;
+  // la vraie recherche part seulement une fois l'email confirmé
+  if(TEST) return realScan(id, input, url);
+  stepAt(0, "run"); creep(0, id, 96, 700);
+  LSAuth.user().catch(() => null).then(u => { if(id !== OB) return;
+    if(u && u.email_confirmed_at) return realScan(id, input, url, true);
+    PENDING = { id, input, url };
+    setTimeout(() => { if(id !== OB) return; stepAt(1, "run"); creep(1, id, 55, 1600); }, 5000);
+    setTimeout(() => { if(id === OB && PENDING) gate(); }, 2200);
+  });
+}
+let PENDING = null;
+function realScan(id, input, url, started){
+  PENDING = null;
+  if(!started){ stepAt(0, "run"); creep(0, id, 92, 120); }
   const t1 = setTimeout(() => { if(id !== OB) return; stepAt(0, "ok"); stepAt(1, "run"); creep(1, id, 90, 250); }, 2600);
   const t2 = setTimeout(() => { if(id !== OB) return; stepAt(1, "ok"); stepAt(2, "run"); creep(2, id, 70, 400); }, 7500);
   apiOnboard(input)
     .then(d => { if(id !== OB) return; clearTimeout(t1); clearTimeout(t2);
       if(!d.ok || !(d.competitors||[]).length) throw new Error("empty");
-      OBR = d; d.note = url ? "" : input; d.input = input; if(TEST) d.test = true;
+      OBR = d; d.note = url ? "" : input; d.input = input; if(TEST) d.test = true; else d.joined = true; // hors test : le compte est déjà vérifié
       try{ localStorage.setItem("radar_onboard", JSON.stringify(d)); }catch(e){}
       stepAt(0, "ok"); stepAt(1, "ok"); stepAt(2, "run");
       const cs = d.competitors, step = 170;
@@ -1568,11 +1582,11 @@ const toResults = () => { location.href = "app/?from=onboard"; };
 /* popup : créer son compte pour continuer gratuitement */
 function gate(mode){
   if(TEST && user() && user().test) return;
-  const cs = OBR.competitors, n = cs.length, pn = OBR.product.name ? OBR.product.name.charAt(0).toUpperCase() + OBR.product.name.slice(1) : "", login = mode === "login";
+  const pre = !OBR, cs = pre ? [] : OBR.competitors, n = cs.length, pn = !pre && OBR.product.name ? OBR.product.name.charAt(0).toUpperCase() + OBR.product.name.slice(1) : "", login = mode === "login";
   $("gCard").innerHTML = `<div class="gfav">${cs.slice(0,5).map(c => `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`).join("")}${n > 5 ? `<em>+${n - 5}</em>` : ""}</div>
-    <p class="live-mini">${TEST ? (OBR.done ? "Your scan is done" : "Still scanning in the background") : "Your competitors are ready"}</p>
-    <h3 id="gT">${login ? "Welcome back." : `We found ${n} apps chasing ${OBR.product.domain && pn ? esc(pn) + "'s" : "your"} customers.`}</h3>
-    <p>${login ? "Log in to scan the posts sending them users." : "Create your free account to scan the posts sending them users. One free scan per person."}</p>
+    <p class="live-mini">${pre ? `Scanning ${esc(lastApp)}…` : TEST ? (OBR.done ? "Your scan is done" : "Still scanning in the background") : "Your competitors are ready"}</p>
+    <h3 id="gT">${login ? "Welcome back." : pre ? "Your scan has started." : `We found ${n} apps chasing ${OBR.product.domain && pn ? esc(pn) + "'s" : "your"} customers.`}</h3>
+    <p>${login ? (pre ? "Log in and we'll finish your scan right away." : "Log in to scan the posts sending them users.") : pre ? "Create your free account to get your competitors and the posts bringing them users. One free scan per person, no credit card." : "Create your free account to scan the posts sending them users. One free scan per person."}</p>
     <form id="gForm" autocomplete="on">${login ? "" : `<label>First name<input name="fn" required autocomplete="given-name"></label>`}
     <label>Work email<input name="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
     <label>Password<input name="pw" type="password" required minlength="6" autocomplete="${login ? "current-password" : "new-password"}" placeholder="${login ? "" : "At least 6 characters"}"></label>
@@ -1591,7 +1605,7 @@ function gate(mode){
         return joined(name);
       }
       const r = await LSAuth.signUp(name, email, pw);
-      fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" }) }).catch(() => {});
+      fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(OBR ? { email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" } : { email, first_name:name, input:(PENDING && PENDING.input) || "", source:"onboarding" }) }).catch(() => {});
       if(r.session) return joined(name);
       codeStep(email, pw, OB);
     }catch(err){ er.textContent = err.message; er.style.color = ""; er.hidden = false; btn.disabled = false; btn.textContent = login ? "Log in" : "Continue for free"; } };
@@ -1614,15 +1628,19 @@ function codeStep(email, pw, id){
   $("cBack").onclick = async e => { e.preventDefault(); await LSAuth.signOut().catch(() => {}); gate(); };
 }
 function joined(name){
-  OBR.joined = true;
   const uName = name || (user() || {}).name || "";
+  // compte confirmé avant la recherche : on lance maintenant la vraie analyse
+  if(!OBR){ $("gCard").innerHTML = `<h3 id="gT">You're in${uName ? ", " + esc(uName) : ""}.</h3><p>Finishing your scan…</p>`;
+    setTimeout(() => $("gate").classList.remove("on"), 1200);
+    const p = PENDING; if(p && p.id === OB) realScan(p.id, p.input, p.url, true); return; }
+  OBR.joined = true;
   $("gCard").innerHTML = `<h3 id="gT">You're in${uName ? ", " + esc(uName) : ""}.</h3><p>${TEST && OBR.done ? "Opening your results…" : "Scanning the posts that bring your competitors users…"}</p>`;
   if($("obGo")) $("obGo").textContent = "See my results →";
   if(TEST){ if(OBR.done){ setTimeout(toResults, 700); } else setTimeout(() => $("gate").classList.remove("on"), 1500); return; }
   setTimeout(() => getTicket(OB), 900);
 }
 async function saveScan(){ if(TEST || !OBR) return; try{ const id = await LSAuth.saveScan(OBR); if(id){ OBR.scan_id = id; localStorage.setItem("radar_onboard", JSON.stringify(OBR)); } }catch(e){} }
-function closeOb(){ OB++; $("ob").classList.remove("on"); $("gate").classList.remove("on"); mascot(false); lock(false); }
+function closeOb(){ OB++; PENDING = null; $("ob").classList.remove("on"); $("gate").classList.remove("on"); mascot(false); lock(false); }
 $("obClose").onclick = closeOb;
 function closeRes(){ $("res").classList.remove("on"); lock(false); }
 $("resClose").onclick = closeRes;
