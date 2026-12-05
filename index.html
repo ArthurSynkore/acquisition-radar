@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
+::selection{background:#FFD400;color:#0A0A0A;text-shadow:none}::-moz-selection{background:#FFD400;color:#0A0A0A;text-shadow:none}
+
 :root{
   --ink:#0A0A0A; --body:#3D3B35; --mute:#6F6C63; --soft:#A9A59A; --line:#ECE9E0; --bg:#FFFFFF; --tint:#FBFAF4;
   --g900:#3B2F00; --g700:#8C6A00; --g600:#FFD400; --g500:#FFDB1F; --g300:#FFE97A; --g200:#FFF0A3; --g100:#FFF7CC; --g50:#FFFBE6;
@@ -582,94 +584,200 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-pain-grid.go .ls-tr-bars rect{transform:scaleY(1);transition-delay:7.9s}
 .ls-pain-grid.go .ls-flop-note{opacity:1;transition-delay:8.8s}
 
-/* ---- 02 : la méthode, au scroll ---- */
+/* Carnet épinglé : l'animation avance avec le scroll */
+.ls-pain.pinned{padding:0}
+.ls-pain.pinned .lp-track{height:300vh}
+.ls-pain.pinned .lp-stage{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:90px 0 20px;box-sizing:border-box}
+.ls-pain.pinned .lp-stage > .wrap{width:100%}
+.ls-pain-grid.anim.k1 .ls-note{opacity:1;transform:rotate(-1.4deg)}
+.ls-pain-grid.anim.k2 .ls-note-t{opacity:1;transform:none}
+.ls-pain-grid.anim.k3 .ls-note li:nth-child(1),.ls-pain-grid.anim.k4 .ls-note li:nth-child(2),.ls-pain-grid.anim.k5 .ls-note li:nth-child(3){opacity:1;transform:none}
+.ls-pain-grid.anim.k3 .ls-note li:nth-child(1) .tk,.ls-pain-grid.anim.k4 .ls-note li:nth-child(2) .tk,.ls-pain-grid.anim.k5 .ls-note li:nth-child(3) .tk{stroke-dashoffset:0;transition-delay:.35s;transition-duration:.7s}
+.ls-pain-grid.anim.k6 .ls-flop{opacity:1;transform:rotate(2deg)}
+.ls-pain-grid.anim.k6 .ls-flop-line{stroke-dashoffset:0;transition-delay:.4s}
+.ls-pain-grid.anim.k7 .ls-traffic{opacity:1;transform:rotate(-3deg)}
+.ls-pain-grid.anim.k7 .ls-tr-bars rect{transform:scaleY(1);transition-delay:.4s}
+.ls-pain-grid.anim.k8 .ls-flop-note{opacity:1}
+
+/* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
 .ls-how{padding:120px 0 0}
-.ls-track{display:grid;grid-template-columns:minmax(0,1.12fr) 56px minmax(0,.88fr);margin-top:70px;position:relative}
-.ls-vis{position:sticky;top:calc(50vh - 250px);height:500px;align-self:start}
-.ls-v{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
-.ls-v.on{opacity:1;transform:none;pointer-events:auto}
-.ls-rail{position:relative}
-.ls-rail:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
-.ls-rail i{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;height:0;background:var(--ink);border-radius:2px}
-.ls-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .3s,border-color .3s}
-.ls-dot.on{background:var(--lemon);border-color:var(--ink)}
-.ls-steps{list-style:none;margin:0;padding:0}
-.ls-steps > li{min-height:88vh;padding:calc(50vh - 120px) 0 0 18px}
-.ls-steps > li:first-child{padding-top:150px;min-height:80vh}
-.ls-steps > li:last-child{min-height:96vh}
+.hw-track{position:relative;height:520vh}
+.hw-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
+.hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
+.hw-vis{position:relative}
+.hw-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hw-s.on{opacity:1;transform:none}
+.hw-s.past{transform:translateY(-16px)}
+
+/* rail : la ligne et les points montent, l'ancre reste fixe */
+.hw-rail{position:relative;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.hw-rail-in{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
+.hw-line,.hw-fill{position:absolute;left:50%;top:var(--a);width:2px;margin-left:-1px;background:var(--line);height:calc(var(--d) * 3)}
+.hw-fill{width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;height:0}
+.hw-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .35s,border-color .35s,transform .35s}
+.hw-dot.on{background:var(--lemon);border-color:var(--ink)}
+.hw-dot.cur{transform:scale(1.25)}
+
+/* texte : fixe, change en douceur */
+.hw-txt{position:relative}
+.hw-t{position:absolute;left:18px;right:0;top:calc(var(--a) - 14px);opacity:0;transform:translateY(12px);filter:blur(3px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease;pointer-events:none}
+.hw-t.on{opacity:1;transform:none;filter:none}
+.hw-t.past{transform:translateY(-12px)}
+.hw-t h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
+.hw-t p{margin:0;color:var(--body);font-size:17px;line-height:1.5;max-width:34ch}
 .ls-k{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
-.ls-steps h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
-.ls-steps p{margin:0;color:var(--body);font-size:17px;max-width:34ch}
-.ls-steps > li{opacity:.28;transition:opacity .35s}
-.ls-steps > li.on{opacity:1}
 
-/* étape 1 : ton SaaS scanné */
-.ls-site{position:relative;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;max-width:520px}
-.ls-site-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink)}
-.ls-site-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
-.ls-site-bar span{margin-left:10px;font-size:13px;font-weight:600;background:var(--tint);border-radius:6px;padding:2px 10px}
-.ls-site-body{padding:22px 24px 26px;filter:blur(2.6px);display:grid;gap:12px}
-.ls-sk{height:10px;border-radius:5px;background:#D9D5CA}
-.ls-sk.h{height:22px;background:#2b2b28;width:78%}
-.ls-sk.h2{height:22px;background:#2b2b28;width:52%}
-.ls-sk-row{display:flex;gap:10px;margin-top:6px}
-.ls-sk-row i{height:30px;border-radius:999px;background:#2b2b28;width:120px}
-.ls-sk-row i+i{background:#E5E1D6;width:96px}
-.ls-sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
-.ls-sk-g i{height:58px;border-radius:8px;background:#EFEBE0}
-.ls-scan{position:absolute;left:0;right:0;top:44px;height:64px;background:linear-gradient(180deg,rgba(255,212,0,0),rgba(255,212,0,.55) 70%,var(--lemon) 72%,rgba(255,212,0,0) 74%);mix-blend-mode:multiply;opacity:0}
-.ls-v.on .ls-scan{animation:lsScan 2.6s cubic-bezier(.5,0,.5,1) infinite;opacity:1}
+/* étape 1 : le site scanné, puis ce que l'IA comprend */
+.hw-site{position:relative;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;max-width:540px}
+.hw-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink)}
+.hw-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.hw-bar span{margin-left:10px;font-size:13px;font-weight:600;background:var(--tint);border-radius:6px;padding:2px 10px}
+.hw-site-body{padding:20px 24px 24px;filter:blur(2.4px);display:grid;gap:11px}
+.hw-brand{display:flex;align-items:center;gap:8px;font-size:17px}
+.hw-brand img{width:28px;height:28px;object-fit:contain}
+.hw-brand img + .hw-brand-fb{display:none}
+.hw-brand-fb{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ff8a5b,#ff4f8b 55%,#8a6bff)}
+.hw-sk{height:10px;border-radius:5px;background:#D9D5CA}
+.hw-sk.h{height:22px;background:#2b2b28;width:80%;margin-top:6px}
+.hw-sk.h2{height:22px;background:#2b2b28;width:50%}
+.hw-sk-row{display:flex;gap:10px;margin-top:4px}
+.hw-sk-row i{height:28px;border-radius:999px;background:#2b2b28;width:120px}
+.hw-sk-row i+i{background:#E5E1D6;width:96px}
+.hw-sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.hw-sk-g i{height:52px;border-radius:8px;background:#EFEBE0}
+.hw-scan{position:absolute;left:0;right:0;top:44px;height:64px;background:linear-gradient(180deg,rgba(255,212,0,0),rgba(255,212,0,.55) 70%,var(--lemon) 72%,rgba(255,212,0,0) 74%);mix-blend-mode:multiply;opacity:0}
+.hw-s.on .hw-scan{animation:lsScan 2.6s cubic-bezier(.5,0,.5,1) infinite;opacity:1}
 @keyframes lsScan{0%{transform:translateY(-60px)}100%{transform:translateY(260px)}}
-.ls-attrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:520px}
-.ls-attr{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;opacity:.35;transition:opacity .4s,border-color .4s}
-.ls-attr svg{width:34px;height:34px;flex:none;border-radius:8px;padding:6px;background:var(--tint);fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:background .4s}
-.ls-attr b{display:block;font-size:14.5px;line-height:1.2}
-.ls-attr span{font-size:13px;color:var(--mute)}
-.ls-v.on .ls-attr{opacity:1;border-color:var(--ink)}
-.ls-v.on .ls-attr svg{background:var(--lemon)}
-.ls-v.on .ls-attr:nth-child(1){transition-delay:.5s}.ls-v.on .ls-attr:nth-child(1) svg{transition-delay:.5s}
-.ls-v.on .ls-attr:nth-child(2){transition-delay:.9s}.ls-v.on .ls-attr:nth-child(2) svg{transition-delay:.9s}
-.ls-v.on .ls-attr:nth-child(3){transition-delay:1.3s}.ls-v.on .ls-attr:nth-child(3) svg{transition-delay:1.3s}
-.ls-v.on .ls-attr:nth-child(4){transition-delay:1.7s}.ls-v.on .ls-attr:nth-child(4) svg{transition-delay:1.7s}
+.hw-attrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:540px}
+.hw-a{display:flex;gap:12px;align-items:center;padding:11px 14px;border:1.5px dashed var(--soft);border-radius:10px;background:#fff;opacity:.45;transition:opacity .5s,border-color .5s,transform .5s}
+.hw-a svg{width:34px;height:34px;flex:none;border-radius:8px;padding:6px;background:var(--tint);fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:background .5s}
+.hw-a small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.hw-a b{display:block;font-size:14.5px;line-height:1.25;opacity:0;transform:translateY(5px);transition:opacity .5s .15s,transform .5s .15s}
+.hw-a.in{opacity:1;border:1.5px solid var(--ink)}
+.hw-a.in svg{background:var(--lemon)}
+.hw-a.in b{opacity:1;transform:none}
 
-/* étape 2 : gros comptes vs pépites */
-.ls-cmp{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;max-width:560px}
-.ls-col h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mute)}
-.ls-col.gem h4{color:var(--ink)}
-.ls-acc{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;margin-bottom:8px}
-.ls-acc-h{display:flex;gap:9px;align-items:center}
-.ls-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;background:#E9E5DA;color:var(--mute)}
-.ls-acc-h b{font-size:13.5px;line-height:1.15;display:block}
-.ls-acc-h small{font-size:12px;color:var(--mute)}
-.ls-acc-m{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font-size:12.5px;color:var(--mute)}
-.ls-acc-m strong{font-size:17px;color:var(--ink);letter-spacing:-.02em}
-.ls-col.dim .ls-acc{opacity:.6}
-.ls-col.gem .ls-acc{border:2px solid var(--ink)}
-.ls-col.gem .ls-av{background:var(--lemon);color:var(--ink)}
-.ls-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.ls-tags span{font-size:11px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:0 7px;line-height:1.6}
+/* étape 2 : concurrents connus, puis les moins connus en jaune */
+.hw-panel{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:20px 22px 22px;max-width:560px}
+.hw-hd{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.hw-hd b{color:var(--ink);font-size:15px}
+.hw-hd em{font-style:normal;color:var(--ink);background:var(--tint);border-radius:6px;padding:1px 8px;font-size:13px}
+.hw-lab{display:flex;align-items:center;gap:8px;margin:16px 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
+.hw-lab.y span{background:var(--lemon);color:var(--ink);border-radius:6px;padding:1px 8px}
+.hw-count{margin-left:auto;font-size:22px;letter-spacing:-.04em;color:var(--ink);background:var(--lemon);border:2px solid var(--ink);border-radius:8px;padding:0 9px;line-height:1.3;opacity:0;transition:opacity .4s}
+.hw-s.lk .hw-count{opacity:1}
+.hw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hw-c{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px 5px 5px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.hw-c.in{opacity:1;transform:none}
+.hw-c > i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;flex:none}
+.hw-c.k{border:1.5px solid var(--line);background:var(--tint);color:var(--body)}
+.hw-c.k > i{background:#E2DED3;color:var(--mute)}
+.hw-c.g{border:2px solid var(--ink);background:#FFF6C2}
+.hw-c.g > i{background:var(--lemon);border:1.5px solid var(--ink)}
+.hw-c .bl{filter:blur(4px);user-select:none}
+.hw-c.g small{font-size:11px;font-weight:600;color:#7a6400;background:var(--lemon);border-radius:999px;padding:0 7px;line-height:1.6}
+
+/* étape 3 : créateurs, gros comptes vs petits comptes qui convertissent */
+.hw-cr{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;max-width:560px}
+.hw-cr-col{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column}
+.hw-cr-col.small{border:2px solid var(--ink)}
+.hw-cr-col .hw-lab{margin-top:0}
+.hw-ppl{display:flex;flex-wrap:wrap;gap:10px;min-height:108px;align-content:flex-start}
+.hw-p{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:0;transform:translateY(10px) scale(.9);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.hw-p.in{opacity:1;transform:none}
+.hw-p svg{width:40px;height:40px;border-radius:50%;padding:5px;background:var(--lemon);border:1.5px solid var(--ink);fill:var(--ink)}
+.hw-p.xl svg{width:58px;height:58px;background:#ECE9E0;border-color:#D6D2C6;fill:#B9B5A9}
+.hw-p small{font-size:11px;font-weight:600;color:var(--mute)}
+.hw-res{margin-top:auto;padding-top:12px;border-top:1.5px solid var(--line)}
+.hw-res b{display:block;font-size:30px;letter-spacing:-.045em;line-height:1.05;color:var(--mute)}
+.hw-res span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.hw-res.y b{font-size:40px;color:var(--ink);background:var(--lemon);display:inline-block;border-radius:8px;padding:0 8px;margin-left:-2px}
+.hw-meter{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.hw-meter i{display:block;height:100%;width:0;background:#B9B5A9;border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.hw-meter.y i{background:var(--lemon);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hw-s.mt .hw-meter i{width:var(--w)}
+.hw-cap{font-size:21px;line-height:1.25;margin:16px 0 0;color:var(--ink);opacity:0;transition:opacity .5s}
+.hw-s.mt .hw-cap{opacity:1}
+
+/* étape 4 : les vidéos extraites descendent dans le bouton IA */
+.hw-ai{position:relative;max-width:560px;display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hw-s.c4 .hw-ai{transform:translateY(-90px)}
+.hw-clips{display:flex;gap:26px;justify-content:center;height:170px}
+.hw-clip{position:relative;width:86px;height:150px;border-radius:12px;overflow:hidden;border:2px solid var(--ink);background:#111;opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .7s cubic-bezier(.5,0,.3,1)}
+.hw-clip small{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:10.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.hw-clip{overflow:visible}
+.hw-clip > div,.hw-clip > span{border-radius:10px}
+.hw-clip-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b),var(--a));background-size:100% 260%;filter:blur(2px);animation:hwPan 5s ease-in-out infinite alternate;overflow:hidden}
+.hw-fig{position:absolute;left:50%;top:34%;width:40px;height:56px;margin-left:-20px;border-radius:20px 20px 8px 8px;background:rgba(255,255,255,.32);filter:blur(5px);animation:hwBob 2.4s ease-in-out infinite}
+.hw-cap-l{position:absolute;left:12px;right:12px;bottom:22px;height:7px;border-radius:4px!important;background:rgba(255,255,255,.75);filter:blur(1.2px);animation:hwCap 2.4s steps(1) infinite}
+.hw-prog{position:absolute;left:8px;right:8px;bottom:8px;height:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.hw-prog:after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--lemon);transform-origin:left;animation:hwProg 4s linear infinite}
+.hw-clip:nth-child(2) .hw-clip-bg,.hw-clip:nth-child(2) .hw-fig,.hw-clip:nth-child(2) .hw-prog:after{animation-delay:-1.3s}
+.hw-clip:nth-child(3) .hw-clip-bg,.hw-clip:nth-child(3) .hw-fig,.hw-clip:nth-child(3) .hw-prog:after{animation-delay:-2.6s}
+@keyframes hwPan{to{background-position:0 100%}}
+@keyframes hwBob{50%{transform:translateY(-4px) scale(1.04)}}
+@keyframes hwCap{50%{right:34px}}
+@keyframes hwProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hw-s.c1 .hw-clip{opacity:1;transform:none}
+.hw-s.c1 .hw-clip:nth-child(2){transition-delay:.12s}.hw-s.c1 .hw-clip:nth-child(3){transition-delay:.24s}
+.hw-s.c2 .hw-clip{opacity:0;transform:translateY(150px) scale(.35);transition-duration:.45s,.8s}
+.hw-s.c2 .hw-clip:nth-child(1){transform:translate(100px,150px) scale(.35)}
+.hw-s.c2 .hw-clip:nth-child(3){transform:translate(-100px,150px) scale(.35)}
+.hw-s.c2 .hw-clip:nth-child(1),.hw-s.c2 .hw-clip:nth-child(2),.hw-s.c2 .hw-clip:nth-child(3){transition-delay:0s,0s}
+.hw-s.c2 .hw-clip{transition:opacity .5s .3s,transform .8s cubic-bezier(.5,0,.3,1)}
+.hw-btn-wrap{position:relative;margin:26px 0 22px}
+.hw-btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;background:var(--lemon);border:2px solid var(--ink);font-weight:700;font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.hw-btn svg{width:20px;height:20px;fill:var(--ink)}
+.hw-btn:after{content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid var(--lemon);opacity:0}
+.hw-s.c3 .hw-btn{animation:hwPress .7s ease both}
+.hw-s.c3 .hw-btn:after{animation:hwRing .9s .15s ease-out both}
+@keyframes hwPress{0%{transform:none;box-shadow:0 4px 0 var(--ink)}35%{transform:translateY(4px) scale(.97);box-shadow:0 0 0 var(--ink)}100%{transform:none;box-shadow:0 4px 0 var(--ink)}}
+@keyframes hwRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.9)}}
+.hw-cur{position:absolute;right:-30px;bottom:-34px;width:26px;height:26px;fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;opacity:0;transform:translate(30px,30px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.hw-s.c2 .hw-cur{opacity:1;transform:translate(-44px,-30px)}
+.hw-s.c3 .hw-cur{transform:translate(-44px,-30px) scale(.85)}
+.hw-s.c4 .hw-cur{opacity:0}
+.hw-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.hw-out{display:flex;gap:9px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px;opacity:0;transform:translateY(-16px) scale(.95);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.hw-s.c4 .hw-out{opacity:1;transform:none}
+.hw-s.c4 .hw-out:nth-child(2){transition-delay:.12s}.hw-s.c4 .hw-out:nth-child(3){transition-delay:.24s}
+.hw-out-th{width:34px;height:56px;border-radius:6px;background:linear-gradient(160deg,#FFE45C,var(--lemon));border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}
+.hw-out-th span{border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.hw-out em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;background:var(--lemon);border-radius:5px;padding:0 6px}
+.hw-out b{display:block;font-size:12.5px;line-height:1.25;margin:4px 0 3px}
+.hw-out small{font-size:10.5px;color:var(--mute)}
+
 .ls-visit{background:var(--lemon);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px}
-.ls-col.gem .ls-acc{transform:translateX(16px);opacity:0;transition:transform .5s,opacity .5s}
-.ls-v.on .ls-col.gem .ls-acc{transform:none;opacity:1}
-.ls-v.on .ls-col.gem .ls-acc:nth-of-type(2){transition-delay:.25s}
-.ls-v.on .ls-col.gem .ls-acc:nth-of-type(3){transition-delay:.5s}
-.ls-cmp-cap{font-size:21px;line-height:1.25;margin:18px 0 0;max-width:30ch;color:var(--ink)}
 
-/* étape 3 : idée vidéo */
-.ls-idea{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:22px 24px;max-width:500px}
-.ls-idea-k{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600}
-.ls-idea-k em{font-style:normal;background:var(--lemon);color:var(--ink);border-radius:6px;padding:0 8px}
-.ls-idea h4{font-size:26px;line-height:1.18;letter-spacing:-.03em;margin:14px 0 18px;min-height:2.36em;font-weight:650}
-.ls-idea h4:after{content:"";display:inline-block;width:3px;height:.9em;background:var(--lemon);margin-left:3px;vertical-align:-.08em;animation:caret 1s steps(1) infinite}
-.ls-idea dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:14.5px;border-top:1.5px solid var(--line);padding-top:14px}
-.ls-idea dt{color:var(--mute)}
-.ls-idea dd{margin:0;font-weight:550}
-.ls-idea ol{margin:16px 0 0;padding:14px 0 0 18px;border-top:1.5px solid var(--line);font-size:14px;color:var(--body);display:grid;gap:4px}
-.ls-idea ol li{opacity:0;transition:opacity .4s}
-.ls-v.on .ls-idea ol li{opacity:1}
-.ls-v.on .ls-idea ol li:nth-child(1){transition-delay:1.6s}
-.ls-v.on .ls-idea ol li:nth-child(2){transition-delay:1.9s}
-.ls-v.on .ls-idea ol li:nth-child(3){transition-delay:2.2s}
+@media (max-width:860px){
+  .hw-track{height:500vh}
+  .hw-stage{padding-top:100px;align-items:flex-start}
+  .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:178px minmax(0,1fr);height:calc(100vh - 110px)}
+  .hw-c.g:nth-child(n+5){display:none}
+  .hw-hd em{display:none}
+  .hw-panel{padding:16px}
+  .hw-rail{display:none}
+  .hw-txt{grid-row:1}
+  .hw-vis{grid-row:2}
+  .hw-t{left:0;top:0}
+  .hw-t h3{font-size:23px;margin:4px 0 6px}
+  .hw-t p{font-size:15px}
+  .hw-s{justify-content:flex-start;padding-top:8px}
+  .hw-attrs{grid-template-columns:1fr}
+  .hw-a:nth-child(n+3){display:none}
+  .hw-cr{grid-template-columns:1fr}
+  .hw-cr-col.big .hw-ppl{min-height:0}
+  .hw-cr-col.big{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .hw-cr-col.big .hw-lab{width:100%}
+  .hw-cr-col.big .hw-res{margin:0;border:0;padding:0}
+  .hw-cr-col.big .hw-meter{display:none}
+  .hw-ppl{min-height:0}
+  .hw-cap{font-size:18px}
+  .hw-outs{grid-template-columns:1fr}
+  .hw-out:nth-child(3){display:none}
+  .hw-clips{height:150px;gap:10px}
+  .hw-clip{width:72px;height:126px}
+}
 
 /* ---- 03 : le dashboard, annoté ---- */
 .ls-inside{padding:40px 0 0}
@@ -745,10 +853,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .ls-tr-top,.ls-tr-stats{padding-left:0}
   .ls-flop-note{position:static;width:auto;margin-top:12px;transform:none}
   .ls-pain-grid.go .ls-traffic{transform:rotate(-1.5deg)}
-  .ls-track{grid-template-columns:28px minmax(0,1fr);margin-top:40px}
-  .ls-vis{display:none}
-  .ls-steps > li > .ls-v{position:static;opacity:1;transform:none;margin-top:24px;pointer-events:auto}
-  .ls-steps > li,.ls-steps > li:first-child,.ls-steps > li:last-child{min-height:0;padding:36px 0 30px 10px;opacity:1}
   .ls-dtrack{height:auto}
   .ls-dstage{position:static;padding:0}
   .ls-dash{grid-template-columns:1fr;height:auto;width:100%}
@@ -762,14 +866,10 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 @media (max-width:560px){
   .ls-note{padding:28px 20px 24px 54px;background-image:linear-gradient(90deg,transparent 38px,rgba(200,70,50,.35) 38px,rgba(200,70,50,.35) 39.5px,transparent 39.5px),repeating-linear-gradient(180deg,transparent 0,transparent 37px,var(--rule) 37px,var(--rule) 38px)}
   .ls-flop{width:100%}
-  .ls-attrs{grid-template-columns:1fr}
-  .ls-attr:nth-child(n+3){display:none}
-  .ls-cmp{grid-template-columns:1fr}
-  .ls-col.dim{display:none}
-  .ls-vis{min-height:400px}
 }
 @media (prefers-reduced-motion:reduce){
-  .ls-v.on .ls-scan{animation:none;opacity:.6;transform:translateY(90px)}
+  .hw-s.on .hw-scan{animation:none;opacity:.6;transform:translateY(90px)}
+  .hw-clip-bg,.hw-fig,.hw-cap-l,.hw-prog:after{animation:none!important}
   .ls-ck .tk{transition:none}
 }
 </style>
@@ -801,6 +901,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 </section>
 
 <section class="ls-pain" id="problem">
+  <div class="lp-track" id="lpTrack"><div class="lp-stage">
   <div class="wrap ls-w">
     <h2 class="ls-h">You have a great product. But what should you post?</h2>
     <div class="ls-pain-grid">
@@ -827,56 +928,111 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
       </div>
     </div>
   </div>
+  </div></div>
 </section>
 
 <section class="ls-how" id="how">
   <div class="wrap ls-w">
     <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
-    <p class="ls-sub">Lemonspy researches your market, finds relevant creators and content, and turns the best insights into original video ideas for your SaaS.</p>
-    <div class="ls-track" id="howTrack">
-      <div class="ls-vis" aria-hidden="true">
-        <div class="ls-v on" data-v="0">
-          <div class="ls-site">
-            <div class="ls-site-bar"><i></i><i></i><i></i><span>yourapp.com</span></div>
-            <div class="ls-site-body"><div class="ls-sk" style="width:22%"></div><div class="ls-sk h"></div><div class="ls-sk h2"></div><div class="ls-sk" style="width:64%"></div><div class="ls-sk-row"><i></i><i></i></div><div class="ls-sk-g"><i></i><i></i><i></i></div></div>
-            <div class="ls-scan"></div>
-          </div>
-          <div class="ls-attrs">
-            <div class="ls-attr"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><div><b>Product</b><span>What it does</span></div></div>
-            <div class="ls-attr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><div><b>Positioning</b><span>How it sells</span></div></div>
-            <div class="ls-attr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.2 4.2 1.3 4.7 4.3"/></svg><div><b>Audience</b><span>Who it targets</span></div></div>
-            <div class="ls-attr"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg><div><b>Value proposition</b><span>Why customers choose it</span></div></div>
-          </div>
-        </div>
-        <div class="ls-v" data-v="1">
-          <div class="ls-cmp">
-            <div class="ls-col dim"><h4>What everyone finds</h4>
-              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">TR</span><div><b>@techreviewhub</b><small>2.1M followers</small></div></div><div class="ls-acc-m"><span><strong class="n">1.2M</strong> views</span><span>no link</span></div><div class="ls-acc-m"><span>≈600 visitors</span></div></div>
-              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">DA</span><div><b>@dailyai.tools</b><small>860K followers</small></div></div><div class="ls-acc-m"><span><strong class="n">410K</strong> views</span><span>no link</span></div><div class="ls-acc-m"><span>≈200 visitors</span></div></div>
+  </div>
+  <div class="hw-track" id="howTrack">
+    <div class="hw-stage">
+      <div class="wrap ls-w hw-grid">
+        <div class="hw-vis" aria-hidden="true">
+
+          <div class="hw-s on" data-s="0">
+            <div class="hw-site">
+              <div class="hw-bar"><i></i><i></i><i></i><span>lovable.dev</span></div>
+              <div class="hw-site-body">
+                <div class="hw-brand"><img src="assets/logos/lovable.png" alt="" onerror="this.remove()"><span class="hw-brand-fb"></span><b>Lovable</b></div>
+                <div class="hw-sk h"></div><div class="hw-sk h2"></div><div class="hw-sk" style="width:62%"></div>
+                <div class="hw-sk-row"><i></i><i></i></div>
+                <div class="hw-sk-g"><i></i><i></i><i></i></div>
+              </div>
+              <div class="hw-scan"></div>
             </div>
-            <div class="ls-col gem"><h4>What Lemonspy finds</h4>
-              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">AB</span><div><b>@ana.builds</b><small>4.2K followers</small></div></div><div class="ls-tags"><span>Link in bio</span><span>Promo code</span><span>Tutorial</span></div><div class="ls-acc-m"><span><strong class="n">24.3K</strong> views</span><span class="ls-visit n">≈1,350 visitors</span></div></div>
-              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">NJ</span><div><b>@nocode.jules</b><small>2.9K followers</small></div></div><div class="ls-tags"><span>Promo code</span><span>Paid partner</span></div><div class="ls-acc-m"><span><strong class="n">31K</strong> views</span><span class="ls-visit n">≈1,260 visitors</span></div></div>
-              <div class="ls-acc"><div class="ls-acc-h"><span class="ls-av">FL</span><div><b>@formsbyleo</b><small>9.8K followers</small></div></div><div class="ls-tags"><span>Link</span><span>Tutorial</span></div><div class="ls-acc-m"><span><strong class="n">15.1K</strong> views</span><span class="ls-visit n">≈690 visitors</span></div></div>
+            <div class="hw-attrs">
+              <div class="hw-a"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><div><small>Product</small><b>AI app builder</b></div></div>
+              <div class="hw-a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><div><small>Positioning</small><b>Build apps by chatting</b></div></div>
+              <div class="hw-a"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.2 4.2 1.3 4.7 4.3"/></svg><div><small>Audience</small><b>Founders, non-devs</b></div></div>
+              <div class="hw-a"><svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg><div><small>Value</small><b>Idea to live app, fast</b></div></div>
             </div>
           </div>
-          <p class="ls-cmp-cap ls-hand">Big accounts get views. Small ones with a link get users.</p>
-        </div>
-        <div class="ls-v" data-v="2">
-          <div class="ls-idea">
-            <div class="ls-idea-k"><span>Video idea for yourapp</span><em>New</em></div>
-            <h4 id="lsType" data-text="I replaced 4 tools with one form. Here's the setup."></h4>
-            <dl><dt>Format</dt><dd>Tutorial, 40 s</dd><dt>Angle</dt><dd>Before / after</dd><dt>Inspired by</dt><dd>3 posts that sent ≈3,300 visitors</dd></dl>
-            <ol><li>Show the 4 tabs you used to juggle.</li><li>Rebuild the same flow in yourapp, live.</li><li>End on the result and your link.</li></ol>
+
+          <div class="hw-s" data-s="1">
+            <div class="hw-panel">
+              <div class="hw-hd">Same value as <b>Lovable</b><em>"Build an app by chatting with AI"</em></div>
+              <p class="hw-lab">Known competitors</p>
+              <div class="hw-chips">
+                <span class="hw-c k"><i>B</i>Bolt.new</span><span class="hw-c k"><i>V</i>v0</span><span class="hw-c k"><i>R</i>Replit</span><span class="hw-c k"><i>B</i>Base44</span>
+              </div>
+              <p class="hw-lab y"><span>Lesser-known, same value</span><b class="hw-count n" id="hwCount">+0</b></p>
+              <div class="hw-chips">
+                <span class="hw-c g"><i></i><span class="bl">Shipnest AI</span><small>3.2K users</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Promptly</span><small>Product Hunt #2</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Appmold</span><small>niche: agencies</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Formcraft AI</span><small>1.1K users</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Buildloop</span><small>niche: students</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Tinyship</span><small>launched 2025</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Makeway</span><small>niche: no-code</small></span>
+                <span class="hw-c g"><i></i><span class="bl">Quillapp</span><small>840 users</small></span>
+              </div>
+            </div>
           </div>
+
+          <div class="hw-s" data-s="2">
+            <div class="hw-cr">
+              <div class="hw-cr-col big">
+                <p class="hw-lab">Big accounts</p>
+                <div class="hw-ppl"><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>2.1M</small></span><span class="hw-p xl"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>860K</small></span></div>
+                <div class="hw-res"><b class="n" data-v="600">≈600</b><span>visitors sent</span></div>
+                <div class="hw-meter"><i style="--w:14%"></i></div>
+              </div>
+              <div class="hw-cr-col small">
+                <p class="hw-lab y">Small creators with a link</p>
+                <div class="hw-ppl">
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>4.2K</small></span>
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>2.9K</small></span>
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>9.8K</small></span>
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>6.1K</small></span>
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>3.4K</small></span>
+                  <span class="hw-p"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="7"/><path d="M6 37c1.5-8 7-12.5 14-12.5S32.5 29 34 37z"/></svg><small>5.7K</small></span>
+                </div>
+                <div class="hw-res y"><b class="n" id="hwVisits">≈0</b><span>visitors sent</span></div>
+                <div class="hw-meter y"><i style="--w:100%"></i></div>
+              </div>
+            </div>
+            <p class="hw-cap ls-hand">7&times; more traffic, from accounts nobody watches.</p>
+          </div>
+
+          <div class="hw-s" data-s="3">
+            <div class="hw-ai">
+              <div class="hw-clips">
+                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#7a5a3c;--b:#2a1d12"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@ana.builds</small></div>
+                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#4b4f86;--b:#171a33"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@nocode.jules</small></div>
+                <div class="hw-clip"><div class="hw-clip-bg" style="--a:#3d6b5a;--b:#10261d"></div><span class="hw-fig"></span><span class="hw-cap-l"></span><span class="hw-prog"></span><small>@formsbyleo</small></div>
+              </div>
+              <div class="hw-btn-wrap">
+                <span class="hw-btn"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Adapt to Lovable with AI</span>
+                <svg class="hw-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>
+              </div>
+              <div class="hw-outs">
+                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>I built a client portal in one prompt</b><small>Hook from @ana.builds</small></div></div>
+                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>Stop paying a dev for your MVP</b><small>Angle from @nocode.jules</small></div></div>
+                <div class="hw-out"><div class="hw-out-th"><span></span></div><div><em>For Lovable</em><b>3 apps I shipped this weekend</b><small>Format from @formsbyleo</small></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="hw-rail" aria-hidden="true"><div class="hw-rail-in" id="hwRail"><i class="hw-line"></i><i class="hw-fill" id="hwFill"></i><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div></div>
+        <div class="hw-txt">
+          <div class="hw-t on"><span class="ls-k">01</span><h3>It understands your product</h3><p>Paste your link. Lemonspy reads your site and gets what you sell, how you position it and who it's for.</p></div>
+          <div class="hw-t"><span class="ls-k">02</span><h3>It finds everyone selling the same value</h3><p>Your known competitors, and every product that promises your customers the same result. Even the small ones nobody talks about.</p></div>
+          <div class="hw-t"><span class="ls-k">03</span><h3>It finds the creators who bring them users</h3><p>Not the big accounts. The small creators with a link, a code or a tutorial who quietly send thousands of visitors.</p></div>
+          <div class="hw-t"><span class="ls-k">04</span><h3>It turns their winning videos into yours</h3><p>Pick what worked. One click, and AI rewrites the hook, the script and the shots for your product.</p></div>
         </div>
       </div>
-      <div class="ls-rail" aria-hidden="true"><i id="howFill"></i><span class="ls-dot on"></span><span class="ls-dot"></span><span class="ls-dot"></span></div>
-      <ol class="ls-steps" id="howSteps">
-        <li class="on"><span class="ls-k">1</span><h3>Lemonspy researches your market</h3><p>It reads your site and learns what you sell, how you sell it and who buys it. Then it maps the competitors chasing the same customers.</p></li>
-        <li><span class="ls-k">2</span><h3>It finds the creators and posts that send users</h3><p>Not only the big accounts everyone already knows. The small ones with a link, a code or a tutorial that quietly bring sign-ups.</p></li>
-        <li><span class="ls-k">3</span><h3>It turns the best of them into video ideas for your SaaS</h3><p>Hooks, formats and angles that already worked in your market, rewritten for your product.</p></li>
-      </ol>
     </div>
   </div>
 </section>
@@ -1457,7 +1613,19 @@ $("resClose").onclick = closeRes;
       const count = (b, ms) => { const to = +b.dataset.to, t0 = performance.now();
         const step = t => { const k = Math.min(1, (t - t0) / ms); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(step); };
         requestAnimationFrame(step); };
-      new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){
+      const sec = $("problem"), lpT = $("lpTrack");
+      const canPin = () => innerWidth > 860 && innerHeight >= 620;
+      if(canPin()){
+        /* épinglé : chaque palier de scroll révèle l'élément suivant */
+        sec.classList.add("pinned"); note.classList.add("in");
+        const cuts = [.02, .1, .18, .28, .38, .52, .66, .8]; let done6 = false, done7 = false;
+        const onPain = () => { const r = lpT.getBoundingClientRect(), d = r.height - innerHeight;
+          const p = clamp(-r.top / (d || 1), 0, 1);
+          cuts.forEach((c, i) => pg.classList.toggle("k" + (i + 1), p >= c));
+          if(p >= cuts[5] && !done6){ done6 = true; count(nums[1] || nums[0], 1200); }
+          if(p >= cuts[6] && !done7 && nums[1]){ done7 = true; count(nums[0], 1000); } };
+        addEventListener("scroll", onPain, { passive:true }); onPain();
+      } else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){
         pg.classList.add("go"); note.classList.add("in"); o.disconnect();
         setTimeout(() => count(nums[1] || nums[0], 1400), 6400);
         if(nums[1]) setTimeout(() => count(nums[0], 1100), 7800);
@@ -1465,28 +1633,71 @@ $("resClose").onclick = closeRes;
     }
   }
 
-  /* 02 : barre verticale + étapes */
-  const track = $("howTrack"), steps = track ? [...track.querySelectorAll(".ls-steps > li")] : [], vis = track ? [...track.querySelectorAll(".ls-v")] : [], dots = track ? [...track.querySelectorAll(".ls-dot")] : [], fill = $("howFill");
-  let cur = 0, typed = -1, typeT = null;
+  /* 02 : section épinglée. Le texte reste fixe, la ligne et les points montent ;
+     quand un point arrive à l'ancre, le texte et le visuel changent. */
+  const track = $("howTrack");
+  const rail = $("hwRail"), hwFill = $("hwFill");
+  const scenes = track ? [...track.querySelectorAll(".hw-s")] : [];
+  const texts = track ? [...track.querySelectorAll(".hw-t")] : [];
+  const dots = track ? [...track.querySelectorAll(".hw-dot")] : [];
   const mobile = () => innerWidth <= 860;
-  function placeDots(){ const T = track.getBoundingClientRect().top; steps.forEach((li, i) => { const h = li.querySelector("h3").getBoundingClientRect(); dots[i].style.top = (h.top - T + 18) + "px"; }); }
-  function typeHook(){
-    const el = $("lsType"); if(!el) return; const t = el.dataset.text; clearTimeout(typeT);
-    if(RM){ el.textContent = t; return; }
-    el.textContent = ""; let i = 0;
-    const go = () => { if(cur !== 2) return; el.textContent = t.slice(0, ++i); if(i < t.length) typeT = setTimeout(go, 32 + Math.random() * 40); };
-    typeT = setTimeout(go, 350);
+  const smooth = x => x * x * (3 - 2 * x);
+  let D = 150, A = 200, cur = -1;
+  function placeDots(){
+    if(!track) return;
+    const box = track.querySelector(".hw-grid"), H = box.getBoundingClientRect().height;
+    A = Math.round(H * .36); D = Math.round(H * .3);
+    box.style.setProperty("--a", A + "px"); box.style.setProperty("--d", D + "px");
+    dots.forEach((d, i) => d.style.top = (A + i * D) + "px");
   }
+  const on = (el, c, v) => el && el.classList.toggle(c, v);
+  const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
+  const S1 = scenes[0] ? [...scenes[0].querySelectorAll(".hw-a")] : [];
+  const S2k = scenes[1] ? [...scenes[1].querySelectorAll(".hw-c.k")] : [];
+  const S2g = scenes[1] ? [...scenes[1].querySelectorAll(".hw-c.g")] : [];
+  const S3b = scenes[2] ? [...scenes[2].querySelectorAll(".big .hw-p")] : [];
+  const S3s = scenes[2] ? [...scenes[2].querySelectorAll(".small .hw-p")] : [];
+  const hwCount = $("hwCount"), hwVisits = $("hwVisits");
   function onHow(){
     if(!track) return;
-    const r = track.getBoundingClientRect(), mid = vh() * (mobile() ? .62 : .5);
-    const p = clamp((mid - r.top) / r.height, 0, 1);
-    fill.style.height = (p * r.height) + "px";
-    let a = 0; steps.forEach((li, i) => { if(li.querySelector("h3").getBoundingClientRect().top < mid + 4) a = i; });
-    if(a !== cur){ cur = a; if(cur === 2 && typed !== 2){ typeHook(); } typed = cur === 2 ? 2 : -1; }
-    steps.forEach((li, i) => li.classList.toggle("on", i === cur));
-    vis.forEach((v, i) => v.classList.toggle("on", i === cur));
-    dots.forEach((d, i) => d.classList.toggle("on", i <= cur));
+    const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
+    const p = clamp(-r.top / (dist || 1), 0, 1);
+    const seg = 1 / scenes.length, i = Math.min(scenes.length - 1, Math.floor(p / seg));
+    const t = clamp((p - i * seg) / seg, 0, 1);
+    // le rail bouge pendant la fin de chaque étape (35 % final), il reste fixe sinon
+    const mv = i < scenes.length - 1 ? smooth(clamp((t - .65) / .35, 0, 1)) : 0;
+    const off = (i + mv) * D;
+    if(rail) rail.style.transform = "translateY(" + (-off) + "px)";
+    if(hwFill) hwFill.style.height = off + "px";
+    const a = Math.min(scenes.length - 1, Math.floor(off / D + .08));
+    dots.forEach((d, k) => { d.classList.toggle("on", k <= a); d.classList.toggle("cur", k === a); });
+    if(a !== cur){ cur = a;
+      texts.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
+      scenes.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
+    }
+    // progression de l'étape affichée (0 → 1 sur les 65 % où le rail est immobile)
+    const u = a === i ? clamp(t / .62, 0, 1) : (a > i ? 0 : 1);
+    if(a === 0) stagger(S1, u, .08, .9);
+    if(a === 1){
+      stagger(S2k, u, .04, .3);
+      on(scenes[1], "lk", u >= .42);
+      stagger(S2g, u, .45, 1);
+      const n = S2g.filter(x => x.classList.contains("in") && x.offsetParent).length, tot = S2g.filter(x => x.offsetParent).length;
+      if(hwCount) hwCount.textContent = "+" + (n ? n + (n === tot ? 18 : 0) : 0);
+    }
+    if(a === 2){
+      stagger(S3b, u, .04, .2);
+      stagger(S3s, u, .3, .65);
+      on(scenes[2], "mt", u >= .7);
+      if(hwVisits) hwVisits.textContent = "≈" + Math.round(4300 * smooth(clamp((u - .66) / .3, 0, 1))).toLocaleString("en-US");
+    }
+    if(a === 3){
+      on(scenes[3], "c1", u >= .04);
+      on(scenes[3], "c2", u >= .4);
+      on(scenes[3], "c3", u >= .58);
+      on(scenes[3], "c4", u >= .72);
+    }
+    if(RM){ [...S1, ...S2k, ...S2g, ...S3b, ...S3s].forEach(x => x.classList.add("in")); }
   }
 
   /* 03 : flèches jaunes qui se dessinent sur le dashboard */
@@ -1534,11 +1745,7 @@ $("resClose").onclick = closeRes;
   let tick = false;
   const frame = () => { tick = false; onHow(); onDash(); };
   addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(frame); } }, { passive:true });
-  // mobile : chaque visuel passe sous son étape (pas de panneau collant)
-  const visBox = track ? track.querySelector(".ls-vis") : null; let inline = false;
-  const placeVis = () => { if(!track) return; const m = mobile(); if(m === inline) return; inline = m;
-    vis.forEach((v, i) => (m ? steps[i] : visBox).appendChild(v)); };
-  const layout = () => { placeVis(); if(track) placeDots(); buildArrows(); frame(); };
+  const layout = () => { placeDots(); cur = -1; buildArrows(); frame(); };
   addEventListener("resize", layout);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   addEventListener("load", layout);
