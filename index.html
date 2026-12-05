@@ -876,6 +876,51 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .gx{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F3F1EA;font-size:20px;line-height:1;cursor:pointer;color:#555}
 .gx:hover{background:#E8E5DA;color:#0A0A0A}
 #gCard{position:relative}
+
+/* carte de connexion (popup classique + popup du scan) */
+.acard{width:min(420px,100%);padding:30px 30px 24px;border-radius:24px;position:relative;box-sizing:border-box}
+.acard .ax{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F3F1EA;font-size:20px;line-height:1;cursor:pointer;color:#555;z-index:2}
+.acard .ax:hover{background:#E8E5DA;color:var(--ink)}
+.acard .at{font-size:24px;letter-spacing:-.035em;line-height:1.15;margin:0 40px 6px 0;font-weight:700;color:var(--ink)}
+.acard .as{color:var(--mute);margin:0 0 20px;font-size:14.5px;line-height:1.5}
+.acard .as b{color:var(--ink);font-weight:600}
+.acard .soc{display:grid;gap:10px}
+.acard .sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;border-radius:12px;border:1.5px solid #E3E0D6;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.acard .sbtn:hover{background:#FBFAF4;border-color:#CFCBBE}
+.acard .sbtn.apple{background:var(--ink);border-color:var(--ink);color:#fff}
+.acard .sbtn.apple:hover{background:#262626}
+.acard .sbtn:disabled{opacity:.6;cursor:wait}
+.acard .sbtn:focus-visible,.acard .asub:focus-visible{outline:3px solid rgba(255,212,0,.7);outline-offset:2px}
+.acard .aor{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:12.5px;margin:18px 0 14px}
+.acard .aor:before,.acard .aor:after{content:"";flex:1;height:1px;background:var(--line)}
+.acard .af{margin:0}
+.acard .afl{display:block;margin:0 0 12px}
+.acard .afl label{display:block;font-size:13.5px;font-weight:550;color:var(--ink);margin:0 0 6px}
+.acard .flh{display:flex;align-items:baseline;justify-content:space-between}
+.acard .flh a{font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+.acard .flh a:hover{color:var(--ink)}
+.acard .afl input{display:block;width:100%;box-sizing:border-box;height:46px;margin:0;border:1.5px solid #E3E0D6;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:0;transition:border-color .15s,box-shadow .15s}
+.acard .afl input:focus{border-color:#E0B800;box-shadow:0 0 0 3px rgba(255,212,0,.28)}
+.acard .afl input::placeholder{color:#B5B1A6}
+.acard .afl .acode{letter-spacing:.35em;font-size:20px;text-align:center;font-weight:600}
+.acard .pw{position:relative}
+.acard .pw input{padding-right:64px}
+.acard .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mute);padding:6px 8px;border-radius:8px;cursor:pointer}
+.acard .eye:hover{background:#F3F1EA;color:var(--ink)}
+.acard .aerr{margin:2px 0 10px;padding:10px 12px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:13.5px;line-height:1.45}
+.acard .aerr.ok{background:#F0FDF4;color:#166534}
+.acard .asub{width:100%;height:48px;margin:4px 0 0;border-radius:12px;font-size:15.5px}
+.acard .aswitch{text-align:center;font-size:14px;color:var(--mute);margin:16px 0 0}
+.acard .aswitch a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.acard .alegal{text-align:center;font-size:12px;color:var(--soft);margin:10px 0 0;line-height:1.5}
+.acard .alegal a{color:inherit;text-decoration:underline}
+.acard .aback{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mute);padding:0;margin:0 0 14px;cursor:pointer}
+.acard .aback:hover{color:var(--ink)}
+.acard .amail{width:48px;height:48px;border-radius:14px;background:var(--lemon,#FFD400);display:grid;place-items:center;font-size:22px;margin:0 0 14px;color:var(--ink)}
+.acard .gfav{margin-bottom:12px}
+.acard .live-mini{margin:0 0 10px}
+.gate .acard,.overlay .acard{max-height:calc(100vh - 40px);overflow:auto}
+@media (max-width:480px){.acard{padding:26px 20px 20px}.acard .at{font-size:22px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/auth.js"></script>
@@ -1126,20 +1171,8 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   </div>
 </div>
 
-<div class="overlay" id="ovSignup" role="dialog" aria-modal="true" aria-labelledby="suT">
-  <form class="card" id="fSignup">
-    <button class="x" type="button" data-close aria-label="Close">✕</button>
-    <h3 id="suT">Create your account</h3>
-    <p class="m" id="suSub">Your first analysis is free. No credit card.</p>
-    <label>First name<input name="firstname" required autocomplete="given-name"></label>
-    <label>Email<input name="email" type="email" required autocomplete="email"></label>
-    <label>Password<input name="pwd" type="password" required minlength="6" autocomplete="new-password"></label>
-    <p class="err" id="suErr" role="alert" hidden></p>
-    <button class="btn primary lg" type="submit" id="suBtn">Create account</button>
-    <p class="small" id="suSwitch">Already have an account? <button type="button" id="toLogin">Log in</button></p>
-    <p class="small" id="suSwitch2" hidden>New here? <button type="button" id="toSignup">Create an account</button> · <button type="button" id="toReset">Forgot password?</button></p>
-    <p class="small legal">By continuing you agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy policy</a>.</p>
-  </form>
+<div class="overlay" id="ovSignup" role="dialog" aria-modal="true" aria-label="Log in or create an account">
+  <div class="card" id="suCard"></div>
 </div>
 
 <div class="overlay" id="ovApp" role="dialog" aria-modal="true" aria-labelledby="apT">
@@ -1294,15 +1327,110 @@ async function boot(){
 
 /* parcours : aperçu d'abord, compte ensuite */
 let pendingApp = "", lastApp = "";
-const open = id => { document.querySelectorAll(".overlay").forEach(o => o.classList.remove("on")); $(id).classList.add("on"); setTimeout(() => $(id).querySelector("label:not([hidden]) input")?.focus(), 50); };
+const open = id => { document.querySelectorAll(".overlay").forEach(o => o.classList.remove("on")); $(id).classList.add("on"); setTimeout(() => ([...$(id).querySelectorAll(".af input, label:not([hidden]) input")].find(i => !i.value))?.focus(), 50); };
 const closeAll = () => document.querySelectorAll(".overlay").forEach(o => o.classList.remove("on"));
-function signupMode(login){
-  $("suT").textContent = login ? "Welcome back" : "Create your account";
-  $("suSub").textContent = login ? "Log in to see your analyses." : (lastApp ? `See all of ${lastApp}'s results. Your first analysis is free.` : "Your first analysis is free. No credit card.");
-  $("suBtn").textContent = login ? "Log in" : "Create account";
-  $("suSwitch").hidden = login; $("suSwitch2").hidden = !login; $("suErr").hidden = true;
-  const fn = $("fSignup").firstname; fn.closest("label").hidden = login; fn.required = !login;
-  $("fSignup").pwd.autocomplete = login ? "current-password" : "new-password"; $("fSignup").dataset.mode = login ? "login" : "signup";
+/* carte de connexion commune : Google, Apple, email + mot de passe, mot de passe oublié */
+const IC_G = `<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+const IC_A = `<svg viewBox="0 0 384 512" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>`;
+let AUID = 0;
+function authUI(root, o){
+  const uid = "a" + (++AUID); let mode = o.mode === "login" ? "login" : "signup", keepEmail = "";
+  root.classList.add("acard");
+  const head = () => (o.close ? `<button class="ax" type="button" aria-label="Close">×</button>` : "");
+  const legal = `<p class="alegal">By continuing you agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy policy</a>.</p>`;
+  function draw(){
+    const login = mode === "login";
+    if(mode === "reset") return drawReset();
+    const T = (o.title || {})[mode] || (login ? "Welcome back" : "Create your account"), S = (o.sub || {})[mode] || "";
+    root.innerHTML = head() + (o.head || "") + `<h3 class="at" id="${uid}T">${T}</h3>${S ? `<p class="as">${S}</p>` : ""}
+      <div class="soc"><button type="button" class="sbtn" data-oa="google">${IC_G}<span>Continue with Google</span></button>
+      <button type="button" class="sbtn apple" data-oa="apple">${IC_A}<span>Continue with Apple</span></button></div>
+      <div class="aor"><span>or with email</span></div>
+      <form class="af" autocomplete="on">
+        ${login ? "" : `<div class="afl"><label for="${uid}fn">First name</label><input id="${uid}fn" name="fn" required autocomplete="given-name"></div>`}
+        <div class="afl"><label for="${uid}em">Email</label><input id="${uid}em" name="em" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="afl"><div class="flh"><label for="${uid}pw">Password</label>${login ? `<a href="#" data-reset>Forgot password?</a>` : ""}</div>
+          <div class="pw"><input id="${uid}pw" name="pw" type="password" required minlength="6" autocomplete="${login ? "current-password" : "new-password"}" placeholder="${login ? "" : "6 characters or more"}"><button type="button" class="eye" aria-label="Show password">Show</button></div></div>
+        <p class="aerr" role="alert" hidden></p>
+        <button class="btn primary lg asub" type="submit">${login ? "Log in" : (o.cta || "Create free account")}</button>
+      </form>
+      <p class="aswitch">${login ? `New to Lemonspy? <a href="#" data-sw>Create an account</a>` : `Already have an account? <a href="#" data-sw>Log in</a>`}</p>${legal}`;
+    const f = root.querySelector(".af"), say = msg => { const e = root.querySelector(".aerr"); e.textContent = msg || ""; e.hidden = !msg; e.classList.remove("ok"); };
+    if(keepEmail) f.em.value = keepEmail;
+    wire();
+    root.querySelector(".eye").onclick = e => { const i = f.pw, show = i.type === "password"; i.type = show ? "text" : "password"; e.target.textContent = show ? "Hide" : "Show"; e.target.setAttribute("aria-label", show ? "Hide password" : "Show password"); };
+    root.querySelector("[data-sw]").onclick = e => { e.preventDefault(); keepEmail = f.em.value.trim(); mode = login ? "signup" : "login"; draw(); focus(); };
+    const rs = root.querySelector("[data-reset]"); if(rs) rs.onclick = e => { e.preventDefault(); keepEmail = f.em.value.trim(); mode = "reset"; draw(); focus(); };
+    root.querySelectorAll("[data-oa]").forEach(b => b.onclick = async () => {
+      const prov = b.dataset.oa, Name = prov === "google" ? "Google" : "Apple", lab = b.querySelector("span"); say("");
+      if(o.testOAuth) return o.testOAuth(prov);
+      b.disabled = true; lab.textContent = "Opening " + Name + "…";
+      try{
+        const on = await LSAuth.enabled();
+        if(!on[prov]) throw new Error(Name + " sign-in isn't switched on yet. Use your email for now.");
+        if(o.beforeOAuth) o.beforeOAuth();
+        await LSAuth.oauth(prov);
+      }catch(err){ say(err.message); b.disabled = false; lab.textContent = "Continue with " + Name; }
+    });
+    f.onsubmit = async e => { e.preventDefault(); const btn = f.querySelector(".asub"), lab = btn.textContent;
+      say(""); btn.disabled = true; btn.textContent = login ? "Logging in…" : "Creating your account…";
+      try{ await o.submit(mode, { name: login ? "" : f.fn.value.trim(), email: f.em.value.trim(), pw: f.pw.value }); }
+      catch(err){ say(login && /wrong email or password/i.test(err.message) ? "Wrong email or password. Signed up with Google or Apple? Use that button above." : err.message); }
+      if(root.contains(btn)){ btn.disabled = false; btn.textContent = lab; } };
+  }
+  function drawReset(){
+    root.innerHTML = head() + `<button type="button" class="aback" data-back>← Back to log in</button>
+      <h3 class="at">Reset your password</h3><p class="as">Enter your email. We'll send you a link to choose a new password.</p>
+      <form class="af"><div class="afl"><label for="${uid}rem">Email</label><input id="${uid}rem" name="em" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+      <p class="aerr" role="alert" hidden></p><button class="btn primary lg asub" type="submit">Send reset link</button></form>`;
+    const f = root.querySelector(".af"); if(keepEmail) f.em.value = keepEmail; wire();
+    root.querySelector("[data-back]").onclick = () => { keepEmail = f.em.value.trim(); mode = "login"; draw(); focus(); };
+    f.onsubmit = async e => { e.preventDefault(); const btn = f.querySelector(".asub"), em = f.em.value.trim(), er = root.querySelector(".aerr");
+      btn.disabled = true; btn.textContent = "Sending…"; er.hidden = true;
+      try{ await LSAuth.reset(em); keepEmail = em;
+        root.innerHTML = head() + `<div class="amail" aria-hidden="true">✉</div><h3 class="at">Check your inbox</h3>
+          <p class="as">If an account exists for <b>${esc(em)}</b>, a link to set a new password is on its way. Check your spam folder too.</p>
+          <button class="btn primary lg asub" type="button" data-back>Back to log in</button>`;
+        wire(); root.querySelector("[data-back]").onclick = () => { mode = "login"; draw(); focus(); };
+      }catch(err){ er.textContent = err.message; er.hidden = false; btn.disabled = false; btn.textContent = "Send reset link"; } };
+  }
+  function wire(){ const x = root.querySelector(".ax"); if(x) x.onclick = o.close; }
+  function focus(){ setTimeout(() => { const i = root.querySelector(".af input:not([value])") || root.querySelector(".af input"); const empty = [...root.querySelectorAll(".af input")].find(x => !x.value); (empty || i)?.focus(); }, 40); }
+  draw();
+  return { focus, error(msg){ const e = root.querySelector(".aerr"); if(e){ e.textContent = msg; e.hidden = !msg; } }, set(m){ mode = m; draw(); } };
+}
+/* retour de Google / Apple : on reprend là où on en était (scan en cours, paiement, dashboard) */
+const afterSet = a => { try{ sessionStorage.setItem("ls_after", JSON.stringify(a)); }catch(e){} };
+(function oauthReturn(){
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  const errD = q.get("error_description") || h.get("error_description");
+  if(!q.has("oauth") && !errD) return;
+  let after = null; try{ after = JSON.parse(sessionStorage.getItem("ls_after")); sessionStorage.removeItem("ls_after"); }catch(e){}
+  setTimeout(async () => {
+    const u = await LSAuth.user().catch(() => null);
+    history.replaceState(null, "", location.pathname);
+    if(!u){ signupMode(true); open("ovSignup"); if(AU) AU.error(errD ? "Sign-in didn't go through: " + errD.replace(/\+/g, " ") : "Sign-in didn't go through. Try again or use your email."); return; }
+    await LSAuth.profile(true).catch(() => {});
+    if(after && after.scan) return resumeScan(after.scan);
+    if(after && after.buy) return LSAuth.checkout(after.buy);
+    location.href = after && after.app === "__onboard" ? "app/?from=onboard" : "app/";
+  }, 250);
+})();
+let AU = null;
+function signupMode(login, sub){
+  AU = authUI($("suCard"), { mode: login ? "login" : "signup", close: closeAll,
+    title:{ login:"Welcome back", signup: pendingBuy ? "Create your account" : "Start for free" },
+    sub:{ login:"Log in to see your scans and saved posts.", signup: sub || (lastApp ? `See all of ${esc(lastApp)}'s results. Your first scan is free.` : "Your first scan is free. No credit card.") },
+    cta: pendingBuy ? "Continue to payment" : "Create free account",
+    beforeOAuth: () => afterSet({ buy:pendingBuy, app:pendingApp }),
+    submit: async (mode, v) => {
+      if(mode === "login"){ await LSAuth.signIn(v.email, v.pw); afterAuth(); return; }
+      const r = await LSAuth.signUp(v.name, v.email, v.pw);
+      fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email:v.email, first_name:v.name, source: pendingBuy ? "signup-" + pendingBuy : "signup" }) }).catch(() => {});
+      if(r.session) return afterAuth();
+      $("suCard").innerHTML = `<button class="ax" type="button" aria-label="Close">×</button><div class="amail" aria-hidden="true">✉</div><h3 class="at">Confirm your email</h3><p class="as">We sent a link to <b>${esc(v.email)}</b>. Click it, then come back and log in.</p><button class="btn primary lg asub" type="button" id="suBack">Log in</button>`;
+      $("suCard").querySelector(".ax").onclick = closeAll; $("suBack").onclick = () => signupMode(true);
+    } });
 }
 const known = app => (DATA.apps||[]).find(a => String(a).toLowerCase() === String(app).toLowerCase());
 const toDash = () => { location.href = "app/?app=" + encodeURIComponent(known(lastApp) || "Lovable"); };
@@ -1314,7 +1442,7 @@ let pendingBuy = "";
 function toApp(){ const u = user(); $("apHello").textContent = (u && u.name ? u.name + ", L" : "L") + "emonspy will look for everything published about it."; $("fApp").app.value = ""; open("ovApp"); }
 function startAnalyze(app){ app = (app||"").trim(); if(!app) { document.querySelector(".hero [name=app]").focus(); return; } runScan(app); }
 document.querySelectorAll("[data-start]").forEach(b => b.onclick = async () => { lastApp = ""; pendingApp = "__dash"; if(await LSAuth.user()) { location.href = "app/"; return; } signupMode(false); open("ovSignup"); });
-document.querySelectorAll("[data-buy]").forEach(b => b.onclick = async () => { pendingBuy = b.dataset.buy + (window.LSBill === "y" ? "_y" : ""); if(await LSAuth.user()) { afterAuth(); return; } signupMode(false); $("suSub").textContent = "Create your account, then pay securely with Stripe."; open("ovSignup"); });
+document.querySelectorAll("[data-buy]").forEach(b => b.onclick = async () => { pendingBuy = b.dataset.buy + (window.LSBill === "y" ? "_y" : ""); if(await LSAuth.user()) { afterAuth(); return; } signupMode(false, "Create your account, then pay securely with Stripe."); open("ovSignup"); });
 document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => startAnalyze(b.dataset.try));
 document.querySelectorAll("[data-search]").forEach(f => f.onsubmit = e => { e.preventDefault(); startAnalyze(f.app.value); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);
@@ -1324,20 +1452,6 @@ $("navLogin").onclick = async () => { if(await LSAuth.user()) { location.href = 
 if(/[?&]login\b/.test(location.search)) setTimeout(() => { pendingApp = "__dash"; signupMode(true); open("ovSignup"); }, 300);
 // nouvelle recherche lancée depuis le dashboard : app/ → ?scan=site.com (recherche réelle, hors mode test)
 { const sc = new URLSearchParams(location.search).get("scan"); if(sc){ try{ sessionStorage.removeItem("ls_test"); }catch(e){} history.replaceState(null, "", location.pathname); setTimeout(() => runScan(sc), 500); } }
-$("toLogin").onclick = () => { signupMode(true); };
-$("toSignup").onclick = () => { signupMode(false); };
-$("toReset").onclick = async () => { const em = $("fSignup").email.value.trim(); if(!em){ suErr("Type your email above first."); return; }
-  try{ await LSAuth.reset(em); suErr("Check your inbox: we sent you a link to set a new password.", true); }catch(err){ suErr(err.message); } };
-function suErr(t, ok){ const e = $("suErr"); e.textContent = t; e.hidden = !t; e.style.color = ok ? "#166534" : ""; }
-$("fSignup").onsubmit = async e => { e.preventDefault(); const f = e.target, btn = $("suBtn"), login = f.dataset.mode === "login"; suErr("");
-  btn.disabled = true; const label = btn.textContent; btn.textContent = login ? "Logging in…" : "Creating your account…";
-  try{
-    if(login){ await LSAuth.signIn(f.email.value.trim(), f.pwd.value); afterAuth(); return; }
-    const r = await LSAuth.signUp(f.firstname.value.trim(), f.email.value.trim(), f.pwd.value);
-    fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ email:f.email.value.trim(), first_name:f.firstname.value.trim(), source: pendingBuy ? "signup-" + pendingBuy : "signup" }) }).catch(() => {});
-    if(r.session) afterAuth(); else suErr("Almost there: confirm your email (check your inbox), then log in.", true);
-  }catch(err){ suErr(err.message); }
-  btn.disabled = false; btn.textContent = label; };
 $("fApp").onsubmit = e => { e.preventDefault(); closeAll(); runScan(e.target.app.value.trim()); };
 /* session réelle : la copie locale suit Supabase (un ancien compte local sans session est oublié) */
 (async () => { const u = await LSAuth.user(), loc = user();
@@ -1529,50 +1643,51 @@ const toResults = () => { location.href = "app/?from=onboard"; };
 /* popup : créer son compte pour continuer gratuitement */
 function gate(mode){
   if(TEST && user() && user().test) return;
-  const pre = !OBR, cs = pre ? [] : OBR.competitors, n = cs.length, pn = !pre && OBR.product.name ? OBR.product.name.charAt(0).toUpperCase() + OBR.product.name.slice(1) : "", login = mode === "login";
-  $("gCard").innerHTML = `<div class="gfav">${cs.slice(0,5).map(c => `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`).join("")}${n > 5 ? `<em>+${n - 5}</em>` : ""}</div>
-    <p class="live-mini">${pre ? `Scanning ${esc(lastApp)}…` : TEST ? (OBR.done ? "Your scan is done" : "Still scanning in the background") : "Your competitors are ready"}</p>
-    <h3 id="gT">${login ? "Welcome back." : pre ? "Your scan has started." : `We found ${n} apps chasing ${OBR.product.domain && pn ? esc(pn) + "'s" : "your"} customers.`}</h3>
-    <p>${login ? (pre ? "Log in and we'll finish your scan right away." : "Log in to scan the posts sending them users.") : pre ? "Create your free account to get your competitors and the posts bringing them users. One free scan per person, no credit card." : "Create your free account to scan the posts sending them users. One free scan per person."}</p>
-    <form id="gForm" autocomplete="on">${login ? "" : `<label>First name<input name="fn" required autocomplete="given-name"></label>`}
-    <label>Work email<input name="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-    <label>Password<input name="pw" type="password" required minlength="6" autocomplete="${login ? "current-password" : "new-password"}" placeholder="${login ? "" : "At least 6 characters"}"></label>
-    <p class="err" id="gErr" role="alert" hidden></p>
-    <button class="btn primary lg" type="submit">${login ? "Log in" : "Continue for free"}</button></form>
-    <p class="fine">${login ? `<a href="#" id="gReset">Forgot your password?</a> · No account? <a href="#" id="gSw">Create one</a>` : `Already have an account? <a href="#" id="gSw">Log in</a>`}<br>Free plan, no credit card. By continuing you agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy policy</a>.</p>`;
-  $("gate").classList.add("on"); setTimeout(() => (login ? $("gForm").em : $("gForm").fn).focus(), 60);
-  $("gSw").onclick = e => { e.preventDefault(); const em = $("gForm").em.value; gate(login ? "" : "login"); if(em) $("gForm").em.value = em; };
-  if($("gReset")) $("gReset").onclick = async e => { e.preventDefault(); const em = $("gForm").em.value.trim(), er = $("gErr");
-    if(!em){ er.textContent = "Type your email above first."; er.style.color = ""; er.hidden = false; return; }
-    try{ await LSAuth.reset(em); er.textContent = "Check your inbox: we sent you a link to set a new password. Then come back and log in."; er.style.color = "#166534"; }
-    catch(err){ er.textContent = err.message; er.style.color = ""; } er.hidden = false; };
-  if(!$("gX")) $("gCard").insertAdjacentHTML("afterbegin", `<button class="gx" type="button" id="gX" aria-label="Cancel the scan">×</button>`);
-  $("gX").onclick = () => closeOb();
-  $("gForm").onsubmit = async e => { e.preventDefault(); const f = e.target, name = login ? "" : f.fn.value.trim(), email = f.em.value.trim(), pw = f.pw.value, btn = f.querySelector("button"), er = $("gErr");
-    er.hidden = true; btn.disabled = true; btn.textContent = login ? "Logging in…" : "Creating your account…";
-    try{
-      if(TEST){ localStorage.setItem("radar_user", JSON.stringify({ name: name || "Test", email, plan:"free", test:true })); return joined(name); }
-      if(login){
-        try{ await LSAuth.signIn(email, pw); }
-        catch(err){ if(/confirm your email/i.test(err.message)){ await LSAuth.resendCode(email).catch(() => {}); return codeStep(email, pw, OB); } throw err; }
-        return joined(name);
+  const pre = !OBR, cs = pre ? [] : OBR.competitors, n = cs.length, pn = !pre && OBR.product.name ? OBR.product.name.charAt(0).toUpperCase() + OBR.product.name.slice(1) : "";
+  const headHTML = `${n ? `<div class="gfav">${cs.slice(0,5).map(c => `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`).join("")}${n > 5 ? `<em>+${n - 5}</em>` : ""}</div>` : ""}
+    <p class="live-mini">${pre ? `Scanning ${esc(lastApp)}…` : TEST ? (OBR.done ? "Your scan is done" : "Still scanning in the background") : "Your competitors are ready"}</p>`;
+  AU = authUI($("gCard"), { mode, head: headHTML, close: closeOb, cta:"Continue for free",
+    title:{ signup: pre ? "Your scan has started" : `We found ${n} apps chasing ${OBR.product.domain && pn ? esc(pn) + "'s" : "your"} customers`, login:"Welcome back" },
+    sub:{ signup: pre ? "Create your free account to see your competitors and the posts bringing them users. One free scan per person, no credit card." : "Create your free account to scan the posts sending them users. One free scan per person.",
+          login: pre ? "Log in and we'll finish your scan right away." : "Log in to scan the posts sending them users." },
+    testOAuth: TEST ? (prov => { localStorage.setItem("radar_user", JSON.stringify({ name:"Test", email:"test@" + prov + ".com", plan:"free", test:true })); joined("Test"); }) : null,
+    beforeOAuth: () => afterSet({ scan:{ input: PENDING ? PENDING.input : (OBR && OBR.input) || lastApp, url: PENDING ? PENDING.url : false, obr: OBR || null } }),
+    submit: async (m, v) => {
+      if(TEST){ localStorage.setItem("radar_user", JSON.stringify({ name: v.name || "Test", email:v.email, plan:"free", test:true })); return joined(v.name); }
+      if(m === "login"){
+        try{ await LSAuth.signIn(v.email, v.pw); }
+        catch(err){ if(/confirm your email/i.test(err.message)){ await LSAuth.resendCode(v.email).catch(() => {}); return codeStep(v.email, v.pw, OB); } throw err; }
+        return joined();
       }
-      const r = await LSAuth.signUp(name, email, pw);
-      fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(OBR ? { email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" } : { email, first_name:name, input:(PENDING && PENDING.input) || "", source:"onboarding" }) }).catch(() => {});
-      if(r.session) return joined(name);
-      codeStep(email, pw, OB);
-    }catch(err){ er.textContent = login && /wrong email or password/i.test(err.message) ? "Wrong email or password. No account with this email yet? Click “Create one” below, or reset your password." : err.message; er.style.color = ""; er.hidden = false; btn.disabled = false; btn.textContent = login ? "Log in" : "Continue for free"; } };
+      const r = await LSAuth.signUp(v.name, v.email, v.pw);
+      fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(OBR ? { email:v.email, first_name:v.name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" } : { email:v.email, first_name:v.name, input:(PENDING && PENDING.input) || "", source:"onboarding" }) }).catch(() => {});
+      if(r.session) return joined(v.name);
+      codeStep(v.email, v.pw, OB);
+    } });
+  $("gate").classList.add("on"); AU.focus();
+}
+/* retour de Google / Apple pendant un scan */
+function resumeScan(sc){
+  if(!sc.obr) return runScan(sc.input);
+  closeAll(); lock(true); OB++; OBR = sc.obr; L.posts = 0; L.cr = 0;
+  const dom = (OBR.product && OBR.product.domain) || ""; lastApp = dom || "your product";
+  $("ob").classList.add("on"); $("ob").scrollTop = 0; $("obEnd").innerHTML = ""; mascot(true);
+  steps([dom ? `Reading ${esc(dom)}` : "Reading your description", "Understanding who you sell to", "Finding your competitors", "Spying on the closest ones", "Collecting the posts that bring them users"]);
+  [0,1,2].forEach(i => stepAt(i, "ok"));
+  OBR.competitors.forEach(c => chip(2, `<span><img src="${favi(c.domain)}" alt="" onerror="this.remove()"></span>`)); count(2, OBR.competitors.length);
+  $("gate").classList.add("on"); joined();
 }
 /* vérification de l'email : code à 6 chiffres dans la popup (repli : lien de confirmation puis "J'ai confirmé") */
 function codeStep(email, pw, id){
-  $("gCard").innerHTML = `<h3 id="gT">Check your inbox.</h3>
-    <p>We sent a code to <b>${esc(email)}</b>. Enter it to start your free scan.</p>
-    <form id="cForm" autocomplete="off"><label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="10" placeholder="123456" style="letter-spacing:.3em;font-size:20px;text-align:center"></label>
-    <p class="err" id="gErr" role="alert" hidden></p>
-    <button class="btn primary lg" type="submit">Verify and scan</button></form>
-    <p class="fine"><a href="#" id="cRe">Send a new code</a>${pw ? ` · <a href="#" id="cLink">I clicked the link in the email</a>` : ""} · <a href="#" id="cBack">Use another email</a><br>Check your spam folder if you don't see it.</p>`;
+  $("gCard").innerHTML = `<button class="ax" type="button" aria-label="Cancel the scan">×</button><div class="amail" aria-hidden="true">✉</div><h3 class="at" id="gT">Check your inbox</h3>
+    <p class="as">We sent a 6-digit code to <b>${esc(email)}</b>. Enter it to start your free scan.</p>
+    <form id="cForm" class="af" autocomplete="off"><div class="afl"><label for="cCode">Code</label><input id="cCode" name="code" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="10" placeholder="123456" class="acode"></div>
+    <p class="aerr" id="gErr" role="alert" hidden></p>
+    <button class="btn primary lg asub" type="submit">Verify and scan</button></form>
+    <p class="aswitch"><a href="#" id="cRe">Send a new code</a>${pw ? ` · <a href="#" id="cLink">I clicked the link instead</a>` : ""} · <a href="#" id="cBack">Use another email</a></p><p class="alegal">Not there? Check your spam folder.</p>`;
+  $("gCard").querySelector(".ax").onclick = closeOb;
   $("gate").classList.add("on"); setTimeout(() => $("cForm").code.focus(), 60);
-  const say = (t, ok) => { const e = $("gErr"); e.textContent = t; e.style.color = ok ? "#166534" : ""; e.hidden = !t; };
+  const say = (t, ok) => { const e = $("gErr"); e.textContent = t; e.classList.toggle("ok", !!ok); e.hidden = !t; };
   $("cForm").onsubmit = async e => { e.preventDefault(); const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Checking…"; say("");
     try{ await LSAuth.verifyCode(email, e.target.code.value); joined(); }
     catch(err){ say(err.message); btn.disabled = false; btn.textContent = "Verify and scan"; } };

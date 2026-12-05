@@ -730,6 +730,13 @@ body{background:#F6F4EC}
 .nsc .field{flex:1;font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px}
 .nsc .field:focus{outline:none;border-color:#0A0A0A;box-shadow:0 0 0 3px #FFE97A}
 .nsl{margin:0;padding-left:18px;color:var(--mute);font-size:13.5px;display:grid;gap:4px}
+.npwc{max-width:400px}.npwc h3{margin:0 0 6px}.npws{color:var(--mute,#6F6C63);font-size:14px;margin:0 0 16px}
+.npwc label{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.npwr{position:relative}.npwr input{width:100%;box-sizing:border-box;height:46px;border:1.5px solid #E3E0D6;border-radius:12px;padding:0 64px 0 14px;font:inherit;font-size:15px;outline:0}
+.npwr input:focus{border-color:#E0B800;box-shadow:0 0 0 3px rgba(255,212,0,.28)}
+.npwr button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#6F6C63;padding:6px 8px;cursor:pointer}
+.npwe{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:13.5px}
+.npwc .btn{width:100%;margin-top:14px;height:46px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -2005,10 +2012,15 @@ async function boot(){
     toast("Your payment is being confirmed. Refresh in a minute.", 6000); }
 }
 function newPassword(){
-  document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="npw"><div class="upgc"><h3>Set a new password</h3>
-    <form id="npwF"><label>New password<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label><button class="btn dark" type="submit">Save password</button></form></div></div>`);
-  $("npwF").onsubmit = async e => { e.preventDefault(); const { error } = await LSAuth.sb.auth.updateUser({ password:e.target.pw.value });
-    if(error){ toast(error.message, 5000); return; } $("npw").remove(); history.replaceState(null, "", location.pathname); toast("Password updated"); };
+  document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="npw"><div class="upgc npwc"><h3>Choose a new password</h3><p class="npws">Use 6 characters or more. You'll stay logged in on this device.</p>
+    <form id="npwF"><label for="npwI">New password</label><div class="npwr"><input id="npwI" name="pw" type="password" minlength="6" required autocomplete="new-password" placeholder="6 characters or more"><button type="button" id="npwEye">Show</button></div>
+    <p class="npwe" id="npwE" role="alert" hidden></p><button class="btn dark" type="submit">Save password</button></form></div></div>`);
+  setTimeout(() => $("npwI").focus(), 60);
+  $("npwEye").onclick = e => { const i = $("npwI"), sh = i.type === "password"; i.type = sh ? "text" : "password"; e.target.textContent = sh ? "Hide" : "Show"; };
+  $("npwF").onsubmit = async e => { e.preventDefault(); const btn = e.target.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
+    const { error } = await LSAuth.sb.auth.updateUser({ password:e.target.pw.value });
+    if(error){ $("npwE").textContent = /different from the old/i.test(error.message) ? "Pick a password different from your old one." : /session|auth/i.test(error.message) ? "This reset link has expired. Ask for a new one from the login screen." : error.message; $("npwE").hidden = false; btn.disabled = false; btn.textContent = "Save password"; return; }
+    $("npw").remove(); history.replaceState(null, "", location.pathname); toast("Password updated"); };
 }
 if(PROD) boot(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>

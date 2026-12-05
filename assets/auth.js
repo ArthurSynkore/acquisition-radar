@@ -21,6 +21,8 @@
     if(/email.*not.*confirmed/i.test(m)) return "Confirm your email first: check your inbox.";
     if(/rate limit|too many|security purposes/i.test(m)) return "Too many attempts. Wait a minute and try again.";
     if(/token.*(expired|invalid)|otp/i.test(m)) return "This code is wrong or expired. Ask for a new one.";
+    if(/provider is not enabled|unsupported provider/i.test(m)) return "This sign-in option isn't switched on yet. Use your email for now.";
+    if(/access_denied|cancel/i.test(m)) return "Sign-in was cancelled. Try again or use your email.";
     return m || "Something went wrong. Try again.";
   };
   let profileCache = null;
@@ -32,7 +34,10 @@
       if(profileCache && !force) return profileCache;
       const u = await Auth.user(); if(!u) return null;
       const { data } = await sb.from("profiles").select("*").eq("id", u.id).maybeSingle();
-      profileCache = data || { id:u.id, email:u.email, name:(u.user_metadata||{}).name || "", plan:"free", is_dev:false };
+      const meta = u.user_metadata || {}, metaName = String(meta.name || meta.full_name || meta.given_name || "").trim().split(/\s+/)[0] || "";
+      profileCache = data || { id:u.id, email:u.email, name:metaName, plan:"free", is_dev:false };
+      // compte Google / Apple : le prénom vient du fournisseur
+      if(data && !data.name && metaName){ profileCache = Object.assign({}, data, { name:metaName }); sb.from("profiles").update({ name:metaName }).eq("id", u.id).then(() => {}, () => {}); }
       Auth.mirror(profileCache); return profileCache;
     },
     // garde la copie locale (radar_user) que l'interface lit déjà
@@ -48,6 +53,18 @@
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if(error) throw new Error(nice(error.message));
       await Auth.profile(true); return true;
+    },
+    // Google / Apple (OAuth : connexion déléguée au fournisseur). Les options actives sont lues dans les réglages Supabase.
+    providers:null,
+    async enabled(){
+      if(Auth.providers) return Auth.providers;
+      try{ const r = await fetch(SB_URL + "/auth/v1/settings", { headers:{ apikey:SB_KEY } }); Auth.providers = (await r.json()).external || {}; }
+      catch(e){ Auth.providers = {}; }
+      return Auth.providers;
+    },
+    async oauth(provider, back){
+      const { error } = await sb.auth.signInWithOAuth({ provider, options:{ redirectTo: back || (location.origin + "/?oauth=1"), queryParams: provider === "google" ? { prompt:"select_account" } : undefined } });
+      if(error) throw new Error(nice(error.message)); return true;
     },
     async reset(email){
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app/?reset=1" });
