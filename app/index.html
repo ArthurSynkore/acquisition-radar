@@ -1178,7 +1178,8 @@ function initPlayer(r, again){
     api = { play:()=>v.play().catch(()=>{}), pause:()=>v.pause(), seek:s=>{ v.currentTime = s; }, mute:()=>{ v.muted = true; }, unmute:()=>{ v.muted = false; }, vol:x=>{ v.volume = x/100; if(x>0) v.muted = false; } };
     v.ontimeupdate = () => { st.t = v.currentTime; st.d = v.duration || 0; ui(); };
     v.onplay = () => { st.playing = true; ui(); }; v.onpause = () => { st.playing = false; ui(); };
-    v.onerror = () => { if(again || !(r.platform==="instagram" || r.platform==="meta_ads")) return; delete MED[r.url]; MED.__skip = r.url;
+    v.onerror = () => { if(r.platform==="x"){ if($("pl") && PL.cur === r.id) $("pl").innerHTML = embed(r); return; } // X : repli sur le tweet intégré
+      if(again || !(r.platform==="instagram" || r.platform==="meta_ads")) return; delete MED[r.url]; MED.__skip = r.url;
       const th = thumbFor(r); $("pl").innerHTML = `<div class="vbox still" id="mwait">${th?`<img src="${esc(th)}" alt="">`:""}<span class="mload"><span class="sp"></span>Loading the video</span></div>`; refreshMedia(r); };
     v.play().catch(() => { v.muted = true; st.muted = true; v.play().catch(()=>{}); ui(); });
   } else if($("ttp")){
