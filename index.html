@@ -601,7 +601,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 
 /* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
 .ls-how{padding:120px 0 0}
-.hw-track{position:relative;height:520vh}
+.hw-track{position:relative;height:520vh;margin-left:auto;margin-right:auto}
 .hw-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
 .hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
 .hw-vis{position:relative}
@@ -610,9 +610,9 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-s.past{transform:translateY(-16px)}
 
 /* rail : la ligne et les points montent, l'ancre reste fixe */
-.hw-rail{position:relative;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
-.hw-rail-in{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform}
-.hw-line,.hw-fill{position:absolute;left:50%;top:var(--a);width:2px;margin-left:-1px;background:var(--line);height:calc(var(--d) * 3)}
+.hw-railwrap{position:absolute!important;left:0;right:0;top:0;height:100%!important;pointer-events:none;z-index:0}
+.hw-rail{position:relative}
+.hw-line,.hw-fill{position:absolute;left:50%;top:var(--a);width:2px;margin-left:-1px;background:var(--line);height:var(--len)}
 .hw-fill{width:4px;margin-left:-2px;background:var(--ink);border-radius:2px;height:0}
 .hw-dot{position:absolute;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .35s,border-color .35s,transform .35s}
 .hw-dot.on{background:var(--lemon);border-color:var(--ink)}
@@ -936,6 +936,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
   </div>
   <div class="hw-track" id="howTrack">
+    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><i class="hw-fill" id="hwFill"></i><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div><div></div></div>
     <div class="hw-stage">
       <div class="wrap ls-w hw-grid">
         <div class="hw-vis" aria-hidden="true">
@@ -1025,7 +1026,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
           </div>
 
         </div>
-        <div class="hw-rail" aria-hidden="true"><div class="hw-rail-in" id="hwRail"><i class="hw-line"></i><i class="hw-fill" id="hwFill"></i><span class="hw-dot on"></span><span class="hw-dot"></span><span class="hw-dot"></span><span class="hw-dot"></span></div></div>
+        <div></div>
         <div class="hw-txt">
           <div class="hw-t on"><span class="ls-k">01</span><h3>It understands your product</h3><p>Paste your link. Lemonspy reads your site and gets what you sell, how you position it and who it's for.</p></div>
           <div class="hw-t"><span class="ls-k">02</span><h3>It finds everyone selling the same value</h3><p>Your known competitors, and every product that promises your customers the same result. Even the small ones nobody talks about.</p></div>
@@ -1642,13 +1643,19 @@ $("resClose").onclick = closeRes;
   const dots = track ? [...track.querySelectorAll(".hw-dot")] : [];
   const mobile = () => innerWidth <= 860;
   const smooth = x => x * x * (3 - 2 * x);
-  let D = 150, A = 200, cur = -1;
+  let D = 300, A = 200, Y0 = 200, cur = -1;
   function placeDots(){
     if(!track) return;
-    const box = track.querySelector(".hw-grid"), H = box.getBoundingClientRect().height;
-    A = Math.round(H * .36); D = Math.round(H * .3);
-    box.style.setProperty("--a", A + "px"); box.style.setProperty("--d", D + "px");
-    dots.forEach((d, i) => d.style.top = (A + i * D) + "px");
+    const box = track.querySelector(".hw-stage .hw-grid"), stage = track.querySelector(".hw-stage");
+    const H = box.getBoundingClientRect().height;
+    A = Math.round(H * .36); box.style.setProperty("--a", A + "px");
+    // position de l'ancre dans la scène épinglée (scène collée en haut de l'écran)
+    const G = box.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+    const dist = track.offsetHeight - innerHeight, seg = dist / scenes.length;
+    Y0 = G + A; D = seg;
+    const rw = track.querySelector(".hw-railwrap");
+    rw.style.setProperty("--a", Y0 + "px"); rw.style.setProperty("--len", (track.offsetHeight - Y0 + 40) + "px");
+    dots.forEach((d, i) => d.style.top = (Y0 + i * D) + "px");
   }
   const on = (el, c, v) => el && el.classList.toggle(c, v);
   const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
@@ -1664,19 +1671,17 @@ $("resClose").onclick = closeRes;
     const p = clamp(-r.top / (dist || 1), 0, 1);
     const seg = 1 / scenes.length, i = Math.min(scenes.length - 1, Math.floor(p / seg));
     const t = clamp((p - i * seg) / seg, 0, 1);
-    // le rail bouge pendant la fin de chaque étape (35 % final), il reste fixe sinon
-    const mv = i < scenes.length - 1 ? smooth(clamp((t - .65) / .35, 0, 1)) : 0;
-    const off = (i + mv) * D;
-    if(rail) rail.style.transform = "translateY(" + (-off) + "px)";
+    // la barre défile avec la page ; elle se remplit jusqu'à l'ancre (hauteur du texte)
+    const off = clamp(-r.top, 0, track.offsetHeight);
     if(hwFill) hwFill.style.height = off + "px";
-    const a = Math.min(scenes.length - 1, Math.floor(off / D + .08));
+    const a = Math.min(scenes.length - 1, Math.floor(off / D + .02));
     dots.forEach((d, k) => { d.classList.toggle("on", k <= a); d.classList.toggle("cur", k === a); });
     if(a !== cur){ cur = a;
       texts.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
       scenes.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
     }
     // progression de l'étape affichée (0 → 1 sur les 65 % où le rail est immobile)
-    const u = a === i ? clamp(t / .62, 0, 1) : (a > i ? 0 : 1);
+    const u = a === i ? clamp(t / .8, 0, 1) : (a > i ? 0 : 1);
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
       stagger(S2k, u, .04, .3);
