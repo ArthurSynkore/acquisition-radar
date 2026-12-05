@@ -542,25 +542,177 @@ dialog.wide{width:min(1180px,96vw)}
 .soonb em{font-style:normal;font-size:11px;font-weight:700;background:#FFD400;border-radius:999px;padding:1px 8px;margin-left:4px}
 .galmute{position:absolute;right:12px;top:12px;z-index:4;border:0;border-radius:999px;padding:6px 12px;background:rgba(10,10,8,.6);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
 .galn{position:absolute;left:12px;top:12px;z-index:4;border-radius:999px;padding:4px 10px;background:rgba(10,10,8,.6);color:#fff;font-weight:600;font-size:12px}
+
+/* ---------- dashboard : coquille, barre latérale jaune, pages ---------- */
+body{background:#F6F4EC}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.sb *,.sb{box-sizing:border-box}
+.sb{position:sticky;top:0;height:100vh;overflow:auto;background:#FFD400;color:#0A0A0A;padding:14px 12px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid rgba(10,10,10,.1);scrollbar-width:thin}
+.sb button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+.sb :focus-visible{outline:2px solid #0A0A0A;outline-offset:2px}
+.sbacct{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.55);margin-bottom:12px}
+.sbacct:hover{background:rgba(255,255,255,.85)}
+.sbacct .av{width:34px;height:34px;border-radius:10px;font-size:15px}
+.sbacct .who{display:grid;line-height:1.25;min-width:0;flex:1}
+.sbacct .who b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbacct .who small{font-size:12.5px;color:rgba(10,10,10,.62);font-weight:600}
+.sbnav{display:grid;gap:2px}
+.nv{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:10px;font-size:14.5px;font-weight:600;width:100%}
+.nv span{flex:1}
+.nv em{font-style:normal;font-size:12.5px;font-weight:700;opacity:.62}
+.nv:hover{background:rgba(10,10,10,.07)}
+.nv.on{background:#0A0A0A;color:#FFD400}
+.nv.on em{opacity:.85}
+.nv.soon{color:rgba(10,10,10,.78)}
+.nv.soon i{font-style:normal;font-size:11px;font-weight:700;background:rgba(10,10,10,.1);border-radius:6px;padding:1px 7px}
+.sbh{display:flex;align-items:center;justify-content:space-between;margin:20px 10px 6px;font-size:12.5px;font-weight:700;color:rgba(10,10,10,.58)}
+.sbadd{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.sbadd:hover{background:rgba(10,10,10,.08)}
+.sbsearch{display:grid;grid-template-columns:minmax(0,1fr)}
+.ss{border-radius:14px;margin-bottom:4px;min-width:0}
+.ss.cur{background:rgba(255,255,255,.5);padding-bottom:6px}
+.ssb2{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px}
+.ssb2:hover{background:rgba(10,10,10,.06)}
+.ssb2 img,.sc2 img{width:20px;height:20px;border-radius:6px;background:#fff;flex:none}
+.ssb2 span{display:grid;line-height:1.25;min-width:0}
+.ssb2 b{font-size:14px}
+.ssb2 small{font-size:12px;color:rgba(10,10,10,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sscomp{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;padding:0 6px}
+.sbsub{font-size:11.5px;font-weight:700;color:rgba(10,10,10,.5);margin:8px 8px 3px}
+.sc2{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border-radius:9px;font-size:13.5px;font-weight:600}
+.sc2 span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc2 em{font-style:normal;font-size:12px;font-weight:700;opacity:.6}
+.sc2 .ic{flex:none;width:20px;text-align:center}
+.sc2:hover{background:rgba(10,10,10,.07)}
+.sc2.on{background:#0A0A0A;color:#FFD400}
+.sc2.mk{margin-bottom:2px}
+.sbempty{font-size:13px;margin:4px 10px;color:rgba(10,10,10,.6)}
+.sbfoot{margin-top:auto;padding-top:18px;display:grid;gap:12px}
+.sbup{background:#0A0A0A;color:#fff;border-radius:16px;padding:14px}
+.sbup b{color:#FFD400}
+.sbup p{font-size:13px;margin:4px 0 10px;color:rgba(255,255,255,.75)}
+.sbup .btn{background:#FFD400;color:#0A0A0A;border-color:#FFD400}
+.sblegal{display:flex;gap:12px;padding:0 10px;font-size:12px}.sblegal a{color:rgba(10,10,10,.6);text-decoration:none}.sblegal a:hover{color:#0A0A0A;text-decoration:underline}
+.sblogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#0A0A0A;text-decoration:none;padding:4px 10px}
+.mainv{padding:26px 40px 90px;min-width:0}
+.mtop{display:none}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);margin-bottom:10px}
+.crumb img{width:18px;height:18px;border-radius:5px}
+.crumb i{font-style:normal;color:var(--soft)}
+.crumb b{color:var(--ink)}
+.chipx{border:1px solid var(--line);background:#fff;border-radius:999px;width:22px;height:22px;font-size:11px;cursor:pointer;color:var(--mute)}
+.ptop{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.ptop h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;margin:0 0 6px}
+.ptop .lead{margin:0}
+.ptop .lead b{color:var(--ink)}
+.eyebrow2{font-size:13.5px;color:var(--mute);margin:0 0 6px;font-weight:600}
+.ptools{display:flex;align-items:center;gap:10px}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.frow .fmts{margin:0}
+.fwrap{position:relative}
+.fbtn{position:relative;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.fbtn:hover,.fbtn.on{border-color:#0A0A0A}
+.fbtn.on{background:#FFD400}
+.fbtn .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#0A0A0A;color:#FFD400;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.fpop{position:absolute;right:0;top:50px;z-index:50;width:min(680px,88vw);display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(10,10,8,.35);padding:18px}
+.fsec h5{font-size:12.5px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.fo{display:flex;align-items:flex-start;gap:8px;font-size:14px;padding:4px 0;cursor:pointer;line-height:1.35}
+.fo input{accent-color:#0A0A0A;margin-top:2px}
+.kps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:6px 0 26px}
+.kp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px}
+.kp:hover{border-color:#0A0A0A}
+.kp b{font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.kp span{font-size:13.5px;color:var(--mute);font-weight:600}
+.kp:first-child{background:#FFD400;border-color:#FFD400}
+.kp:first-child span{color:rgba(10,10,10,.7)}
+.ovs{margin-bottom:26px}
+.ovh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ovh h2{font-size:19px;margin:0;letter-spacing:-.01em}
+.link2{border:0;background:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#FFD400;text-decoration-thickness:3px;text-underline-offset:3px}
+.feed.ov4{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
+.ov2c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.crank,.apps2{display:grid;gap:2px}
+.cr{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1fr) 56px;align-items:center;gap:10px;border:0;background:none;font:inherit;color:inherit;padding:8px 6px;border-radius:10px;cursor:pointer;text-align:left}
+.cr:hover{background:#FFFBE6}
+.cr img{width:22px;height:22px;border-radius:6px}
+.cr .nm,.ap .nm{display:grid;line-height:1.25;font-weight:650;font-size:14px;min-width:0}
+.cr .nm small,.ap .nm small{font-weight:500;color:var(--mute);font-size:12.5px}
+.cr .bar{height:8px;border-radius:4px;background:#F1EEE4;overflow:hidden}
+.cr .bar i{display:block;height:100%;background:#FFD400;border-radius:4px}
+.cr b,.ap b{text-align:right;font-size:14px}
+.ap{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:7px 6px}
+.lockp p{color:var(--mute);margin:0 0 10px;font-size:14px}
+.mini{font-size:14.5px;margin:18px 0 10px}
+.fmt3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f3{border:1px solid var(--line);background:#FDFCF7;border-radius:12px;padding:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:1px}
+.f3:hover{border-color:#0A0A0A}
+.f3 span{font-size:13px;font-weight:600}
+.f3 b{font-size:22px}
+.f3 small{font-size:12px;color:var(--mute)}
+.tabs2{display:inline-flex;gap:2px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:14px;flex-wrap:wrap}
+.tabs2 button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--mute);padding:7px 14px;border-radius:9px;cursor:pointer}
+.tabs2 button.on{background:#0A0A0A;color:#FFD400}
+.rank{display:grid;gap:6px}
+.rr{display:grid;grid-template-columns:40px 64px minmax(0,1fr) 150px 40px;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer;color:inherit;text-decoration:none}
+.rr:hover{border-color:#0A0A0A}
+.rr .no{font-weight:800;font-size:15px;text-align:center;color:var(--mute)}
+.rr:nth-child(-n+3) .no{color:#0A0A0A;background:#FFD400;border-radius:9px;padding:4px 0}
+.rr .th{width:64px;height:64px;border-radius:10px;overflow:hidden;background:#EFECE2}
+.rr .th img{width:100%;height:100%;object-fit:cover}
+.rr .tx{display:grid;gap:3px;min-width:0}
+.rr .tx b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr .tx small{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.rr .st{display:grid;text-align:right}
+.rr .st b{font-size:17px}
+.rr .st small{font-size:12px;color:var(--mute)}
+.bm2{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.bm2.on{background:#FFD400;border-color:#FFD400}
+.thumb .bm{position:absolute;top:9px;left:9px;z-index:3;width:32px;height:32px;border-radius:10px;border:0;background:rgba(10,10,10,.55);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.0;transition:opacity .15s}
+.card:hover .thumb .bm,.thumb .bm.on,.thumb .bm:focus-visible{opacity:1}
+.thumb .bm.on{background:#FFD400;color:#0A0A0A}
+.thumb .bm svg{width:16px;height:16px}
+@media (hover:none){.thumb .bm{opacity:1}}
+.dnav{display:contents}
+.dnav .n{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:6;font-size:13px;font-weight:700;background:#fff;border-radius:999px;padding:3px 12px;box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
+.dn{position:fixed;top:50%;transform:translateY(-50%);z-index:6;width:52px;height:52px;border-radius:50%;border:0;background:#FFD400;color:#0A0A0A;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.dn:hover{background:#fff}
+.dn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dPrev{left:max(12px,calc(50% - 640px))}
+#dNext{right:max(12px,calc(50% - 640px))}
+.dn:disabled{opacity:.35;cursor:default;background:#FFD400}
+@media (max-width:900px){.dn{width:40px;height:40px;top:auto;bottom:14px;transform:none}}
+.bmd{display:inline-flex;align-items:center;gap:6px}
+.bmd svg{width:16px;height:16px}
+.bmd.on{background:#FFD400;border-color:#FFD400}
+.empty2{text-align:center;padding:60px 20px;display:grid;justify-items:center;gap:6px}
+.empty2 b{font-size:18px}
+.empty2 p{color:var(--mute);margin:0 0 10px}
+.empty2 .bigic{width:56px;height:56px;border-radius:16px;background:#FFD400;display:grid;place-items:center}
+@media (max-width:1180px){.kps{grid-template-columns:repeat(3,minmax(0,1fr))}.ov2c{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{display:block}
+  .sb{position:fixed;left:0;top:0;bottom:0;width:286px;z-index:70;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  body.sbo .sb{transform:none}
+  .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;background:#FFD400;padding:10px 14px}
+  .mtop .logo{display:flex;align-items:center;gap:8px;font-weight:800;color:#0A0A0A;text-decoration:none}
+  .sbtog{border:0;background:none;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:#0A0A0A}
+  .mainv{padding:18px 16px 80px}
+  .ptop h1{font-size:24px}
+  .kps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fpop{grid-template-columns:1fr;position:fixed;left:12px;right:12px;top:70px;width:auto;max-height:75vh;overflow:auto}
+  .rr{grid-template-columns:30px 52px minmax(0,1fr) 36px}.rr .st{display:none}.rr .th{width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){.sb{transition:none}}
+.acct{top:70px;left:16px;right:auto}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap topin">
-    <a class="logo" href="../" title="Home"><img src="../assets/lemonspy.png" width="32" height="32" alt=""><span class="hide-m">Lemonspy</span></a>
-    <div class="apps" id="apps" hidden></div>
-    <button class="btn dark" id="btnScan" hidden>+ Scan an app</button>
-    <div class="seg ml hide-m" id="period" hidden></div>
-    <button class="btn" id="btnProduct" hidden></button>
-    <span class="ml" id="planTag"></span>
-    <button class="btn iconbtn" id="btnUser" aria-label="Account" style="font-weight:700"></button>
-  </div>
-  <div class="runbar" id="runbar" hidden><div class="wrap"><span class="spin"></span><span id="runtext"></span><span class="ml"></span><button class="link" id="runhide">Hide</button></div></div>
-  <div class="wrap" hidden><nav class="tabs" id="tabs" role="tablist"></nav></div>
-</header>
-<main class="wrap" id="view"></main>
+<div hidden><div id="apps"></div><button id="btnScan"></button><div id="period"></div><button id="btnProduct"></button><span id="planTag"></span><div id="runbar"><span id="runtext"></span><button id="runhide"></button></div><nav id="tabs"></nav></div>
+<div class="mtop"><button class="sbtog" id="sbOpen" type="button" aria-label="Menu"></button><a class="logo" href="../"><img src="../assets/lemonspy.png" width="28" height="28" alt="">Lemonspy</a></div>
+<div class="shell"><aside class="sb" id="sb" aria-label="Main navigation"></aside><main class="mainv" id="view"></main></div>
 <dialog id="dlg"><button class="btn iconbtn close" id="dlgX" aria-label="Close">✕</button><div id="dlgBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -1370,7 +1522,8 @@ const nfmt = n => "≈" + Number(n).toLocaleString("en-US");
 const fmtOf = r => r.kind === "slideshow" ? "slideshow" : (r.platform === "youtube" || r.platform === "tiktok" || r.kind === "reel" || r.kind === "video" || (r.extra||{}).video_url) ? "video" : "post";
 function prodCard(r){
   const big = r.views ? [r.views,"views"] : r.likes ? [r.likes,"likes"] : null, bd = BADGE.find(t => r._tags.includes(t));
-  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}${r.kind === "slideshow" ? `<span class="ssb">🖼️ Slideshow${((r.extra||{}).images||[]).length > 1 ? " · " + r.extra.images.length : ""}</span>` : ""}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
+  const sv = isSaved(r);
+  const inner = `<div class="thumb" ${r._lock ? "" : `data-id="${r.id}"`}>${img(r)}${r._lock ? "" : `<button class="bm ${sv?"on":""}" data-bm="${r.id}" aria-label="${sv?"Remove from saved":"Save"}" title="${sv?"Saved":"Save"}">${sv ? ICO.bookmarkOn : ICO.bookmark}</button>`}${r.kind === "slideshow" ? `<span class="ssb">🖼️ Slideshow${((r.extra||{}).images||[]).length > 1 ? " · " + r.extra.images.length : ""}</span>` : ""}<div class="txt" ${thumbFor(r)?"hidden":""}>${esc((r.text||"").slice(0,300))}</div>
       <span class="cf" title="${esc(r._comp.name)}"><img src="${pfav(r._comp.domain)}" alt="${esc(r._comp.name)}"></span>
       <div class="met"><div class="pl">${logo(r.platform,"pf")}${big?`<div><b class="n">${fmt(big[0])}</b><small>${big[1]}</small></div>`:""}</div>${S.showX && r._x>=1.5?`<span class="x ${r._x>=3?"hot":""}">${fx(r._x)}</span>`:""}</div></div>
     <div class="cbody">
@@ -1383,77 +1536,256 @@ function prodCard(r){
     </div>`;
   return `<article class="card sm ${r.platform === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
 }
-function prodRender(){
-  const u = LS.get("radar_user", null);
-  $("planTag").innerHTML = u ? `<span class="plan ${PRO() ? "pro" : ""}">${PRO() ? "Pro" : "Free plan"}</span>` : "";
-  if(!OBD || !(OBD.competitors||[]).length){
-    $("view").innerHTML = `<div class="pempty"><h1>No scan yet</h1><p class="lead" style="margin:0 auto 20px">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
-  const p = OBD.product || {}, cs = OBD.competitors, pro = PRO(), nm = p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product";
-  const all = S.data.contents, spied = new Set((OBD.spy||[]).filter(r=>r&&r.competitor).map(r => r.competitor.domain).concat(Object.keys(OBD.deep || {}).filter(d => (OBD.deep[d].posts || []).length)));
+/* ---------- dashboard : barre latérale (compte, navigation, recherches enregistrées, outils), pages ---------- */
+S.page = "overview"; S.psort = "signal"; S.minv = 0; S.since = 0; S.fmt = "";
+setTimeout(() => { if($("sbOpen")) $("sbOpen").innerHTML = ICO.menu; });
+const ICO = {
+  home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  explore:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="10" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="6" rx="1.5"/><rect x="3" y="16" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="12" width="7.5" height="9" rx="1.5"/></svg>',
+  trophy:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 14v4M8.5 21h7M9.5 18h5"/></svg>',
+  bookmark:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  bookmarkOn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  film:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  slides:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 6v12M21 6v12"/></svg>',
+  pen:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+  plus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  funnel:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>',
+  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>',
+  left:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+  right:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+};
+const isTest = () => !!((LS.get("radar_user", null) || {}).test || (OBD && (OBD.test || OBD.replay)));
+const prodName = () => { const p = (OBD && OBD.product) || {}; return p.name ? p.name.charAt(0).toUpperCase() + p.name.slice(1) : "Your product"; };
+
+/* posts enregistrés : l'URL + une copie légère du post (il reste visible même si le scan change) */
+const savedUrls = () => LS.get("radar_saved", []);
+const isSaved = r => savedUrls().includes(r.url);
+function toggleSave(r){
+  const s = savedUrls(), on = !s.includes(r.url), snaps = LS.get("radar_saved_posts", {});
+  if(on){ snaps[r.url] = { url:r.url, platform:r.platform, app:r.app, domain:r._comp && r._comp.domain, author_name:r.author_name, text:String(r.text || "").slice(0, 300), views:r.views, likes:r.likes, thumbnail:thumbFor(r), posted_at:r.posted_at, kind:r.kind, at:Date.now() }; }
+  else delete snaps[r.url];
+  LS.set("radar_saved", on ? s.concat(r.url) : s.filter(x => x !== r.url));
+  try{ LS.set("radar_saved_posts", snaps); }catch(e){}
+  toast(on ? "Saved to your library" : "Removed from saved"); return on;
+}
+
+/* recherches enregistrées (métadonnées seulement : le scan lui-même reste dans radar_onboard ou dans le compte) */
+function searches(){
+  const list = LS.get("radar_searches", []);
+  if(OBD && OBD.product){ const d = OBD.product.domain || OBD.input || "", i = list.findIndex(x => x.domain === d);
+    const cur = { name:prodName(), domain:d, at:OBD.at || new Date().toISOString(), replay:OBD.replay || null, n:(S.data && S.data.contents.length) || 0 };
+    if(i < 0) list.unshift(cur); else list[i] = Object.assign(list[i], cur);
+    try{ LS.set("radar_searches", list.slice(0, 20)); }catch(e){} }
+  return list;
+}
+
+/* filtres + tri communs à toutes les pages */
+const SORTS = [["signal","Best traffic signals"],["views","Most views"],["likes","Most likes"],["comments","Most comments"],["outlier","Biggest outliers (views ÷ audience)"],["gems","Hidden gems first"],["recent","Most recent"],["oldest","Oldest"]];
+const sorter = k => ({
+  signal:(a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)),
+  views:(a,b) => (b.views||0) - (a.views||0), likes:(a,b) => (b.likes||0) - (a.likes||0), comments:(a,b) => (b.comments||0) - (a.comments||0),
+  outlier:(a,b) => (b._ratio || b._x || 0) - (a._ratio || a._x || 0),
+  gems:(a,b) => ((b._gem?1:0) - (a._gem?1:0)) || ((b._ratio||0) - (a._ratio||0)),
+  recent:(a,b) => new Date(b.posted_at||0) - new Date(a.posted_at||0), oldest:(a,b) => new Date(a.posted_at||"2100") - new Date(b.posted_at||"2100")
+})[k] || ((a,b) => 0);
+const fltCount = () => (S.psort !== "signal" ? 1 : 0) + (S.minv ? 1 : 0) + (S.since ? 1 : 0) + (S.onlyGem ? 1 : 0) + (S.onlyLink ? 1 : 0) + (S.onlyX ? 1 : 0);
+function applyFilters(L){
+  if(S.minv) L = L.filter(r => (r.views || 0) >= S.minv);
+  if(S.since) L = L.filter(r => r.posted_at && Date.now() - new Date(r.posted_at) <= S.since * 864e5);
+  if(S.onlyGem) L = L.filter(r => r._gem);
+  if(S.onlyLink) L = L.filter(r => (r._sig2 || []).some(x => ["link","code","promo","paid"].includes(x)) || (r._tags || []).some(t => t === "aff" || t === "partner"));
+  if(S.onlyX) L = L.filter(r => (r._ratio || r._x || 0) >= 2);
+  return L;
+}
+function fltPanel(){
+  const opt = (name, val, cur, label) => `<label class="fo"><input type="radio" name="${name}" value="${val}" ${String(cur)===String(val)?"checked":""}><span>${label}</span></label>`;
+  return `<div class="fpop" id="fpop" role="dialog" aria-label="Sort and filter">
+    <div class="fsec"><h5>Sort by</h5>${SORTS.map(([k,n]) => opt("fsort", k, S.psort, n)).join("")}</div>
+    <div class="fsec"><h5>Views</h5>${[[0,"Any"],[1e4,"10K+"],[1e5,"100K+"],[1e6,"1M+"]].map(([v,n]) => opt("fminv", v, S.minv, n)).join("")}
+      <h5 style="margin-top:14px">Posted</h5>${[[0,"Any time"],[30,"Last 30 days"],[90,"Last 90 days"],[365,"Last year"]].map(([v,n]) => opt("fsince", v, S.since, n)).join("")}</div>
+    <div class="fsec"><h5>Only show</h5>
+      <label class="fo ck"><input type="checkbox" id="fGem" ${S.onlyGem?"checked":""}><span>Hidden gems</span></label>
+      <label class="fo ck"><input type="checkbox" id="fLink" ${S.onlyLink?"checked":""}><span>Posts with a link, code or sponsor</span></label>
+      <label class="fo ck"><input type="checkbox" id="fOut" ${S.onlyX?"checked":""}><span>Outliers (2× their audience or more)</span></label>
+      <h5 style="margin-top:14px">Cards</h5>
+      <label class="fo ck"><input type="checkbox" id="fShowX" ${S.showX?"checked":""}><span>Show the outlier score</span></label>
+      <button class="btn sm" type="button" id="fReset" style="margin-top:12px">Reset</button></div></div>`;
+}
+const fltBtn = () => `<div class="fwrap"><button class="fbtn ${S.flt?"on":""}" id="fBtn" type="button" aria-label="Sort and filter" aria-expanded="${!!S.flt}" title="Sort and filter">${ICO.funnel}${fltCount() ? `<span class="badge">${fltCount()}</span>` : ""}</button>${S.flt ? fltPanel() : ""}</div>`;
+
+/* ---------- barre latérale ---------- */
+function sideRender(){
+  const u = LS.get("radar_user", null) || {}, pro = PRO(), planN = u.plan === "agency" ? "Agency" : pro ? "Pro" : "Free";
+  const all = (S.data && S.data.contents) || [], cs = (OBD && OBD.competitors) || [];
   const cnt = d => all.filter(r => r._comp.domain === d).length;
-  const vis = pro ? cs : cs.slice(0, 5), hid = pro ? [] : cs.slice(5);
-  const crow = c => `<button class="ci2 ${S.comp===c.domain?"on":""}" ${spied.has(c.domain) ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><span class="f"><img src="${pfav(c.domain)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc((c.name||"?")[0])}'))"></span><span class="nm">${esc(c.name)}<small>${({direct:"Direct",audience:"Same goal",alternative:"Alternative"})[c.type]||""} · ${c.overlap}% overlap</small></span><span class="v ${cnt(c.domain)?"y":""}">${cnt(c.domain) || "–"}</span></button>`;
-  // filtres
-  let L = all.filter(r => S.comp === "all" || r._comp.domain === S.comp);
+  const nSaved = savedUrls().length;
+  const nav = (pg, ico, label, n) => `<button class="nv ${S.page===pg?"on":""}" data-page="${pg}">${ico}<span>${label}</span>${n != null ? `<em>${n}</em>` : ""}</button>`;
+  const ss = searches(), curD = OBD && OBD.product ? (OBD.product.domain || OBD.input) : null;
+  const comps = cs.map((c, i) => { const lock = !pro && i >= 5, n = cnt(c.domain);
+    return `<button class="sc2 ${S.page==="explore" && S.comp===c.domain?"on":""}" ${lock ? "data-upgrade" : n ? `data-comp="${esc(c.domain)}"` : `data-nocomp="${esc(c.name)}"`}><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(c.name)}</span><em>${lock ? "🔒" : n || "–"}</em></button>`; }).join("");
+  $("sb").innerHTML = `
+    <button class="sbacct" id="btnUser" type="button" aria-label="Account">${avatar(u.name || u.email || "?")}<span class="who"><b>${esc(u.name || "Log in")}</b><small>${planN} plan${isTest() ? " · test" : ""}</small></span>${ICO.chev}</button>
+    <nav class="sbnav">${nav("overview", ICO.home, "Overview")}${nav("explore", ICO.explore, "Explore", all.length || null)}${nav("best", ICO.trophy, "Best posts")}${nav("saved", ICO.bookmark, "Saved", nSaved || null)}</nav>
+    <div class="sbh"><span>Saved searches</span><button class="sbadd" type="button" id="newSearch" aria-label="New search" title="New search">${ICO.plus}</button></div>
+    <div class="sbsearch">${ss.map(s => { const cur = s.domain === curD;
+      return `<div class="ss ${cur?"cur":""}"><button class="ssb2" ${cur ? `data-comp="all"` : `data-open-search="${esc(s.replay || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(s.domain)}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>
+        ${cur ? `<div class="sscomp"><button class="sc2 mk ${S.page==="explore" && S.comp==="__market"?"on":""}" ${pro ? (cnt("__market") ? `data-comp="__market"` : `data-nocomp="Same audience"`) : "data-upgrade"}><span class="ic">🎯</span><span>Same audience</span><em>${pro ? (cnt("__market") || (S.deepRun ? "…" : "–")) : "🔒"}</em></button>
+        <div class="sbsub">Competitors</div>${comps}</div>` : ""}</div>`; }).join("") || `<p class="sbempty">No search yet.</p>`}</div>
+    <div class="sbh"><span>Create</span></div>
+    <nav class="sbnav"><button class="nv soon" data-soon="video">${ICO.film}<span>Video creator</span><i>Soon</i></button><button class="nv soon" data-soon>${ICO.slides}<span>Slideshow maker</span><i>Soon</i></button><button class="nv soon" data-soon="hooks">${ICO.pen}<span>Hook writer</span><i>Soon</i></button></nav>
+    <div class="sbfoot">${pro ? "" : `<div class="sbup"><b>Light scan</b><p>Pro unlocks every competitor, X, Meta ads and Same audience.</p><button class="btn dark sm" data-upgrade>Upgrade</button></div>`}
+      <a class="sblogo" href="../"><img src="../assets/lemonspy.png" width="22" height="22" alt="">Lemonspy</a><div class="sblegal"><a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a><a href="mailto:arthur@signorel.com">Contact</a></div></div>`;
+  $("btnUser").onclick = acctMenu;
+}
+
+/* ---------- pages ---------- */
+function scoped(){ const all = S.data.contents; return all.filter(r => S.comp === "all" || r._comp.domain === S.comp); }
+function headScope(){
+  const cs = OBD.competitors, sel = cs.find(c => c.domain === S.comp);
+  const name = S.comp === "__market" ? "Same audience" : sel ? sel.name : "All competitors";
+  return `<div class="crumb"><img src="${pfav(OBD.product && OBD.product.domain)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(prodName())}</span><i>/</i><b>${esc(name)}</b>${S.comp !== "all" ? `<button class="chipx" data-comp="all" aria-label="Show all competitors">✕</button>` : ""}</div>`;
+}
+function pageExplore(){
+  const pro = PRO(); let L = scoped();
   const pc = {}; L.forEach(r => pc[r.platform] = (pc[r.platform]||0) + 1);
   if(S.plats.size) L = L.filter(r => S.plats.has(r.platform));
+  L = applyFilters(L);
   const ac = {}; L.forEach(r => ac[r._angle] = (ac[r._angle]||0) + 1);
   if(S.pang !== "all") L = L.filter(r => r._angle === S.pang);
   const fc = { video:0, slideshow:0, post:0 }; L.forEach(r => fc[fmtOf(r)]++);
   if(S.fmt) L = L.filter(r => fmtOf(r) === S.fmt);
-  if(S.onlyX) L = L.filter(r => r._x >= 2);
-  const sc = { signal:(a,b) => (b._score*Math.log10((b.views||0)+10)) - (a._score*Math.log10((a.views||0)+10)), views:(a,b) => (b.views||0) - (a.views||0), outlier:(a,b) => b._x - a._x, recent:(a,b) => new Date(b.posted_at||0) - new Date(a.posted_at||0) }[S.psort || "signal"];
+  const sc = sorter(S.psort);
   const open_ = L.filter(r => !r._lock).sort(sc), lk = L.filter(r => r._lock).sort(sc); L = [];
   while(open_.length || lk.length){ if(open_.length) L.push(open_.shift()); if(lk.length) L.push(lk.shift()); if(open_.length) L.push(open_.shift()); }
   const tv = L.reduce((s,r) => s + (r.views||0), 0), crs = new Set(L.filter(r=>!r.is_official).map(r => r.author_name)).size;
-  const sel = cs.find(c => c.domain === S.comp);
+  const sh = L.filter(r => r.platform !== "youtube"), yt = L.filter(r => r.platform === "youtube");
+  S.nav = sh.concat(yt).filter(r => !r._lock).map(r => r.id);
   const pills = `<div class="pills">${[`<button class="pill chk all ${!S.plats.size?"sel":""}" data-plat="all"><span class="ck"></span>All networks</button>`]
-    .concat(["tiktok","instagram","youtube","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k)) || (S.deepRun && pro)).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
-    .concat(pro ? [] : SOON.filter(k => !pc[k]).map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>
-    <div class="fmts" role="group" aria-label="Format">${[["","All formats",fc.video+fc.slideshow+fc.post],["video","🎬 Videos",fc.video],["slideshow","🖼️ Slideshows",fc.slideshow],["post","📝 Posts & images",fc.post]].filter(([k,,n]) => !k || n || S.fmt === k).map(([k,n,c]) => `<button class="fm ${S.fmt===k?"on":""}" data-fmt="${k || "all"}" aria-pressed="${S.fmt===k}">${n}<span class="c">${c}</span></button>`).join("")}</div>`;
-  $("view").innerHTML = `<div class="pd">
-    <aside class="pside">
-      <div class="pme"><img src="${pfav(p.domain)}" alt=""><div><b>${esc(nm)}</b><small>Your market${OBD.at ? " · " + new Date(OBD.at).toLocaleDateString() : ""}</small></div></div>
-      <div class="ph">Beyond your competitors</div>
-      <div class="clst">${pro ? `<button class="ci2 mk ${S.comp==="__market"?"on":""}" ${cnt("__market") ? `data-comp="__market"` : `data-nocomp="Same audience"`}><span class="f">🎯</span><span class="nm">Same audience<small>${cnt("__market") ? new Set(all.filter(r => r._comp.domain === "__market").map(r => r._comp.name)).size + " other apps & games" : "Other apps & games"}</small></span><span class="v ${cnt("__market")?"y":""}">${cnt("__market") || (S.deepRun ? "…" : "–")}</span></button>` : `<button class="ci2 mk" data-upgrade><span class="f">🎯</span><span class="nm">Same audience<small>Other apps & games · Pro</small></span><span class="v">🔒</span></button>`}</div>
-      <div class="ph" style="margin-top:18px">Competitors · ${cs.length}</div>
-      <div class="clst"><button class="ci2 ${S.comp==="all"?"on":""}" data-comp="all"><span class="f">✦</span><span class="nm">Everything</span><span class="v y">${all.length}</span></button>${vis.map(crow).join("")}</div>
-      ${hid.length ? `<div class="clock"><div class="bl">${hid.slice(0,4).map(crow).join("")}</div><div class="ov2"><b>+${hid.length} more</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div></div>` : ""}
-      ${pro ? "" : `<div class="minup"><b>You're on the light scan</b><p>Pro unlocks every competitor, their best posts, TikTok, Instagram, X and Meta ads.</p><button class="btn" data-upgrade>Unlock with Pro</button></div>`}
-    </aside>
-    <section>
-      <div class="phead"><button class="btn soonb" type="button" data-soon>🖼️ Create my slideshows <em>Coming soon</em></button><div><h1>${S.comp === "__market" ? "Same audience: other apps and games reaching your users" : sel ? esc(sel.name) + ": what brings them users" : "What brings your competitors users"}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b style="color:var(--ink)">${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p>${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done (competitors + same audience). New posts appear as they come in.</p>` : ""}</div></div>
-      <div class="pf2">${pills}
-        <details class="adv2 ml" ${S.advOpen ? "open" : ""}><summary class="btn">Advanced filters${(S.psort && S.psort !== "signal") || S.onlyX || S.showX ? ` <span class="badge">•</span>` : ""}</summary>
-          <div class="advp"><label>Sort by<select class="field" id="pSort">${[["signal","Traffic signals"],["views","Most views"],["outlier","Biggest outliers"],["recent","Most recent"]].map(([k,n]) => `<option value="${k}" ${(S.psort||"signal")===k?"selected":""}>${n}</option>`).join("")}</select></label>
-          <label class="ck2"><input type="checkbox" id="pOnlyX" ${S.onlyX?"checked":""}> Outliers only <small>2× their usual views or more</small></label>
-          <label class="ck2"><input type="checkbox" id="pShowX" ${S.showX?"checked":""}> Show the outlier score on cards</label></div></details></div>
-      ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
-      ${(() => { const sh = L.filter(r => r.platform !== "youtube"), yt = L.filter(r => r.platform === "youtube");
-        const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
-        const showSh = sh.length || S.shortWait, showYt = yt.length;
-        if(!showSh && !showYt) return `<p class="lead">Nothing here yet for this filter.</p>`;
-        return `<div class="cols3 ${showSh && showYt ? "" : "one"}">
-          ${showSh ? `<div><div class="colh">${["tiktok","instagram","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => r.platform === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div>${S.shortWait ? `<p class="waitn"><span class="spin"></span>Scanning TikTok and Instagram…</p>` : ""}</div>` : ""}
-          ${showYt ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}
-        </div>`; })()}
-    </section></div>`;
+    .concat(["tiktok","instagram","youtube","x","meta_ads"].filter(k => pc[k] || (S.shortWait && ["tiktok","instagram"].includes(k))).map(k => `<button class="pill chk ${S.plats.has(k)?"sel":""}" data-plat="${k}"><span class="ck"></span>${logo(k,"lg")}${PLAT[k].n}<span class="c">${pc[k] || "…"}</span></button>`))
+    .concat(pro ? [] : SOON.filter(k => !pc[k]).map(k => `<button class="pill lockd" data-upgrade>${logo(k,"lg")}${PLAT[k].n}</button>`)).join("")}</div>`;
+  const fmts = `<div class="fmts" role="group" aria-label="Format">${[["","All formats",fc.video+fc.slideshow+fc.post],["video","🎬 Videos",fc.video],["slideshow","🖼️ Slideshows",fc.slideshow],["post","📝 Posts & images",fc.post]].filter(([k,,n]) => !k || n || S.fmt === k).map(([k,n,c]) => `<button class="fm ${S.fmt===k?"on":""}" data-fmt="${k || "all"}" aria-pressed="${S.fmt===k}">${n}<span class="c">${c}</span></button>`).join("")}</div>`;
+  const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
+  const title = S.comp === "__market" ? "Other apps and games reaching your users" : S.comp !== "all" ? "What brings them users" : "What brings your competitors users";
+  return `${headScope()}
+    <div class="ptop"><div><h1>${title}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b>${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p></div>
+      <div class="ptools">${fltBtn()}<button class="btn soonb" type="button" data-soon>🖼️ Create my slideshows <em>Coming soon</em></button></div></div>
+    ${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done. New posts appear as they come in.</p>` : ""}
+    <div class="frow">${pills}${fmts}</div>
+    ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
+    ${!sh.length && !yt.length && !S.shortWait ? `<div class="empty2"><b>Nothing matches these filters.</b><p>Loosen a filter or reset them.</p><button class="btn" id="fReset2">Reset filters</button></div>` : `<div class="cols3 ${(sh.length || S.shortWait) && yt.length ? "" : "one"}">
+      ${sh.length || S.shortWait ? `<div><div class="colh">${["tiktok","instagram","x","meta_ads"].filter(k => k === "tiktok" || k === "instagram" || sh.some(r => r.platform === k)).map(k => logo(k,"lg")).join("")}<b>${sh.some(r => r.platform === "meta_ads" || r.platform === "x") ? "Short-form, X & ads" : "Short-form"}</b><span>${sh.length || "…"}</span></div><div class="feed sh2">${sh.map(prodCard).join("")}${S.shortWait ? skel(4) : ""}</div></div>` : ""}
+      ${yt.length ? `<div><div class="colh">${logo("youtube","lg")}<b>YouTube</b><span>${yt.length}</span></div><div class="feed yt1">${yt.map(prodCard).join("")}</div></div>` : ""}</div>`}`;
 }
-document.addEventListener("change", ev => { const t = ev.target; if(!t.id) return;
-  if(t.id === "pSort"){ S.psort = t.value; S.advOpen = true; prodRender(); }
-  if(t.id === "pOnlyX"){ S.onlyX = t.checked; S.advOpen = true; prodRender(); }
-  if(t.id === "pShowX"){ S.showX = t.checked; S.advOpen = true; prodRender(); } });
-document.addEventListener("toggle", ev => { if(ev.target.classList && ev.target.classList.contains("adv2")) S.advOpen = ev.target.open; }, true);
+function pageOverview(){
+  const all = S.data.contents, open = all.filter(r => !r._lock), cs = OBD.competitors, pro = PRO();
+  const gems = open.filter(r => r._gem), ads = open.filter(r => r.platform === "meta_ads"), tv = all.reduce((s,r) => s + (r.views||0), 0);
+  const creators = new Set(all.filter(r => !r.is_official).map(r => r.author_name)).size;
+  const best = open.filter(r => r.platform !== "meta_ads").sort(sorter("signal")).slice(0, 8);
+  S.nav = best.map(r => r.id);
+  const byComp = cs.map(c => { const L = all.filter(r => r._comp.domain === c.domain); return { c, n:L.length, v:L.reduce((s,r) => s + (r.views||0), 0), g:L.filter(r => r._gem).length }; }).sort((a,b) => b.v - a.v);
+  const vmax = Math.max(1, ...byComp.map(x => x.v));
+  const mk = all.filter(r => r._comp.domain === "__market"), apps = {};
+  mk.forEach(r => { const a = apps[r._comp.name] = apps[r._comp.name] || { n:0, v:0 }; a.n++; a.v += r.views || 0; });
+  const topApps = Object.entries(apps).sort((a,b) => b[1].v - a[1].v).slice(0, 8);
+  const fm = { video:[0,0], slideshow:[0,0], post:[0,0] }; open.forEach(r => { const k = fmtOf(r); fm[k][0]++; fm[k][1] += r.views || 0; });
+  const kpi = (n, l, go) => `<button class="kp" ${go || ""}><b class="n">${n}</b><span>${l}</span></button>`;
+  const u = LS.get("radar_user", null) || {};
+  return `<div class="ptop"><div><p class="eyebrow2">${esc(prodName())} · ${cs.length} competitors${OBD.at ? " · scanned " + new Date(OBD.at).toLocaleDateString() : ""}</p><h1>${u.name && u.name !== "Test" ? "Hi " + esc(u.name) + ", here" : "Here"}'s what brings users to your market</h1></div>
+      <div class="ptools"><button class="btn dark" data-page="explore">Explore all posts</button></div></div>
+    ${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done.</p>` : ""}
+    <div class="kps">${kpi(fmt(all.length), "posts found", `data-page="explore"`)}${kpi(fmt(tv), "views in total", `data-page="explore" data-sort="views"`)}${kpi(fmt(gems.length), "hidden gems", `data-page="best" data-best="gems"`)}${kpi(fmt(creators), "creators", `data-page="explore"`)}${kpi(fmt(ads.length), "ads found", `data-page="best" data-best="ads"`)}</div>
+    <section class="ovs"><div class="ovh"><h2>Best posts right now</h2><button class="link2" data-page="best">See the ranking</button></div>
+      <div class="feed ov4">${best.map(prodCard).join("") || `<p class="lead">No posts yet.</p>`}</div></section>
+    <div class="ov2c">
+      <section class="ovs panel"><div class="ovh"><h2>Competitors by reach</h2></div>
+        <div class="crank">${byComp.map((x, i) => { const lock = !pro && cs.indexOf(x.c) >= 5;
+          return `<button class="cr" ${lock ? "data-upgrade" : x.n ? `data-comp="${esc(x.c.domain)}"` : `data-nocomp="${esc(x.c.name)}"`}><img src="${pfav(x.c.domain)}" alt="" onerror="this.style.visibility='hidden'"><span class="nm">${esc(x.c.name)}<small>${x.n} posts${x.g ? " · " + x.g + " gems" : ""}</small></span><span class="bar"><i style="width:${Math.max(3, x.v / vmax * 100)}%"></i></span><b class="n">${lock ? "🔒" : fmt(x.v)}</b></button>`; }).join("")}</div></section>
+      <section class="ovs panel"><div class="ovh"><h2>Same audience: apps to watch</h2>${mk.length ? `<button class="link2" data-comp="__market">See all</button>` : ""}</div>
+        ${pro ? (topApps.length ? `<div class="apps2">${topApps.map(([n, a]) => `<div class="ap"><span class="ic">🎯</span><span class="nm">${esc(n)}<small>${a.n} post${a.n > 1 ? "s" : ""}</small></span><b class="n">${fmt(a.v)}</b></div>`).join("")}</div>` : `<p class="lead">Runs with the deep scan.</p>`) : `<div class="lockp"><p>Find the apps and games outside your competitor list that reach the same people.</p><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>`}
+        <h3 class="mini">Formats that work</h3>
+        <div class="fmt3">${[["video","🎬 Videos"],["slideshow","🖼️ Slideshows"],["post","📝 Posts"]].map(([k,n]) => `<button class="f3" data-page="explore" data-fmt2="${k}"><span>${n}</span><b class="n">${fm[k][0]}</b><small>${fm[k][0] ? fmt(Math.round(fm[k][1] / fm[k][0])) + " avg views" : "–"}</small></button>`).join("")}</div></section>
+    </div>`;
+}
+function pageBest(){
+  const open = S.data.contents.filter(r => !r._lock); S.bestTab = S.bestTab || "gems";
+  const tabs = [["gems","Hidden gems"],["views","Most viewed"],["outlier","Biggest outliers"],["ads","Longest-running ads"]];
+  let L = applyFilters(S.bestTab === "ads" ? open.filter(r => r.platform === "meta_ads") : open.filter(r => r.platform !== "meta_ads"));
+  if(S.bestTab === "gems") L = L.filter(r => r._gem).sort(sorter("gems"));
+  else if(S.bestTab === "ads") L = L.sort((a,b) => (((b.extra||{}).days||0) - ((a.extra||{}).days||0)));
+  else L = L.sort(sorter(S.bestTab));
+  L = L.slice(0, 100); S.nav = L.map(r => r.id);
+  return `<div class="ptop"><div><h1>Best posts</h1><p class="lead">The top 100 across every competitor and network. Click a row to watch it.</p></div><div class="ptools">${fltBtn()}</div></div>
+    <div class="tabs2" role="tablist">${tabs.map(([k,n]) => `<button role="tab" aria-selected="${S.bestTab===k}" class="${S.bestTab===k?"on":""}" data-best="${k}">${n}</button>`).join("")}</div>
+    ${L.length ? `<div class="rank">${L.map((r, i) => { const e = r.extra || {}, sv = isSaved(r);
+      return `<div class="rr" data-id="${r.id}"><span class="no n">${i + 1}</span><span class="th">${img(r)}</span>
+        <span class="tx"><b>${esc((r._hook || r.text || "").slice(0, 110))}</b><small>${logo(r.platform,"pf")} ${esc(r.author_name || "")} · ${esc(r._comp.name)}${r.posted_at ? " · " + fdate(r.posted_at) : ""}</small></span>
+        <span class="st">${S.bestTab === "ads" ? `<b class="n">${e.days ? e.days + " days" : "–"}</b><small>${e.active ? "still running" : "ended"}</small>` : `<b class="n">${fmt(r.views)}</b><small>views${r._ratio ? " · ×" + fmt(Math.round(r._ratio)) + " audience" : ""}</small>`}</span>
+        <button class="bm2 ${sv?"on":""}" data-bm="${r.id}" aria-label="${sv?"Remove from saved":"Save"}" title="${sv?"Saved":"Save"}">${sv ? ICO.bookmarkOn : ICO.bookmark}</button></div>`; }).join("")}</div>` : `<div class="empty2"><b>Nothing here yet.</b><p>${S.bestTab === "ads" ? "No ads were found for your competitors." : "Loosen the filters."}</p></div>`}`;
+}
+function pageSaved(){
+  const urls = savedUrls(), snaps = LS.get("radar_saved_posts", {}), all = S.data.contents;
+  const live = urls.map(u => all.find(r => r.url === u)).filter(Boolean), gone = urls.filter(u => !all.some(r => r.url === u)).map(u => snaps[u]).filter(Boolean);
+  S.nav = live.map(r => r.id);
+  return `<div class="ptop"><div><h1>Saved</h1><p class="lead">Your library of posts to copy, adapt or send to a creator. Saved on this device.</p></div></div>
+    ${!urls.length ? `<div class="empty2"><span class="bigic">${ICO.bookmark}</span><b>No saved posts yet.</b><p>Use the bookmark on any post to keep it here.</p><button class="btn dark" data-page="explore">Explore posts</button></div>` : ""}
+    ${live.length ? `<div class="feed ov4">${live.map(prodCard).join("")}</div>` : ""}
+    ${gone.length ? `<h2 class="mini" style="margin-top:28px">From other searches</h2><div class="rank">${gone.map(s => `<a class="rr" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="no">${logo(s.platform,"pf")}</span><span class="th">${s.thumbnail ? `<img src="${esc(s.thumbnail)}" alt="" referrerpolicy="no-referrer">` : ""}</span><span class="tx"><b>${esc((s.text || "").slice(0, 110))}</b><small>${esc(s.author_name || "")} · ${esc(s.app || "")}</small></span><span class="st"><b class="n">${fmt(s.views)}</b><small>views</small></span></a>`).join("")}</div>` : ""}`;
+}
+function prodRender(){
+  sideRender();
+  if(!OBD || !(OBD.competitors||[]).length){
+    $("view").innerHTML = `<div class="empty2 big"><h1>No search yet</h1><p class="lead">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
+  $("view").innerHTML = ({ overview:pageOverview, explore:pageExplore, best:pageBest, saved:pageSaved })[S.page]();
+  document.body.classList.remove("sbo");
+}
+function goPage(p){ S.page = p; S.flt = false; prodRender(); $("view").scrollTo ? scrollTo({top:0}) : 0; }
+
+/* filtres : panneau entonnoir */
+document.addEventListener("change", ev => { const t = ev.target; if(!t.closest || !t.closest("#fpop")) return;
+  if(t.name === "fsort") S.psort = t.value; if(t.name === "fminv") S.minv = Number(t.value); if(t.name === "fsince") S.since = Number(t.value);
+  if(t.id === "fGem") S.onlyGem = t.checked; if(t.id === "fLink") S.onlyLink = t.checked; if(t.id === "fOut") S.onlyX = t.checked; if(t.id === "fShowX") S.showX = t.checked;
+  prodRender(); });
 document.addEventListener("click", ev => {
-  const el = ev.target.closest("[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
+  const T = ev.target;
+  if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
+  const el = T.closest("#fBtn,#fReset,#fReset2,#newSearch,#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
-  if(el.dataset.soon !== undefined){ toast("Coming soon: Lemonspy will turn the slideshows that work in your market into ready-to-post slideshows for your product.", 6000); return; }
+  if(el.id === "fBtn"){ S.flt = !S.flt; prodRender(); return; }
+  if(el.id === "fReset" || el.id === "fReset2"){ Object.assign(S, { psort:"signal", minv:0, since:0, onlyGem:false, onlyLink:false, onlyX:false, fmt:"", pang:"all" }); S.plats.clear(); prodRender(); return; }
+  if(el.id === "sbOpen"){ document.body.classList.toggle("sbo"); return; }
+  if(el.id === "newSearch"){ if(isTest()){ toast("Test mode: new searches are off, so no credits are used.", 4500); return; } location.href = "../"; return; }
+  if(el.dataset.bm){ const r = S.data.contents.find(x => String(x.id) === el.dataset.bm); if(!r) return; const on = toggleSave(r);
+    if($("dlg").open){ el.classList.toggle("on", on); el.innerHTML = (on ? ICO.bookmarkOn : ICO.bookmark) + "<span>" + (on ? "Saved" : "Save") + "</span>"; sideRender(); } else prodRender(); return; }
+  if(el.dataset.openSearch !== undefined){ if(el.dataset.openSearch) location.href = "?replay=" + encodeURIComponent(el.dataset.openSearch); else toast(el.dataset.sname + " is saved in your account.", 4000); return; }
+  if(el.dataset.soon !== undefined){ const k = el.dataset.soon;
+    toast(k === "video" ? "Coming soon: Lemonspy will turn the videos that work in your market into scripts and edits for your product." : k === "hooks" ? "Coming soon: hooks written for your product from the angles that work. Meanwhile, use “Adapt to my product” on any post." : "Coming soon: Lemonspy will turn the slideshows that work in your market into ready-to-post slideshows for your product.", 6000); return; }
+  if(el.dataset.best){ S.bestTab = el.dataset.best; if(el.dataset.page) S.page = el.dataset.page; S.page = "best"; prodRender(); return; }
+  if(el.dataset.page){ if(el.dataset.sort) S.psort = el.dataset.sort; if(el.dataset.fmt2) S.fmt = el.dataset.fmt2; goPage(el.dataset.page); return; }
   if(el.dataset.fmt){ S.fmt = el.dataset.fmt === "all" ? "" : el.dataset.fmt; prodRender(); return; }
   if(el.dataset.upgrade !== undefined){ upgrade(); return; }
   if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
-  if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; prodRender(); scrollTo({top:0}); return; }
+  if(el.dataset.comp){ S.comp = el.dataset.comp; S.pang = "all"; goPage("explore"); return; }
   if(el.dataset.pang){ S.pang = el.dataset.pang; prodRender(); }
 }, true);
+
+/* lecteur : précédent / suivant (boutons + flèches du clavier), enregistrer */
+const _openDetail = openDetail;
+openDetail = function(id){
+  _openDetail(id);
+  const nav = S.nav || [], i = nav.indexOf(id), r = S.data.contents.find(x => String(x.id) === String(id)); if(!r) return;
+  const d = $("dlg"); d.querySelectorAll(".dnav").forEach(x => x.remove());
+  if(nav.length > 1 && i >= 0) d.insertAdjacentHTML("beforeend", `<div class="dnav"><button type="button" class="dn" id="dPrev" aria-label="Previous post" ${i <= 0 ? "disabled" : ""}>${ICO.left}</button><span class="n">${i + 1} / ${nav.length}</span><button type="button" class="dn" id="dNext" aria-label="Next post" ${i >= nav.length - 1 ? "disabled" : ""}>${ICO.right}</button></div>`);
+  if($("dPrev")) $("dPrev").onclick = () => navStep(-1);
+  if($("dNext")) $("dNext").onclick = () => navStep(1);
+  const act = d.querySelector(".dact"), sv = isSaved(r);
+  if(act) act.insertAdjacentHTML("beforeend", `<button class="btn bmd ${sv?"on":""}" data-bm="${r.id}">${sv ? ICO.bookmarkOn : ICO.bookmark}<span>${sv ? "Saved" : "Save"}</span></button>`);
+  S.cur = id;
+};
+function navStep(k){ const nav = S.nav || [], i = nav.indexOf(S.cur), j = i + k; if(i < 0 || j < 0 || j >= nav.length) return; PL.stop(); openDetail(nav[j]); }
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if($("acct")) $("acct").remove(); if(S.flt){ S.flt = false; prodRender(); } }
+  if(!$("dlg").open || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); navStep(1); } if(e.key === "ArrowLeft"){ e.preventDefault(); navStep(-1); } });
 
 /* ---------- events ---------- */
 document.addEventListener("click", ev => {
@@ -1487,7 +1819,7 @@ document.addEventListener("error", ev => { const im = ev.target; if(im.tagName!=
   const tx = im.parentElement.querySelector(".txt"); im.remove(); if(tx) tx.hidden = false; }, true);
 addEventListener("scroll", () => { const f = $("filters"); if(f) f.classList.toggle("stuck", scrollY > 220); }, {passive:true});
 $("dlgX").onclick = () => $("dlg").close();
-$("dlg").addEventListener("close", () => { PL.stop(); $("dlgBody").innerHTML = ""; });
+$("dlg").addEventListener("close", () => { PL.stop(); $("dlgBody").innerHTML = ""; $("dlg").querySelectorAll(".dnav").forEach(x => x.remove()); });
 $("dlg").addEventListener("click", ev => { if(ev.target===$("dlg")) $("dlg").close(); });
 $("btnScan").onclick = () => openScan();
 $("btnProduct").onclick = () => setProduct();
@@ -1495,7 +1827,7 @@ $("runhide").onclick = () => { $("runbar").hidden = true; };
 /* compte : profil, scan sauvegardé, déconnexion ; outils dev (plan) avec ?dev */
 if(/[?&]dev\b/.test(location.search)) localStorage.setItem("ls_dev", "1");
 const isDev = () => { const u = LS.get("radar_user", null) || {}; return u.real ? !!u.dev : (localStorage.getItem("ls_dev") === "1" || /@signorel\.com$|^snrl\./i.test(u.email || "")); };
-function acctBtn(){ const u = LS.get("radar_user", null), b = $("btnUser");
+function acctBtn(){ if(PROD){ try{ sideRender(); }catch(e){} return; } const u = LS.get("radar_user", null), b = $("btnUser");
   if(!u){ b.textContent = "→"; b.title = "Log in"; b.style.background = ""; b.style.color = ""; return; }
   b.textContent = (u.name || u.email || "?").charAt(0).toUpperCase(); b.style.background = "#0A0A0A"; b.style.color = "#fff"; b.title = u.name || u.email; }
 function acctMenu(){
@@ -1525,8 +1857,8 @@ function acctMenu(){
   if($("devShort")) $("devShort").onclick = () => { const o2 = LS.get("radar_onboard", null); if(o2){ delete o2.short; LS.set("radar_onboard", o2); } $("acct").remove(); prodLoad(); };
   if($("devClear")) $("devClear").onclick = () => { localStorage.removeItem("radar_onboard"); $("acct").remove(); prodLoad(); };
 }
-acctBtn(); $("btnUser").onclick = acctMenu;
-document.addEventListener("click", e => { const m = $("acct"); if(m && !m.contains(e.target) && e.target !== $("btnUser")) m.remove(); });
+acctBtn(); if($("btnUser")) $("btnUser").onclick = acctMenu;
+document.addEventListener("click", e => { const m = $("acct"); if(m && !m.contains(e.target) && !e.target.closest("#btnUser")) m.remove(); });
 /* ---------- vrais comptes : session Supabase, scan sauvegardé, paiement ---------- */
 function upgrade(){
   const u = LS.get("radar_user", null) || {}; if($("upg")) $("upg").remove();
@@ -1578,6 +1910,6 @@ function newPassword(){
 }
 if(PROD) boot(); else load().then(() => { const run = LS.get("radar_run", null); if(run && Date.now()-new Date(run.since) < 45*6e4) track(run); });
 </script>
-<footer class="appfoot"><a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/notice.html">Legal notice</a><a href="mailto:arthur@signorel.com">Contact</a></footer>
+<footer class="appfoot" hidden><a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/notice.html">Legal notice</a><a href="mailto:arthur@signorel.com">Contact</a></footer>
 </body>
 </html>

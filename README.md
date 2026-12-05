@@ -28,6 +28,16 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 - Scan « Same audience » (`POST /webhook/acq-spy-market {product, competitors, t}`, workflow yCbjlVbCuE7BHt1T) : l'IA écrit les requêtes de la niche, recherche sur les 5 réseaux, puis garde les posts et pubs d'autres apps / jeux (hors concurrents connus) qui visent la même audience, avec le nom de l'app trouvée. Résultat : `acq-deep-result?k=__market|<domaine>`.
 - Dashboard : filtre de format (Vidéos / Slideshows / Posts & images), ligne « Same audience » dans la barre latérale.
 
+## Dashboard (interface)
+
+Barre latérale jaune : compte en haut à gauche (menu : plan, bascule de test), navigation Overview / Explore / Best posts / Saved, recherches enregistrées (le scan actif déplie ses concurrents et « Same audience »), section Create (Video creator, Slideshow maker, Hook writer : coming soon).
+- Overview : chiffres clés, meilleurs posts, concurrents par portée, apps « Same audience », formats qui marchent.
+- Explore : flux complet, réseaux, formats, angles, bouton entonnoir (tri : signaux, vues, likes, commentaires, outliers, pépites, récents, anciens ; filtres : vues min, date, pépites, lien/code/sponsor, outliers).
+- Best posts : top 100 (pépites, plus vus, outliers, pubs les plus longues).
+- Saved : posts enregistrés (signet sur les cartes et dans le lecteur), stockés sur l'appareil (`radar_saved` + copie légère `radar_saved_posts`).
+- Lecteur : précédent / suivant (flèches à l'écran et flèches du clavier) dans la liste affichée.
+- Mode test : aucune nouvelle recherche (bouton + bloqué), tout vient de `assets/replays/0tobillions.json`.
+
 ## Dashboard (prod)
 
 `app/` n'affiche plus que le marché du client (scan stocké dans `localStorage.radar_onboard`) : concurrents à gauche, contenu au centre en 2 colonnes short form (TikTok + Instagram) + 1 colonne YouTube, lecteur intégré au clic.
