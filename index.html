@@ -84,6 +84,13 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .stage:before{content:"";position:absolute;left:50%;top:-460px;width:1900px;height:1000px;transform:translateX(-50%);background:radial-gradient(46% 38% at 50% 50%,rgba(255,206,0,.62) 0%,rgba(255,214,10,.4) 28%,rgba(255,228,90,.2) 52%,rgba(255,240,163,.08) 72%,transparent 88%);filter:blur(30px);z-index:0;pointer-events:none}
 .frame{position:relative;z-index:1;aspect-ratio:16/9;border-radius:28px;background-color:#fff;background-image:linear-gradient(rgba(10,10,8,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,8,.06) 1px,transparent 1px);background-size:44px 44px;border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(140,106,0,.45);overflow:hidden}
 
+.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.soon img{width:96px;height:96px;animation:soonFloat 4s ease-in-out infinite}
+.soon-t{margin:4px 0 0;font-size:clamp(22px,3.4vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+.soon-s{display:inline-block;padding:5px 12px;border-radius:999px;background:#F4ECD3;color:#8A7A52;font-size:12.5px;font-weight:500;letter-spacing:.02em}
+@keyframes soonFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media (max-width:560px){.soon{gap:8px}.soon img{width:60px;height:60px}.soon-s{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.soon img{animation:none}}
 .explore{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:14px;font-weight:500;color:var(--mute);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s;position:relative;z-index:2}
 .explore:hover{color:var(--ink);background:rgba(10,10,8,.04)}
 .explore span{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
@@ -527,7 +534,8 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-note.in li:nth-child(2) .tk{transition-delay:.35s}
 .ls-note.in li:nth-child(3) .tk{transition-delay:.7s}
 
-.ls-flop{position:relative;margin:-26px 0 0 -70px;width:340px;max-width:calc(100% + 40px);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px 18px 14px;transform:rotate(2deg);z-index:2}
+.ls-flops{position:relative;margin:-10px 0 0 -30px;padding-bottom:64px}
+.ls-flop{position:relative;margin:0;width:340px;max-width:calc(100% + 40px);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px 18px 14px;transform:rotate(2deg);z-index:2}
 .ls-flop-top{display:flex;gap:12px;align-items:center}
 .ls-flop-th{width:44px;height:58px;border-radius:6px;background:linear-gradient(160deg,#3a3a36,#141412);position:relative;flex:none}
 .ls-flop-th:after{content:"";position:absolute;left:50%;top:50%;margin:-7px 0 0 -5px;border-left:12px solid rgba(255,255,255,.85);border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -538,7 +546,41 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-flop-stats b{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
 .ls-flop-stats .z b{color:#C8372D}
 .ls-flop svg{display:block;width:100%;height:34px;margin-top:10px}
-.ls-flop-note{position:absolute;right:-118px;bottom:6px;font-size:22px;line-height:1.1;color:var(--pencil);transform:rotate(-4deg);width:110px}
+.ls-flop-note{position:absolute;left:24px;top:234px;font-size:22px;line-height:1.1;color:var(--pencil);transform:rotate(-4deg);width:110px;margin:0;z-index:3}
+.ls-traffic{position:absolute;margin:0;left:290px;top:56px;width:290px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px 16px 12px;transform:rotate(-3deg);z-index:1;box-shadow:0 18px 30px -24px rgba(60,45,0,.5)}
+.ls-tr-top{display:flex;align-items:center;gap:8px;padding-left:52px;white-space:nowrap}
+.ls-tr-fav{width:14px;height:14px;border-radius:4px;background:var(--line);border:1px solid var(--soft);flex:none}
+.ls-tr-top b{font-size:13.5px}
+.ls-tr-top small{margin-left:auto;color:var(--mute);font-size:12px}
+.ls-tr-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line);padding:10px 0 0 52px;gap:4px}
+.ls-tr-stats div{font-size:12px;color:var(--mute)}
+.ls-tr-stats b{display:block;font-size:21px;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+.ls-tr-stats .z b{color:#C8372D}
+.ls-tr-bars{display:block;width:100%;height:40px;margin-top:8px;border-bottom:1px solid var(--line)}
+
+/* Animation lente : on lit le titre, puis le carnet arrive, se remplit, puis les chiffres */
+.ls-pain-grid.anim .ls-note{opacity:0;transform:translateY(34px) rotate(1.5deg);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ls-pain-grid.anim .ls-note-t,.ls-pain-grid.anim .ls-note li{opacity:0;transform:translateX(-10px);transition:opacity .7s ease,transform .7s ease}
+.ls-pain-grid.anim .ls-flop{opacity:0;transform:translateY(40px) rotate(7deg);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ls-pain-grid.anim .ls-traffic{opacity:0;transform:translate(-40px,10px) rotate(-8deg);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ls-pain-grid.anim .ls-flop-note{opacity:0;transition:opacity .8s ease}
+.ls-pain-grid.anim .ls-flop-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-out}
+.ls-pain-grid.anim .ls-tr-bars rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s ease-out}
+.ls-pain-grid.go .ls-note{opacity:1;transform:rotate(-1.4deg);transition-delay:1.2s}
+.ls-pain-grid.go .ls-note-t{opacity:1;transform:none;transition-delay:2s}
+.ls-pain-grid.go .ls-note li{opacity:1;transform:none}
+.ls-pain-grid.go .ls-note li:nth-child(1){transition-delay:2.6s}
+.ls-pain-grid.go .ls-note li:nth-child(2){transition-delay:3.6s}
+.ls-pain-grid.go .ls-note li:nth-child(3){transition-delay:4.6s}
+.ls-pain-grid.go .ls-note li:nth-child(1) .tk{transition-delay:3.1s}
+.ls-pain-grid.go .ls-note li:nth-child(2) .tk{transition-delay:4.1s}
+.ls-pain-grid.go .ls-note li:nth-child(3) .tk{transition-delay:5.1s}
+.ls-pain-grid.go .ls-note .tk{stroke-dashoffset:0;transition-duration:.7s}
+.ls-pain-grid.go .ls-flop{opacity:1;transform:rotate(2deg);transition-delay:6s}
+.ls-pain-grid.go .ls-flop-line{stroke-dashoffset:0;transition-delay:6.6s}
+.ls-pain-grid.go .ls-traffic{opacity:1;transform:rotate(-3deg);transition-delay:7.4s}
+.ls-pain-grid.go .ls-tr-bars rect{transform:scaleY(1);transition-delay:7.9s}
+.ls-pain-grid.go .ls-flop-note{opacity:1;transition-delay:8.8s}
 
 /* ---- 02 : la méthode, au scroll ---- */
 .ls-how{padding:120px 0 0}
@@ -696,8 +738,13 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 @media (max-width:860px){
   .ls-pain{padding-top:110px}
   .ls-pain-grid{margin-left:0}
-  .ls-flop{margin-left:-6px}
-  .ls-flop-note{position:static;width:auto;margin-top:10px;transform:none}
+  .ls-flops{margin-left:0;padding-bottom:0;display:flex;flex-direction:column}
+  .ls-flop{width:calc(100% - 12px)}
+  .ls-traffic{order:2;position:relative;left:auto;top:auto;margin:-12px 0 0 22px;width:auto;max-width:340px}
+  .ls-flop-note{order:3}
+  .ls-tr-top,.ls-tr-stats{padding-left:0}
+  .ls-flop-note{position:static;width:auto;margin-top:12px;transform:none}
+  .ls-pain-grid.go .ls-traffic{transform:rotate(-1.5deg)}
   .ls-track{grid-template-columns:28px minmax(0,1fr);margin-top:40px}
   .ls-vis{display:none}
   .ls-steps > li > .ls-v{position:static;opacity:1;transform:none;margin-top:24px;pointer-events:auto}
@@ -750,7 +797,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     </div>
     <a class="explore" href="#how">Or explore what you can do with Lemonspy <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="stage"><div class="frame" id="heroVideo"></div></div>
+  <div class="stage"><div class="frame" id="heroVideo"><div class="soon"><img src="assets/lemonspy.png" width="96" height="96" alt="Lemonspy"><p class="soon-t">Motion design video incoming</p><span class="soon-s">Coming very soon</span></div></div></div>
 </section>
 
 <section class="ls-pain" id="problem">
@@ -765,12 +812,19 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
           <li><svg class="ls-ck" viewBox="0 0 30 30" aria-hidden="true"><path class="bx" d="M4.4 5.4c7-.7 14.2-.5 21.2 0 .5 6.6.3 13.3-.1 20-7 .6-14.1.5-21-.1-.5-6.6-.6-13.3-.1-19.9z"/><path class="tk" d="M8 15.5l5 5.5L25.5 4"/></svg><div><b>No clear direction</b><span>Finding ideas but not knowing how to adapt them.</span></div></li>
         </ul>
       </div>
+      <div class="ls-flops">
+      <figure class="ls-traffic" aria-label="yourapp.com, last 30 days: 41 visitors, 0 trials, $0 MRR">
+        <div class="ls-tr-top"><span class="ls-tr-fav"></span><b>yourapp.com</b><small>Last 30 days</small></div>
+        <div class="ls-tr-stats"><div><b class="n" data-to="41">41</b>visitors</div><div class="z"><b class="n">0</b>trials</div><div class="z"><b class="n">$0</b>MRR</div></div>
+        <svg class="ls-tr-bars" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><g fill="#E2D6B0"><rect x="2" y="34" width="14" height="6"/><rect x="22" y="37" width="14" height="3"/><rect x="42" y="32" width="14" height="8"/><rect x="62" y="38" width="14" height="2"/><rect x="82" y="36" width="14" height="4"/><rect x="102" y="38" width="14" height="2"/><rect x="122" y="35" width="14" height="5"/><rect x="142" y="38" width="14" height="2"/><rect x="162" y="37" width="14" height="3"/><rect x="182" y="38" width="14" height="2"/><rect x="202" y="36" width="14" height="4"/><rect x="222" y="38" width="14" height="2"/><rect x="242" y="38" width="14" height="2"/><rect x="262" y="37" width="14" height="3"/><rect x="282" y="38" width="14" height="2"/></g></svg>
+      </figure>
       <figure class="ls-flop" aria-label="Your last video: 312 views, 0 link clicks, 0 sign-ups">
         <div class="ls-flop-top"><span class="ls-flop-th"></span><div><b>Your last video</b><small>Posted 3 days ago</small></div></div>
-        <div class="ls-flop-stats"><div><b class="n">312</b>views</div><div class="z"><b class="n">0</b>link clicks</div><div class="z"><b class="n">0</b>sign-ups</div></div>
-        <svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C30 22 50 27 80 29 S150 31 200 31 S270 32 300 32" fill="none" stroke="#0A0A0A" stroke-width="2"/></svg>
-        <p class="ls-flop-note ls-hand">…again.</p>
+        <div class="ls-flop-stats"><div><b class="n" data-to="312">312</b>views</div><div class="z"><b class="n">0</b>link clicks</div><div class="z"><b class="n">0</b>sign-ups</div></div>
+        <svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path class="ls-flop-line" pathLength="1" d="M0 8 C30 22 50 27 80 29 S150 31 200 31 S270 32 300 32" fill="none" stroke="#0A0A0A" stroke-width="2"/></svg>
       </figure>
+      <p class="ls-flop-note ls-hand">…again.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1392,10 +1446,23 @@ $("resClose").onclick = closeRes;
   const vh = () => innerHeight;
 
   /* 01 : les cases du carnet se cochent quand il apparaît */
-  const note = $("lsNote");
+  /* Séquence lente : titre lu d'abord, puis carnet, cases, vidéo ratée, trafic à zéro */
+  const note = $("lsNote"), pg = note && note.closest(".ls-pain-grid");
   if(note){
     if(RM || !("IntersectionObserver" in window)) note.classList.add("in");
-    else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ note.classList.add("in"); o.disconnect(); } }), { threshold:.55 }).observe(note);
+    else {
+      pg.classList.add("anim");
+      const nums = [...pg.querySelectorAll("[data-to]")];
+      nums.forEach(b => b.textContent = "0");
+      const count = (b, ms) => { const to = +b.dataset.to, t0 = performance.now();
+        const step = t => { const k = Math.min(1, (t - t0) / ms); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step); };
+      new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){
+        pg.classList.add("go"); note.classList.add("in"); o.disconnect();
+        setTimeout(() => count(nums[1] || nums[0], 1400), 6400);
+        if(nums[1]) setTimeout(() => count(nums[0], 1100), 7800);
+      } }), { threshold:.3 }).observe(pg);
+    }
   }
 
   /* 02 : barre verticale + étapes */
