@@ -941,6 +941,9 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-clip-bg,.hw-fig,.hw-cap-l,.hw-prog:after{animation:none!important}
   .ls-ck .tk{transition:none}
 }
+.gx{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F3F1EA;font-size:20px;line-height:1;cursor:pointer;color:#555}
+.gx:hover{background:#E8E5DA;color:#0A0A0A}
+#gCard{position:relative}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/auth.js"></script>
@@ -1627,9 +1630,15 @@ function gate(mode){
     <label>Password<input name="pw" type="password" required minlength="6" autocomplete="${login ? "current-password" : "new-password"}" placeholder="${login ? "" : "At least 6 characters"}"></label>
     <p class="err" id="gErr" role="alert" hidden></p>
     <button class="btn primary lg" type="submit">${login ? "Log in" : "Continue for free"}</button></form>
-    <p class="fine">${login ? `No account? <a href="#" id="gSw">Create one</a>` : `Already have an account? <a href="#" id="gSw">Log in</a>`}<br>Free plan, no credit card. By continuing you agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy policy</a>.</p>`;
+    <p class="fine">${login ? `<a href="#" id="gReset">Forgot your password?</a> · No account? <a href="#" id="gSw">Create one</a>` : `Already have an account? <a href="#" id="gSw">Log in</a>`}<br>Free plan, no credit card. By continuing you agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy policy</a>.</p>`;
   $("gate").classList.add("on"); setTimeout(() => (login ? $("gForm").em : $("gForm").fn).focus(), 60);
-  $("gSw").onclick = e => { e.preventDefault(); gate(login ? "" : "login"); };
+  $("gSw").onclick = e => { e.preventDefault(); const em = $("gForm").em.value; gate(login ? "" : "login"); if(em) $("gForm").em.value = em; };
+  if($("gReset")) $("gReset").onclick = async e => { e.preventDefault(); const em = $("gForm").em.value.trim(), er = $("gErr");
+    if(!em){ er.textContent = "Type your email above first."; er.style.color = ""; er.hidden = false; return; }
+    try{ await LSAuth.reset(em); er.textContent = "Check your inbox: we sent you a link to set a new password. Then come back and log in."; er.style.color = "#166534"; }
+    catch(err){ er.textContent = err.message; er.style.color = ""; } er.hidden = false; };
+  if(!$("gX")) $("gCard").insertAdjacentHTML("afterbegin", `<button class="gx" type="button" id="gX" aria-label="Cancel the scan">×</button>`);
+  $("gX").onclick = () => closeOb();
   $("gForm").onsubmit = async e => { e.preventDefault(); const f = e.target, name = login ? "" : f.fn.value.trim(), email = f.em.value.trim(), pw = f.pw.value, btn = f.querySelector("button"), er = $("gErr");
     er.hidden = true; btn.disabled = true; btn.textContent = login ? "Logging in…" : "Creating your account…";
     try{
@@ -1643,7 +1652,7 @@ function gate(mode){
       fetch(API + "/acq-lead", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(OBR ? { email, first_name:name, input:OBR.input||"", product:OBR.product.name, domain:OBR.product.domain, competitors:OBR.competitors.map(c => c.name), source:"onboarding" } : { email, first_name:name, input:(PENDING && PENDING.input) || "", source:"onboarding" }) }).catch(() => {});
       if(r.session) return joined(name);
       codeStep(email, pw, OB);
-    }catch(err){ er.textContent = err.message; er.style.color = ""; er.hidden = false; btn.disabled = false; btn.textContent = login ? "Log in" : "Continue for free"; } };
+    }catch(err){ er.textContent = login && /wrong email or password/i.test(err.message) ? "Wrong email or password. No account with this email yet? Click “Create one” below, or reset your password." : err.message; er.style.color = ""; er.hidden = false; btn.disabled = false; btn.textContent = login ? "Log in" : "Continue for free"; } };
 }
 /* vérification de l'email : code à 6 chiffres dans la popup (repli : lien de confirmation puis "J'ai confirmé") */
 function codeStep(email, pw, id){
