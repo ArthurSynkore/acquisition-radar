@@ -12,7 +12,7 @@ Le parcours de la landing (inscription, choix de l'app, analyse) est une démo :
 ## Onboarding (landing)
 
 La barre de recherche de la landing lance un vrai scan « light », sans compte :
-1. `POST /webhook/acq-onboard {k:"public", url}` : `url` peut être un lien ou une description. Lit le site, comprend l'ICP / la valeur / l'offre, trouve 12-15 concurrents (Gemini Flash + Serper). Plafond public : 150/jour.
+1. `POST /webhook/acq-onboard {k:"public", url, ts}` (`ts` = jeton Cloudflare Turnstile, captcha invisible, obligatoire ; 6 analyses/IP/jour) : `url` peut être un lien ou une description. Lit le site, comprend l'ICP / la valeur / l'offre, trouve 12-15 concurrents (Gemini Flash + Serper). Plafond public : 150/jour.
 2. `POST /webhook/acq-spy-light {name, domain, hint}` sur les 3 concurrents les plus proches : 1 recherche Google Vidéos (Serper) + stats YouTube (1 unité de quota), 6 vidéos max avec signaux (lien, code, tuto, sponsor). Plafond : 400/jour.
 3. Le résultat est gardé dans `localStorage.radar_onboard` ; « Unlock the full scan » → compte → `start/#results` pour lancer le scan complet.
 
@@ -28,3 +28,11 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 - Short form : `POST /webhook/acq-spy-short {name, domain}` (Apify, 6 TikTok + 8 Instagram, 4 gardés de chaque, cache 7 jours, verrou anti-doublon, plafond 120/jour). Lancé pendant l'onboarding (attente max 45 s), sinon récupéré par le dashboard.
 - Gratuit : 5 concurrents visibles, 2 meilleures vidéos YouTube + meilleure TikTok / Instagram de chaque concurrent floutées.
 - Menu compte (avatar) : prénom/email, scan sauvegardé, déconnexion. Mode dev (`app/?dev`, ou email @signorel.com) : bascule Free / Pro, relancer TikTok/IG, effacer le scan.
+
+## Sécurité du scan gratuit (déc. 2026)
+
+- Les concurrents (étape 1, ~2 centimes) restent sans compte, protégés par Turnstile.
+- Les vidéos (YouTube + TikTok/Instagram) demandent un **ticket** : `POST /webhook/acq-free-scan {at: jeton Supabase, competitors}` (workflow « Lemonspy — Ticket de scan »). n8n vérifie le compte, l'email confirmé, le plan, puis enregistre dans la table n8n `lemonspy_free_scans`.
+- Règles : 1 scan gratuit à vie par personne (email normalisé : points et `+` Gmail ignorés, emails jetables refusés), 2 scans gratuits max par IP et par jour, 3 concurrents. Pro / Agency / dev : 30 scans par jour, 15 concurrents. Ticket valable 7 jours (gratuit) ou 1 jour (Pro).
+- `acq-spy-light` et `acq-spy-short` refusent tout appel sans ticket valide (`{t}`), et seulement pour les domaines du ticket en gratuit.
+- Vérification de l'email : code à 6 chiffres dans la popup (modèle Supabase « Confirm signup » avec `{{ .Token }}`), ou lien de confirmation.

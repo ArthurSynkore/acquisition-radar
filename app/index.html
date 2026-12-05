@@ -1231,12 +1231,23 @@ function prodLoad(){
   S.apps = []; prodRender();
   const missing = spied.filter(c => !(OBD.short || []).some(r => r && r.competitor && r.competitor.domain === c.domain));
   if(missing.length && !prodLoad.busy){ prodLoad.busy = true; S.shortWait = true; prodRender();
-    Promise.all(missing.map(fetchShort)).then(res => { const o = LS.get("radar_onboard", null); if(!o) return;
+    shortTicket(missing).then(t => Promise.all(missing.map(c => fetchShort(c, t)))).then(res => { const o = LS.get("radar_onboard", null); if(!o) return;
       o.short = (o.short || []).concat(res.filter(r => r && r.competitor)); LS.set("radar_onboard", o); S.shortWait = false; prodLoad.busy = false; prodLoad(); }); }
 }
-async function fetchShort(c){
+/* ticket de scan (n8n) : sans lui, TikTok / Instagram refusent l'appel */
+async function shortTicket(list){
+  if(OBD && OBD.ticket && (OBD.ticket_exp || 0) > Date.now()) return OBD.ticket;
+  const r = await LSAuth.ticket(list).catch(() => null);
+  if(!r || !r.ok) return "";
+  const o = LS.get("radar_onboard", null); if(o){ o.ticket = r.ticket; o.ticket_exp = r.expires; LS.set("radar_onboard", o); }
+  if(OBD){ OBD.ticket = r.ticket; OBD.ticket_exp = r.expires; }
+  return r.ticket;
+}
+async function fetchShort(c, t){
+  if(!t) return { competitor:c, posts:[] };
   for(let i = 0; i < 10; i++){
-    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain }) }).then(x => x.json()).catch(() => null);
+    const r = await fetch(API + "/acq-spy-short", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, t }) }).then(x => x.json()).catch(() => null);
+    if(r && r.denied) return { competitor:c, posts:[] };
     if(r && !r.pending){ r.competitor = c; return r; } await new Promise(z => setTimeout(z, 8000));
   }
   return { competitor:c, posts:[] };

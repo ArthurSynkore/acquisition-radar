@@ -16,7 +16,8 @@
     if(/already registered|already exists/i.test(m)) return "This email already has an account. Log in instead.";
     if(/password.*(6|characters)/i.test(m)) return "Use at least 6 characters for your password.";
     if(/email.*not.*confirmed/i.test(m)) return "Confirm your email first: check your inbox.";
-    if(/rate limit|too many/i.test(m)) return "Too many attempts. Wait a minute and try again.";
+    if(/rate limit|too many|security purposes/i.test(m)) return "Too many attempts. Wait a minute and try again.";
+    if(/token.*(expired|invalid)|otp/i.test(m)) return "This code is wrong or expired. Ask for a new one.";
     return m || "Something went wrong. Try again.";
   };
   let profileCache = null;
@@ -48,6 +49,21 @@
     async reset(email){
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app/?reset=1" });
       if(error) throw new Error(nice(error.message)); return true;
+    },
+    // code à 6 chiffres reçu par email (modèle "Confirm signup" de Supabase avec {{ .Token }})
+    async verifyCode(email, code){
+      const { data, error } = await sb.auth.verifyOtp({ email, token:String(code).replace(/\s/g, ""), type:"signup" });
+      if(error) throw new Error(nice(error.message));
+      await Auth.profile(true); return !!data.session;
+    },
+    async resendCode(email){ const { error } = await sb.auth.resend({ type:"signup", email }); if(error) throw new Error(nice(error.message)); return true; },
+    async token(){ const { data } = await sb.auth.getSession(); return data.session ? data.session.access_token : null; },
+    // ticket de scan : n8n vérifie le compte, l'email confirmé, 1 scan gratuit à vie (ou le quota Pro)
+    async ticket(competitors){
+      const at = await Auth.token(); if(!at) return { ok:false, reason:"login" };
+      return fetch("https://n8n.webstorm.fr/webhook/acq-free-scan", { method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ at, competitors:(competitors || []).map(c => ({ domain:c.domain })) }) })
+        .then(r => r.json()).catch(() => ({ ok:false, reason:"network" }));
     },
     async signOut(){ await sb.auth.signOut(); profileCache = null; localStorage.removeItem("radar_user"); },
     async setName(name){ const p = await Auth.profile(); if(!p) return; await sb.from("profiles").update({ name }).eq("id", p.id); profileCache = null; return Auth.profile(true); },
