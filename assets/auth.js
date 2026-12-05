@@ -97,6 +97,17 @@
       if(!data) return null;
       return { ok:true, scan_id:data.id, input:data.input, product:data.product, competitors:data.competitors || [], spy:data.spy || [], short:data.short || undefined, at:data.created_at };
     },
+    // posts enregistrés, liés au compte (table saved_posts) : rien ne casse si la table n'existe pas encore
+    async savedList(){
+      const u = await Auth.user(); if(!u) return null;
+      const { data, error } = await sb.from("saved_posts").select("url,data,created_at").eq("user_id", u.id).order("created_at", { ascending:false }).limit(500);
+      return error ? null : (data || []);
+    },
+    async savedSet(url, data, on){
+      const u = await Auth.user(); if(!u) return false;
+      const q = on ? sb.from("saved_posts").upsert({ user_id:u.id, url, data }, { onConflict:"user_id,url" }) : sb.from("saved_posts").delete().eq("user_id", u.id).eq("url", url);
+      const { error } = await q; return !error;
+    },
     // paiement
     async checkout(plan){
       const p = await Auth.profile(true); const link = PAY[plan] || PAY[String(plan).replace(/_y$/, "")] || PAY.pro;

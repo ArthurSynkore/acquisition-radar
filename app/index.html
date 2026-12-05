@@ -1478,9 +1478,6 @@ async function runDeep(fresh){
       S.deepMem = Object.assign(S.deepMem || {}, { [c.domain]:{ status:d.status, posts:d.posts || [], stats:d.stats || {}, at:Date.now() } }); S.deepRun.left--; prodLoad(); } }));
     runDeep.busy = false; S.deepRun = null; prodRender(); return;
   }
-  const tk = await LSAuth.ticket(list.filter(c => !c.market)).catch(() => null);
-  if(!tk || !tk.ok || tk.plan === "free"){ runDeep.busy = false; S.deepRun = null; prodRender(); if(tk && tk.reason !== "used") toast("Deep scan unavailable: " + ((tk && tk.reason) || "network"), 5000); return; }
-  S.ticket = tk.ticket;
   const kind = (o.product || {}).kind || "";
   const keep = (c, r) => {
     const posts = (r.posts || []).map(x => Object.assign({}, x, { desc:String(x.desc || "").slice(0, 300) }));
@@ -1489,6 +1486,15 @@ async function runDeep(fresh){
     const cur = LS.get("radar_onboard", null); if(cur){ cur.deep = Object.assign(cur.deep || {}, { [c.domain]:v }); try{ localStorage.setItem("radar_onboard", JSON.stringify(cur)); }catch(e){} }
     S.deepRun.left--; prodLoad();
   };
+  // déjà scanné (sur ce compte, sur un autre appareil, ou dans les 6 derniers scans) : on reprend le résultat, rien n'est relancé ni payé
+  const need = [];
+  if(fresh) need.push(...list);
+  else await Promise.all(list.map(async c => { const r = await fetch(API + "/acq-deep-result?k=" + encodeURIComponent(deepKey(c)), { cache:"no-store" }).then(x => x.json()).catch(() => null);
+    if(r && r.status === "done" && (r.posts || []).length) keep(c, r); else need.push(c); }));
+  if(!need.length){ runDeep.busy = false; S.deepRun = null; prodRender(); return; }
+  const tk = await LSAuth.ticket(need.filter(c => !c.market)).catch(() => null);
+  if(!tk || !tk.ok || tk.plan === "free"){ runDeep.busy = false; S.deepRun = null; prodRender(); if(tk && tk.reason !== "used") toast("Deep scan unavailable: " + ((tk && tk.reason) || "network"), 5000); return; }
+  S.ticket = tk.ticket;
   const one = async c => {
     if(c.market) await fetch(API + "/acq-spy-market", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ product:o.product || {}, competitors:o.competitors.map(x => ({ name:x.name })), t:tk.ticket, fresh:!!fresh }) }).catch(() => null);
     else await fetch(API + "/acq-spy-deep", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, aka:c.aka || [], kind, what:c.why || "", t:tk.ticket, fresh:!!fresh }) }).catch(() => null);
@@ -1500,7 +1506,7 @@ async function runDeep(fresh){
     keep(c, { status:"failed", posts:[] });
   };
   // 3 concurrents à la fois (limite de mémoire Apify)
-  const q = list.slice(); await Promise.all([0, 1, 2].map(async () => { while(q.length) await one(q.shift()); }));
+  const q = need.slice(); await Promise.all([0, 1, 2].map(async () => { while(q.length) await one(q.shift()); }));
   runDeep.busy = false; S.deepRun = null; prodRender();
 }
 /* ticket de scan (n8n) : sans lui, TikTok / Instagram refusent l'appel */
@@ -1579,6 +1585,7 @@ function toggleSave(r){
   else delete snaps[r.url];
   LS.set("radar_saved", on ? s.concat(r.url) : s.filter(x => x !== r.url));
   try{ LS.set("radar_saved_posts", snaps); }catch(e){}
+  const u = LS.get("radar_user", null) || {}; if(u.real) LSAuth.savedSet(r.url, snaps[r.url] || null, on).catch(() => {});
   toast(on ? "Saved to your library" : "Removed from saved"); return on;
 }
 
@@ -1644,7 +1651,7 @@ function sideRender(){
     <nav class="sbnav">${nav("overview", ICO.home, "Overview")}${nav("explore", ICO.explore, "Explore", all.length || null)}${nav("best", ICO.trophy, "Best posts")}${nav("saved", ICO.bookmark, "Saved", nSaved || null)}</nav>
     <div class="sbh"><span>Saved searches</span><button class="sbadd" type="button" data-new aria-label="New search" title="New search">${ICO.plus}</button></div>
     <div class="sbsearch">${ss.map(s => { const cur = s.domain === curD, open = cur && !(LS.get("radar_folded", {})[s.domain]);
-      return `<div class="ss ${cur?"cur":""} ${open?"open":""}"><div class="ssrow"><button class="ssb2" ${cur ? `data-fold="${esc(s.domain)}" aria-expanded="${open}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(s.domain)}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>
+      return `<div class="ss ${cur?"cur":""} ${open?"open":""}"><div class="ssrow"><button class="ssb2" ${cur ? `data-proj="${esc(s.domain)}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(s.domain)}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>
         <button class="sstog" type="button" ${cur ? `data-fold="${esc(s.domain)}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`} aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(s.name)}">${ICO.chev}</button></div>
         ${open ? `<div class="sscomp"><button class="sc2 mk ${S.page==="explore" && S.comp==="__market"?"on":""}" ${pro ? (cnt("__market") ? `data-comp="__market"` : `data-nocomp="Same audience"`) : "data-upgrade"}><span class="ic">🎯</span><span>Same audience</span><em>${pro ? (cnt("__market") || (S.deepRun ? "…" : "–")) : "🔒"}</em></button>
         <div class="sbsub">Competitors</div>${comps}</div>` : ""}</div>`; }).join("") || `<p class="sbempty">No search yet.</p>`}</div>
@@ -1765,12 +1772,13 @@ document.addEventListener("change", ev => { const t = ev.target; if(!t.closest |
 document.addEventListener("click", ev => {
   const T = ev.target;
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
-  const el = T.closest("#fBtn,#fReset,#fReset2,[data-new],[data-fold],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
+  const el = T.closest("#fBtn,#fReset,#fReset2,[data-new],[data-fold],[data-proj],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
   ev.stopImmediatePropagation();
   if(el.id === "fBtn"){ S.flt = !S.flt; prodRender(); return; }
   if(el.id === "fReset" || el.id === "fReset2"){ Object.assign(S, { psort:"signal", minv:0, since:0, onlyGem:false, onlyLink:false, onlyX:false, fmt:"", pang:"all" }); S.plats.clear(); prodRender(); return; }
   if(el.id === "sbOpen"){ document.body.classList.toggle("sbo"); return; }
   if(el.dataset.new !== undefined){ newSearch(); return; }
+  if(el.dataset.proj){ const f = LS.get("radar_folded", {}); delete f[el.dataset.proj]; LS.set("radar_folded", f); S.comp = "all"; S.pang = "all"; goPage("overview"); return; }
   if(el.dataset.fold){ const f = LS.get("radar_folded", {}); f[el.dataset.fold] = !f[el.dataset.fold]; LS.set("radar_folded", f); sideRender(); return; }
   if(el.dataset.bm){ const r = S.data.contents.find(x => String(x.id) === el.dataset.bm); if(!r) return; const on = toggleSave(r);
     if($("dlg").open){ el.classList.toggle("on", on); el.innerHTML = (on ? ICO.bookmarkOn : ICO.bookmark) + "<span>" + (on ? "Saved" : "Save") + "</span>"; sideRender(); } else prodRender(); return; }
@@ -1936,8 +1944,14 @@ async function boot(){
   if(!u){ localStorage.removeItem("radar_user"); location.replace("../?login=1"); return; }
   await LSAuth.profile(true); acctBtn();
   LSAuth.listScans().then(l => { S.remote = l; try{ sideRender(); }catch(e){} }).catch(() => {});
+  // posts enregistrés du compte : on les fusionne avec ceux de cet appareil (et on envoie ceux de l'appareil au compte)
+  LSAuth.savedList().then(rows => { if(!rows) return; const loc = LS.get("radar_saved", []), snaps = LS.get("radar_saved_posts", {});
+    rows.forEach(x => { if(!loc.includes(x.url)) loc.push(x.url); if(x.data && !snaps[x.url]) snaps[x.url] = x.data; });
+    loc.filter(u => !rows.some(x => x.url === u)).forEach(u => LSAuth.savedSet(u, snaps[u] || null, true).catch(() => {}));
+    LS.set("radar_saved", loc); try{ LS.set("radar_saved_posts", snaps); }catch(e){} try{ prodRender(); }catch(e){} }).catch(() => {});
   if(qs.get("reset")){ newPassword(); }
-  const o = LS.get("radar_onboard", null);
+  let o = LS.get("radar_onboard", null);
+  if(o && o.test){ localStorage.removeItem("radar_onboard"); o = null; } // un vrai compte n'affiche jamais les données de test
   if(o && !o.test && !o.scan_id){ const id = await LSAuth.saveScan(o).catch(() => null); if(id){ o.scan_id = id; LS.set("radar_onboard", o); } }
   if(!o){ const last = await LSAuth.latestScan().catch(() => null); if(last) LS.set("radar_onboard", last); }
   prodLoad();
