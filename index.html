@@ -246,10 +246,22 @@ section.s{padding:110px 0;position:relative}
 .pdark .plan .desc{margin:0 0 12px;font-size:14px}
 .pdark .plan ul{gap:6px;margin:0 0 16px;font-size:14px}
 .pdark .plan .tagp{left:22px}
-.pdark .plan .btn{width:100%;box-sizing:border-box;border-radius:10px;padding:11px 16px;font-size:14.5px;border-width:1.5px}
-.pdark .plan .btn.line{border-color:var(--ink);background:#fff}
-.pdark .plan .btn.line:hover{background:var(--tint);border-color:var(--ink)}
-.pdark .plan .btn.green{border-color:var(--ink)}
+.pdark .plan .btn{width:100%;box-sizing:border-box;border-radius:11px;padding:11px 16px;font-size:14.5px;font-weight:650;border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);gap:8px;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),background .2s}
+.pdark .plan .btn:after{content:"→";display:inline-block;transform:translateX(-4px);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s}
+.pdark .plan .btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.pdark .plan .btn:hover:after{transform:none;opacity:1}
+.pdark .plan .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink);transition-duration:.06s}
+.pdark .plan .btn:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+.pdark .plan .btn.line{background:#fff;color:var(--ink)}
+.pdark .plan .btn.line:hover{background:#FFF8D6;border-color:var(--ink)}
+.pdark .plan .btn.green{background:var(--lemon);color:var(--ink)}
+.pdark .plan .btn.green:hover{background:#FFE033}
+
+/* Pro mis en valeur : contour jaune, halo et texture pointillée jaune */
+.pdark .plan.hl{border:2px solid var(--lemon);background:radial-gradient(90% 55% at 85% 0%,rgba(255,212,0,.26),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(255,212,0,.14),transparent 75%),#fff;box-shadow:0 0 0 5px rgba(255,212,0,.2),0 0 60px -6px rgba(255,212,0,.45),0 40px 90px -30px rgba(255,212,0,.55);transform:translateY(-6px)}
+.pdark .plan.hl:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(rgba(214,170,0,.42) 1px,transparent 1.5px) 0 0/7px 7px;-webkit-mask:radial-gradient(80% 45% at 80% 0%,#000,transparent 75%);mask:radial-gradient(80% 45% at 80% 0%,#000,transparent 75%)}
+.pdark .plan.hl > :not(.tagp){position:relative}
+.pdark .plan.hl .tagp{background:var(--lemon);border:1.5px solid var(--ink);top:-13px}
 .pdark > .wrap{position:relative;z-index:1}
 .pdark .h2{color:#fff}
 .pdark .lead{color:rgba(255,255,255,.68)}
