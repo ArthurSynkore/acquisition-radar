@@ -233,6 +233,28 @@ section.s{padding:110px 0;position:relative}
 .plans .plan li:before{position:absolute;left:0;top:0}
 .pfoot{margin:26px 0 0;color:var(--mute);font-size:15px}
 
+/* Prix : panneau noir arrondi + lueurs vertes organiques sous les cartes */
+.pdark{position:relative;isolation:isolate;overflow:hidden;max-width:1320px;margin:0 auto;width:calc(100% - 40px);box-sizing:border-box;border-radius:36px;background:#070807;padding:84px 0 92px;color:#fff}
+.pdark > .wrap{position:relative;z-index:1}
+.pdark .h2{color:#fff}
+.pdark .lead{color:rgba(255,255,255,.68)}
+.pdark .bill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.pdark .bill button{color:rgba(255,255,255,.7)}
+.pdark .bill button.on{background:#fff;color:var(--ink)}
+.pdark .pfoot{color:#fff;font-weight:600;text-shadow:0 1px 14px rgba(0,50,20,.75),0 0 2px rgba(0,50,20,.5)}
+.pdark .plan{color:var(--ink);border-color:rgba(255,255,255,.9);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.pdark .plan.hl{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 40px 90px -30px rgba(40,255,140,.55)}
+.pglow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pglow i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.95;will-change:transform;animation:pgDrift 18s ease-in-out infinite alternate}
+.pglow .g1{width:62%;height:62%;left:-10%;bottom:-26%;background:radial-gradient(closest-side,#F4FFF6 0%,#8CFFB4 22%,#19E06A 48%,rgba(0,140,60,.55) 70%,transparent 100%)}
+.pglow .g2{width:46%;height:54%;left:30%;bottom:-30%;background:radial-gradient(closest-side,#FFFFFF 0%,#B6FFD0 18%,#2BF07E 44%,rgba(0,170,80,.5) 72%,transparent 100%);animation-duration:22s;animation-delay:-5s}
+.pglow .g3{width:58%;height:48%;right:-14%;bottom:-18%;background:radial-gradient(closest-side,#E8FFEE 0%,#5CF59A 30%,#0BC45A 55%,rgba(0,110,50,.5) 76%,transparent 100%);animation-duration:26s;animation-delay:-11s}
+.pglow .g4{width:34%;height:34%;left:58%;bottom:14%;background:radial-gradient(closest-side,rgba(120,255,170,.7),rgba(0,200,90,.35) 55%,transparent 100%);animation-duration:20s;animation-delay:-3s}
+.pglow .g5{width:30%;height:30%;left:4%;bottom:26%;background:radial-gradient(closest-side,rgba(60,240,130,.45),transparent 100%);animation-duration:24s;animation-delay:-8s}
+@keyframes pgDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-4%) scale(1.06)}100%{transform:translate(-4%,2%) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.pglow i{animation:none}}
+@media (max-width:860px){.pdark{width:calc(100% - 20px);border-radius:26px;padding:60px 0 70px}.pglow i{filter:blur(44px)}}
+
 .faq{max-width:760px;margin:44px auto 0;text-align:left}
 details{border-bottom:1px solid var(--line);padding:20px 4px}
 details:first-child{border-top:1px solid var(--line)}
@@ -1096,6 +1118,8 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 </section>
 
 <section class="s center" id="pricing" style="padding-top:0">
+  <div class="pdark">
+  <div class="pglow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i></div>
   <div class="wrap">
     <h2 class="h2">Start free. Upgrade when it works.</h2>
     <p class="lead">Your first scan is on us. No credit card.</p>
@@ -1112,6 +1136,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
         <ul><li>Everything in Pro</li><li>5 products or client workspaces</li><li>Up to 30 competitors tracked</li><li>Alerts when a competitor's post or ad takes off <i class="ptag">Soon</i></li><li>Creator lists and CSV export <i class="ptag">Soon</i></li><li>Priority support</li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
     </div>
     <p class="pfoot">One creator partnership that works pays for a year of Pro.</p>
+  </div>
   </div>
 </section>
 
