@@ -66,6 +66,7 @@
       const { error } = await sb.auth.signInWithOAuth({ provider, options:{ redirectTo: back || (location.origin + "/?oauth=1"), queryParams: provider === "google" ? { prompt:"select_account" } : undefined } });
       if(error) throw new Error(nice(error.message)); return true;
     },
+    async deleteScan(id){ const u = await Auth.user(); if(!u || !id) return false; const { error } = await sb.from("scans").delete().eq("id", id).eq("user_id", u.id); return !error; },
     async reset(email){
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app/?reset=1" });
       if(error) throw new Error(nice(error.message)); return true;
