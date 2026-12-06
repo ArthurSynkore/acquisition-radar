@@ -1635,8 +1635,8 @@ async function runDeep(fresh){
   const one = async c => {
     if(c.market) await fetch(API + "/acq-spy-market", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ product:Object.assign({}, o.product || {}, { prefs:o.prefs || {} }), competitors:o.competitors.map(x => ({ name:x.name })), t:tk.ticket, fresh:!!fresh, since:o.since || 0 }) }).catch(() => null);
     else await fetch(API + "/acq-spy-deep", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ name:c.name, domain:c.domain, aka:c.aka || [], kind, what:c.why || "", t:tk.ticket, fresh:!!fresh, since:o.since || 0 }) }).catch(() => null);
-    for(let i = 0; i < 60; i++){
-      await new Promise(z => setTimeout(z, i ? 12000 : 1500)); if(!live()) return;
+    for(let i = 0; i < 45; i++){
+      await new Promise(z => setTimeout(z, i ? 20000 : 2500)); if(!live()) return;
       const r = await fetch(API + "/acq-deep-result?k=" + encodeURIComponent(deepKey(c)) + (o.since ? "&since=" + o.since : ""), { cache:"no-store" }).then(x => x.json()).catch(() => null);
       if(r && (r.status === "done" || r.status === "failed")) return keep(c, r);
     }
@@ -1979,8 +1979,8 @@ function planPosts(){
 }
 async function ensurePlan(force){
   if(!OBD || S.planBusy || (OBD.plan && !force)) return;
-  const P = planPosts();
-  if(P.length < 12 && !force) return;
+  const P = planPosts(), MIN = PRO() ? 12 : 6;
+  if(P.length < MIN && !force) return;
   // pendant le scan complet : on attend d'avoir assez de matière (sauf demande explicite)
   if(!force && S.deepRun && (S.deepRun.total - S.deepRun.left) < Math.ceil(S.deepRun.total / 2) && P.length < 40) return;
   if(force) OBD.planGen = (OBD.planGen || 0) + 1;
@@ -2006,9 +2006,9 @@ function pagePlan(){
   if(!pl){
     if(S.planBusy) return `<div class="pwait"><span class="spin"></span><div><b>Writing your plan of the week…</b><p>The AI is studying the best videos in your market to pick 3 videos for you to post, with hooks and scripts. About a minute.</p></div></div>
       <div class="plays">${[1, 2, 3].map(() => `<div class="play skelp"><i></i><i></i><i></i><i></i></div>`).join("")}</div>`;
-    const n = planPosts().length;
-    return `<div class="pwait"><span>📝</span><div><b>${S.planErr ? esc(S.planErr) : n < 12 ? "Your plan is coming" : "Ready to write your plan"}</b><p>${n < 12 ? `We need a few more videos (${n}/12). The scan is still running: the plan writes itself as soon as there is enough.` : "3 videos to post this week, with hooks and scripts, written from the best videos in your market."}</p>
-      ${n >= 12 || S.planErr ? `<button class="btn dark" type="button" data-plan-go>${S.planErr ? "Try again" : "Write my plan now"}</button>` : `<button class="btn" type="button" data-ptab="feed">See the videos found so far</button>`}</div></div>`;
+    const n = planPosts().length, MIN = PRO() ? 12 : 6;
+    return `<div class="pwait"><span>📝</span><div><b>${S.planErr ? esc(S.planErr) : n < MIN ? "Your plan is coming" : "Ready to write your plan"}</b><p>${n < MIN ? `We need a few more videos (${n}/${MIN}). The scan is still running: the plan writes itself as soon as there is enough.` : "3 videos to post this week, with hooks and scripts, written from the best videos in your market."}</p>
+      ${n >= MIN || S.planErr ? `<button class="btn dark" type="button" data-plan-go>${S.planErr ? "Try again" : "Write my plan now"}</button>` : `<button class="btn" type="button" data-ptab="feed">See the videos found so far</button>`}</div></div>`;
   }
   const plays = (pl.plays || []).slice(0, 3); S.nav = [];
   return `<div class="psum"><span>💡</span><p>${esc(noK(pl.summary))}</p></div>
