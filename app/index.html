@@ -1934,7 +1934,7 @@ function langOf(t){ t = String(t || "");
   const w = t.toLowerCase().replace(/#\S+|@\S+|https?:\S+/g, " ").match(/[a-zàâäçéèêëîïôöùûüÿñßãõáíóú]+/g) || []; if(w.length < 4) return "?";
   const sc = Object.entries(LWS).map(([k, set]) => [k, w.filter(x => set.has(x)).length]).sort((a, b) => b[1] - a[1]);
   return sc[0][1] >= 2 && sc[0][1] > sc[1][1] ? sc[0][0] : "?"; }
-const prefs = () => (OBD && OBD.prefs) || S.pendingPrefs || {};
+const prefs = () => Object.assign({ langs:tuneDefaults().langs }, (OBD && OBD.prefs) || S.pendingPrefs || {});
 const langOk = r => { const L = prefs().langs; if(!L || !L.length || L.includes("all") || S.allLang) return true; if(r._lang === undefined) r._lang = langOf((r.text || "") + " " + (r._hook || "")); return r._lang === "?" || L.includes(r._lang); };
 const TUNE = () => {
   const who = ((OBD && OBD.product && OBD.product.icp) || []).slice(0, 5).map(x => [x, x]);
@@ -1969,7 +1969,7 @@ function tuneClick(el){
     if(el.dataset.tskip !== undefined && S.tuneAns) delete S.tuneAns[Q[S.tuneStep] && Q[S.tuneStep].k];
     S.tuneStep = (S.tuneStep || 0) + 1; const last = S.tuneStep >= Q.length;
     if(!OBD || last) tuneSave(last && !!OBD); // dans le flux : on enregistre à la fin ; pendant la recherche : à chaque étape
-    if(last){ S.tuneStep = 0; S.tuneAns = {}; S.tuneKeys = null; if(OBD) toast("Thanks. Your feed is tuned.", 2500); } }
+    if(last){ S.tuneStep = 0; S.tuneAns = {}; S.tuneKeys = null; S.tuneOpen = false; if(OBD){ OBD.plan = null; const o = LS.get("radar_onboard", null); if(o){ o.plan = null; LS.set("radar_onboard", o); } toast("Languages updated.", 2500); } } }
   if(S.searching) $("view").innerHTML = pageSearching(); else prodRender();
 }
 /* ---------- Plan de la semaine + Hooks : la réponse « quoi poster », écrite par l'IA à partir des vidéos trouvées ---------- */
@@ -2058,7 +2058,7 @@ function pageFeed(){
       <div class="ftools">${tab !== "feed" ? "" : seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow && tab === "feed" ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
         <button type="button" class="ytog lang" data-tune title="Languages, audience, formats">🌐 ${esc(((prefs().langs || ["all"]).includes("all") ? ["All"] : (prefs().langs || [])).map(x => x.toUpperCase()).join(" · ") || "All")}</button>
         ${long.length && tab === "feed" ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
-    ${(() => { const left = OBD && !prefs().done ? (S.tuneKeys || (S.tuneKeys = ["langs","who","formats","goal"].filter(k => prefs()[k] === undefined))) : []; return left.length ? tuneCard(left) : coach(); })()}
+    ${S.tuneOpen ? tuneCard(["langs"]) : coach()}
     <div class="ptabs" role="tablist">${[["plan", "📝 Plan of the week"], ["hooks", "🪝 Hooks"], ["feed", "🎬 All videos" + (nOpen ? " · " + nOpen : "")]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-ptab="${k}">${n}</button>`).join("")}</div>
     ${tab === "plan" ? pagePlan() : tab === "hooks" ? pageHooks() : `
     ${hidLang ? `<p class="lhid">${hidLang} videos in other languages hidden · <button type="button" data-alllang>${S.allLang ? "Hide them again" : "Show them"}</button> · <button type="button" data-tune>Change languages</button></p>` : ""}
@@ -2130,7 +2130,7 @@ document.addEventListener("click", ev => {
       const txt = [p.title, "", "Hook: " + (p.hook || ""), "", ...(p.script || []), "", (p.shots || []).length ? "Film: " + p.shots.join(" · ") : "", p.cta ? "End with: " + p.cta : ""].filter(x => x !== undefined).join("\n");
       navigator.clipboard.writeText(txt).then(() => toast("Copied: hook + script"), () => toast("Couldn't copy")); return; }
     if(tu.dataset.copy !== undefined){ navigator.clipboard.writeText(tu.dataset.copy).then(() => toast("Hook copied"), () => toast("Couldn't copy")); return; }
-    if(tu.dataset.tune !== undefined){ S.tuneKeys = ["langs","who","formats","goal"]; if(OBD){ OBD.prefs = Object.assign({}, OBD.prefs || {}, { done:false }); const o = LS.get("radar_onboard", null); if(o){ o.prefs = OBD.prefs; LS.set("radar_onboard", o); } } S.tuneStep = 0; S.tuneAns = {}; prodRender(); scrollTo({ top:0, behavior:"smooth" }); return; }
+    if(tu.dataset.tune !== undefined){ S.tuneOpen = true; if(OBD){ OBD.prefs = Object.assign({}, OBD.prefs || {}, { done:false }); const o = LS.get("radar_onboard", null); if(o){ o.prefs = OBD.prefs; LS.set("radar_onboard", o); } } S.tuneStep = 0; S.tuneAns = {}; prodRender(); scrollTo({ top:0, behavior:"smooth" }); return; }
     if(tu.dataset.alllang !== undefined){ S.allLang = !S.allLang; prodRender(); return; }
     tuneClick(tu); return; }
   const el = T.closest("[data-fsort],[data-yt],[data-more],[data-pmenu],[data-rescan],[data-del],#fBtn,#fReset,#fReset2,[data-new],[data-fold],[data-proj],#sbOpen,[data-page],[data-best],[data-bm],[data-open-search],[data-comp],[data-pang],[data-upgrade],[data-nocomp],[data-fmt],[data-soon]"); if(!el) return;
@@ -2191,7 +2191,6 @@ function pageSearching(){
   return `<div class="fhead"><div><h1>${esc(s.q)}</h1><p class="lead"><span class="live"><span class="spin"></span>New search · about 1 minute</span></p></div></div>
     <ol class="srch">${steps.map(([t, end], i) => { const st = sec >= end ? "ok" : (i === 0 || sec >= steps[i - 1][1]) ? "run" : ""; return `<li class="${st}"><span class="ck"></span>${esc(t)}</li>`; }).join("")}
       <li class="${PRO() ? "" : "lk"}"><span class="ck"></span>${PRO() ? "Then the full scan starts on its own: every competitor, everything your customers watch" : "Then the first posts from your closest competitors"}</li></ol>
-    ${tuneCard(["langs","formats","goal"]) || `<p class="lead">Thanks. Almost there…</p>`}
     <div class="feed ov4">${Array.from({ length:8 }, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("")}</div>`;
 }
 async function startSearch(q){
@@ -2200,7 +2199,7 @@ async function startSearch(q){
   const real = await LSAuth.user().catch(() => null);
   if(!real){ location.href = "../?login=1"; return; }
   runDeep.gen = (runDeep.gen || 0) + 1; runDeep.busy = false; S.deepRun = null;
-  OBD = null; S.pendingPrefs = tuneDefaults(); S.tuneStep = 0; S.tuneAns = {};
+  OBD = null; S.pendingPrefs = tuneDefaults(); S.tuneStep = 0; S.tuneAns = {}; S.tuneOpen = false;
   S.searching = { q, t0:Date.now() }; S.page = "feed"; prodRender();
   const tick = setInterval(() => { if(!S.searching) return clearInterval(tick); if(S.page === "feed") $("view").innerHTML = pageSearching(); }, 2000);
   const ts = await tsToken().catch(() => "");
