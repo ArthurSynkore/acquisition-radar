@@ -1600,7 +1600,7 @@ async function runDeep(fresh){
   const o = LS.get("radar_onboard", null);
   if(runDeep.busy || !o || !(o.competitors || []).length) return;
   const cur0 = Object.assign({}, o.deep || {}, S.deepMem || {});
-  const all = o.competitors.slice(0, 3).concat([MK]) // économe : les 3 concurrents les plus proches + le marché (≈ 2 $ le scan complet);
+  const all = o.competitors.slice(0, 3).concat([MK]); // économe : les 3 concurrents les plus proches + le marché (≈ 2 $ le scan complet)
   const list = all.filter(c => fresh || !(cur0[c.domain] && ["done","failed"].includes(cur0[c.domain].status)));
   if(!list.length) return;
   // génération : un « Rescan » arrête proprement le scan en cours (ses résultats sont ignorés)
