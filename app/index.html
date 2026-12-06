@@ -759,6 +759,21 @@ body{background:#F6F4EC}
 .dwrong:hover{color:#B42318}
 
 /* flux unique */
+.refs{background:#fff;border:1px solid #ECE8DC;border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.refs .rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.refs .rsug{margin-top:10px}
+.refs .rl{font-size:12.5px;font-weight:700;color:#8A8576;margin-right:2px}
+.refs .rc{display:inline-flex;align-items:center;gap:6px;background:#FFF6C7;border-radius:999px;padding:4px 6px 4px 8px;font-size:13.5px;font-weight:600}
+.refs .rc img{width:16px;height:16px;border-radius:4px}
+.refs .rc .sext{display:inline-flex;color:#6F6C63}
+.refs .rx{border:0;background:transparent;font-size:16px;line-height:1;color:#8A8576;cursor:pointer;padding:0 4px;border-radius:6px}
+.refs .rx:hover,.refs .rx:focus-visible{background:#F3E39A;color:#1d1b16}
+.refs .radd{display:inline-flex;gap:6px;margin-left:auto}
+.refs .radd input{font:inherit;font-size:13.5px;border:1px solid #DDD8C8;border-radius:10px;padding:6px 10px;min-width:220px}
+.refs .rsug button{font:inherit;font-size:13px;border:1px dashed #CFCBBE;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;color:#5b5747}
+.refs .rsug button:hover{border-style:solid;color:#1d1b16}
+.refs .rhint{margin:10px 0 0;font-size:12.5px;color:#8A8576}
+@media (max-width:640px){.refs .radd{margin-left:0;width:100%}.refs .radd input{min-width:0;flex:1}}
 .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
 .fhead h1{margin:0 0 4px;font-size:30px;letter-spacing:-.03em}
 .fhead .lead{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1547,10 +1562,10 @@ function openScan(prefill){
 const PROD = true;
 /* site d'un concurrent (ou recherche Google pour une app « Same audience » sans site connu) */
 const ICO_EXT = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
-const siteOf = (d, name) => d && d !== "__market" ? (/^https?:/.test(d) ? d : "https://" + d) : "https://www.google.com/search?q=" + encodeURIComponent((name || "") + " app");
+const siteOf = (d, name) => d && d !== "__market" && !/^q:/.test(d) ? (/^https?:/.test(d) ? d : "https://" + d) : "https://www.google.com/search?q=" + encodeURIComponent((name || "") + " app");
 const hostOf = d => String(d || "").replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
 const extA = (d, name, cls) => `<a class="${cls || "sext"}" href="${esc(siteOf(d, name))}" target="_blank" rel="noopener" title="Open ${esc(name || hostOf(d))}" aria-label="Open ${esc(name || hostOf(d))}">${ICO_EXT}</a>`;
-const pfav = d => d === "__market" ? "../assets/lemonspy.png" : d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
+const pfav = d => d === "__market" || /^q:/.test(d || "") ? "../assets/lemonspy.png" : d ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(d) + "&sz=128" : "../assets/lemonspy.png";
 const PRO = () => ["pro","agency"].includes((LS.get("radar_user", null) || {}).plan);
 const SOON = ["x","meta_ads"];
 let OBD = null; S.comp = "all"; S.pang = "all";
@@ -1580,8 +1595,8 @@ function prodLoad(){
     deep.__market.posts.forEach(x => { rk[x.platform] = (rk[x.platform] || 0) + 1; push({ competitor:Object.assign({}, MK, { name:x.app || "Other app" }) }, x, rk[x.platform] - 1, x.platform);
       const rec = recs[recs.length - 1]; Object.assign(rec, { author_followers:x.followers ?? null, _gem:!!x.gem, _ratio:x.ratio, _sig2:x.signals || [], _deep:true, _market:true, _short:!!x.short });
       if(x.kind === "slideshow" || x.kind === "carousel"){ rec.kind = "slideshow"; rec.extra = Object.assign({}, rec.extra, { images:(x.images || []).slice(0, 20) }); } }); }
-  const hid = new Set(LS.get("radar_hidden", []));
-  S.data = { apps:[], contents:recs.filter(r => !hid.has(r.url)), runs:[] }; enrich();
+  const hid = new Set(LS.get("radar_hidden", [])), trk = new Set(tracked(OBD).map(c => c.domain));
+  S.data = { apps:[], contents:recs.filter(r => !hid.has(r.url) && !r._market && trk.has(r._comp.domain)), runs:[] }; enrich();
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
   recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
   S.apps = []; prodRender();
@@ -1596,11 +1611,13 @@ const DEEP = () => PRO(); // Pro / Agency (en dev : bascule de plan dans le menu
 const deepKey = c => c.market ? ("__market|" + String(((LS.get("radar_onboard", null) || {}).product || {}).domain || "").trim().toLowerCase()).slice(0, 200) : (String(c.name || "").trim().toLowerCase() + "|" + String(c.domain || "").trim().toLowerCase()).slice(0, 200);
 // « même audience » : autres apps / jeux, hors concurrents connus, qui visent la même audience (scan marché)
 const MK = { name:"Same audience", domain:"__market", type:"market", market:true, overlap:0 };
+/* apps suivies : celles que l'utilisateur a ajoutées, puis les 3 concurrents les plus proches (sauf ceux qu'il a retirés). C'est la seule source du flux et du plan. */
+const tracked = o => { const cs = ((o || {}).competitors || []).filter(c => !c.removed); return cs.filter(c => c.added).concat(cs.filter(c => !c.added).slice(0, 3)).slice(0, 10); };
 async function runDeep(fresh){
   const o = LS.get("radar_onboard", null);
   if(runDeep.busy || !o || !(o.competitors || []).length) return;
   const cur0 = Object.assign({}, o.deep || {}, S.deepMem || {});
-  const all = o.competitors.slice(0, 3).concat([MK]); // économe : les 3 concurrents les plus proches + le marché (≈ 2 $ le scan complet)
+  const all = tracked(o); // seulement les apps suivies (≈ 0,35 $ chacune) ; le scan « même audience » est retiré (trop de hors-sujet)
   const list = all.filter(c => fresh || !(cur0[c.domain] && ["done","failed"].includes(cur0[c.domain].status)));
   if(!list.length) return;
   // génération : un « Rescan » arrête proprement le scan en cours (ses résultats sont ignorés)
@@ -1644,7 +1661,7 @@ async function runDeep(fresh){
   };
   // 6 scans à la fois (compte Apify payant : plus de mémoire)
   const q = need.slice(); await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while(q.length && live()) await one(q.shift()); }));
-  if(live()){ runDeep.busy = false; S.deepRun = null; prodRender(); }
+  if(live()){ runDeep.busy = false; S.deepRun = null; prodRender(); if(runDeep.again){ runDeep.again = false; setTimeout(() => runDeep(false), 300); } }
 }
 /* ticket de scan (n8n) : sans lui, TikTok / Instagram refusent l'appel */
 async function shortTicket(list){
@@ -2058,7 +2075,7 @@ function pageFeed(){
       <div class="ftools">${tab !== "feed" ? "" : seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow && tab === "feed" ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
         <button type="button" class="ytog lang" data-tune title="Languages, audience, formats">🌐 ${esc(((prefs().langs || ["all"]).includes("all") ? ["All"] : (prefs().langs || [])).map(x => x.toUpperCase()).join(" · ") || "All")}</button>
         ${long.length && tab === "feed" ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
-    ${S.tuneOpen ? tuneCard(["langs"]) : coach()}
+    ${S.tuneOpen ? tuneCard(["langs"]) : refBar()}
     <div class="ptabs" role="tablist">${[["plan", "📝 Plan of the week"], ["hooks", "🪝 Hooks"], ["feed", "🎬 All videos" + (nOpen ? " · " + nOpen : "")]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-ptab="${k}">${n}</button>`).join("")}</div>
     ${tab === "plan" ? pagePlan() : tab === "hooks" ? pageHooks() : `
     ${hidLang ? `<p class="lhid">${hidLang} videos in other languages hidden · <button type="button" data-alllang>${S.allLang ? "Hide them again" : "Show them"}</button> · <button type="button" data-tune>Change languages</button></p>` : ""}
@@ -2068,6 +2085,35 @@ function pageFeed(){
     ${out.length > lim ? `<div class="fmore"><button class="btn" type="button" data-more>Show more (${out.length - lim} left)</button></div>` : ""}
     ${!shown.length && !busy ? `<div class="empty2"><b>Nothing here yet.</b><p>${pro ? "Rescan this project to look again." : "Your scan found no short videos yet."}</p>${pro ? `<button class="btn dark" data-rescan>Rescan</button>` : ""}</div>` : ""}`}`;
 }
+/* apps suivies : retirer, ajouter (nom ou site), suggestions issues de la recherche de concurrents */
+function refBar(){
+  const o = OBD || {}, T = tracked(o), sug = (o.competitors || []).filter(c => !c.removed && !T.includes(c)).slice(0, 8);
+  return `<div class="refs"><div class="rrow"><span class="rl">Tracking</span>${T.map(c => `<span class="rc"><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'">${esc(c.name)}${extA(c.domain, c.name)}<button type="button" class="rx" data-unref="${esc(c.domain)}" aria-label="Stop tracking ${esc(c.name)}" title="Stop tracking">×</button></span>`).join("")}
+    <form class="radd" data-radd><input name="r" placeholder="Add an app: name or website" aria-label="Add an app to track" autocomplete="off" maxlength="80"><button class="btn sm dark" type="submit">Add</button></form></div>
+    ${sug.length ? `<div class="rrow rsug"><span class="rl">Suggestions</span>${sug.map(c => `<button type="button" data-addref="${esc(c.domain)}" title="${esc(c.why || "")}">+ ${esc(c.name)}</button>`).join("")}</div>` : ""}
+    <p class="rhint">Posts, hooks and the plan come only from the apps you track. Add the ones your customers already use, even outside your category.</p></div>`;
+}
+function refSave(fn){ const o = LS.get("radar_onboard", null); if(!o) return; fn(o); o.plan = null; o.planGen = (o.planGen || 0) + 1; LS.set("radar_onboard", o);
+  if(runDeep.busy) runDeep.again = true; S.shown = 40; prodLoad(); }
+function refSet(domain, on){
+  if(on && !PRO()) return upgrade();
+  refSave(o => { const c = (o.competitors || []).find(x => x.domain === domain); if(!c) return; c.added = !!on; c.removed = !on; });
+  toast(on ? "Added. Its posts arrive in a few minutes." : "Removed from your feed and your plan.", 3500);
+}
+function refAdd(txt){
+  txt = String(txt || "").trim().slice(0, 80); if(txt.length < 2) return;
+  if(!PRO()) return upgrade();
+  const isUrl = /^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(txt.replace(/^https?:\/\//, ""));
+  const host = isUrl ? hostOf(txt) : "", slug = txt.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const name = isUrl ? host.split(".")[0].replace(/^./, m => m.toUpperCase()) : txt;
+  const domain = host || "q:" + slug;
+  const o = LS.get("radar_onboard", null); if(!o) return;
+  const ex = (o.competitors || []).find(c => c.domain === domain || String(c.name || "").toLowerCase() === name.toLowerCase());
+  if(ex) return refSet(ex.domain, true);
+  refSave(x => { x.competitors = [{ name, domain, added:true, type:"added", why:"" }].concat(x.competitors || []); });
+  toast(name + " added. Its posts arrive in a few minutes.", 3500);
+}
+document.addEventListener("submit", ev => { const f = ev.target.closest("[data-radd]"); if(!f) return; ev.preventDefault(); refAdd(f.elements.r.value); });
 /* projet : relancer (efface les anciens résultats) ou supprimer */
 function projMenu(btn){
   if($("pmenu")){ $("pmenu").remove(); return; }
@@ -2080,7 +2126,7 @@ function rescan(){
   if(!PRO()) return upgrade();
   if($("rsc")) $("rsc").remove();
   document.body.insertAdjacentHTML("beforeend", `<div class="upg" id="rsc" role="dialog" aria-label="Rescan"><div class="upgc nsc"><button class="x" type="button" aria-label="Close" id="rscX">×</button>
-    <h3>Rescan ${esc(prodName())}?</h3><p>The current results are cleared. A fresh scan runs on every competitor and on what your customers watch. About 5 to 10 minutes: new posts appear as they come.</p>
+    <h3>Rescan ${esc(prodName())}?</h3><p>The current results are cleared. A fresh scan runs on the apps you track. About 5 minutes: new posts appear as they come.</p>
     <div class="rsb"><button class="btn dark" type="button" id="rscGo">Clear and rescan</button><button class="btn" type="button" id="rscNo">Cancel</button></div></div></div>`);
   const close = () => $("rsc") && $("rsc").remove();
   $("rscX").onclick = close; $("rscNo").onclick = close; $("rsc").onclick = e => { if(e.target.id === "rsc") close(); };
@@ -2122,6 +2168,8 @@ document.addEventListener("click", ev => {
   if(S.flt && !T.closest(".fwrap")){ S.flt = false; prodRender(); return; }
   if(T.closest("#coachOk")){ LS.set("radar_coach", 1); prodRender(); return; }
   if($("pmenu") && !T.closest("#pmenu,[data-pmenu]")) $("pmenu").remove();
+  const rf = T.closest("[data-unref],[data-addref]");
+  if(rf){ ev.stopImmediatePropagation(); if(rf.dataset.unref !== undefined) refSet(rf.dataset.unref, false); else refSet(rf.dataset.addref, true); return; }
   const tu = T.closest("[data-tq],[data-tnext],[data-tune],[data-alllang],[data-ptab],[data-plan-go],[data-copy-play],[data-copy]");
   if(tu){ ev.stopImmediatePropagation();
     if(tu.dataset.ptab){ S.ptab = tu.dataset.ptab; prodRender(); return; }
@@ -2190,7 +2238,7 @@ function pageSearching(){
   const steps = [["Reading " + s.q, 6], ["Understanding who buys it", 20], ["Finding your competitors and your ICP", 999]];
   return `<div class="fhead"><div><h1>${esc(s.q)}</h1><p class="lead"><span class="live"><span class="spin"></span>New search · about 1 minute</span></p></div></div>
     <ol class="srch">${steps.map(([t, end], i) => { const st = sec >= end ? "ok" : (i === 0 || sec >= steps[i - 1][1]) ? "run" : ""; return `<li class="${st}"><span class="ck"></span>${esc(t)}</li>`; }).join("")}
-      <li class="${PRO() ? "" : "lk"}"><span class="ck"></span>${PRO() ? "Then the full scan starts on its own: every competitor, everything your customers watch" : "Then the first posts from your closest competitors"}</li></ol>
+      <li class="${PRO() ? "" : "lk"}"><span class="ck"></span>${PRO() ? "Then the full scan starts on its own on your closest competitors. Add or remove apps any time" : "Then the first posts from your closest competitors"}</li></ol>
     <div class="feed ov4">${Array.from({ length:8 }, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("")}</div>`;
 }
 async function startSearch(q){
