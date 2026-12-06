@@ -759,6 +759,15 @@ body{background:#F6F4EC}
 .dwrong:hover{color:#B42318}
 
 /* flux unique */
+.rstrip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;color:#6F6C63}
+.rstrip .rc{display:inline-flex;align-items:center;background:#fff;border:1px solid #ECE8DC;border-radius:999px;padding:2px 2px 2px 4px}
+.rstrip .rc.on{background:#FFF6C7;border-color:#F0D64A}
+.rstrip .rcb{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:#1d1b16;cursor:pointer;padding:3px 4px}
+.rstrip .rcb img{width:16px;height:16px;border-radius:4px}
+.rstrip .rx{border:0;background:transparent;font-size:15px;line-height:1;color:#8A8576;cursor:pointer;padding:2px 6px;border-radius:999px}
+.rstrip .rx:hover,.rstrip .rx:focus-visible{background:#F3E39A;color:#1d1b16}
+.rstrip .radd input{font:inherit;font-size:13.5px;border:1px dashed #CFCBBE;border-radius:999px;padding:5px 12px;width:150px;background:transparent}
+.rstrip .radd input:focus{border-style:solid;width:220px;outline:2px solid #F0D64A;outline-offset:1px}
 .refs{background:#fff;border:1px solid #ECE8DC;border-radius:14px;padding:12px 14px;margin:0 0 16px}
 .refs .rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .refs .rsug{margin-top:10px}
@@ -1880,10 +1889,10 @@ function pageExplore(){
   const longPill = pc.youtube ? `<button class="pill chk longp ${LONGON()?"sel":""}" data-plat="youtube" title="Long YouTube videos are hidden by default"><span class="ck"></span>Long videos <small>${pc.youtube}</small></button>` : "";
   const fmts = `<div class="fmts" role="group" aria-label="Format">${[["","All formats",fc.video+fc.slideshow+fc.post],["video","🎬 Videos",fc.video],["slideshow","🖼️ Slideshows",fc.slideshow],["post","📝 Posts & images",fc.post]].filter(([k,,n]) => !k || n || S.fmt === k).map(([k,n,c]) => `<button class="fm ${S.fmt===k?"on":""}" data-fmt="${k || "all"}" aria-pressed="${S.fmt===k}">${n}<span class="c">${c}</span></button>`).join("")}</div>`;
   const skel = n => Array.from({length:n}, () => `<div class="skel"><span></span><i></i><i></i></div>`).join("");
-  const title = S.comp === "__market" ? "Other apps and games reaching your users" : S.comp !== "all" ? "What brings them users" : "What brings your competitors users";
+  const title = S.comp !== "all" ? "What brings them users" : "What brings users to these apps";
   return `${headScope()}
     <div class="ptop"><div><h1>${title}</h1><p class="lead">${L.length} posts · ${fmt(tv)} views · ${crs} creators${L.filter(r => r._gem).length ? ` · <b>${L.filter(r => r._gem).length} hidden gems</b>` : ""}</p></div>
-      <div class="ptools">${fltBtn()}<button class="btn soonb" type="button" data-soon>🖼️ Create my slideshows <em>Coming soon</em></button></div></div>
+      <div class="ptools">${fltBtn()}</div></div>
     ${S.deepRun ? `<p class="deepbar"><span class="spin"></span>Deep scan running · ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} scans done. New posts appear as they come in.</p>` : ""}
     <div class="frow">${pills.replace(/<\/div>$/, longPill + "</div>")}${fmts}</div>
     ${Object.keys(ac).length > 1 ? `<div class="achips"><button class="${S.pang==="all"?"on":""}" data-pang="all">All angles</button>${Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(([k,n]) => `<button class="${S.pang===k?"on":""}" data-pang="${k}">${ANGLE[k].em} ${esc(ANGLE[k].n)}<span>${n}</span></button>`).join("")}</div>` : ""}
@@ -2120,6 +2129,13 @@ function pageFeed(){
     ${!shown.length && !busy ? `<div class="empty2"><b>Nothing here yet.</b><p>${pro ? "Rescan this project to look again." : "Your scan found no short videos yet."}</p>${pro ? `<button class="btn dark" data-rescan>Rescan</button>` : ""}</div>` : ""}`}`;
 }
 /* apps suivies : retirer, ajouter (nom ou site), suggestions issues de la recherche de concurrents */
+/* une seule ligne : les apps étudiées (clic = filtrer sur elle, × = retirer), un champ pour en ajouter une */
+function refStrip(){
+  const T = tracked(OBD || {});
+  if(S.refsBusy) return `<div class="rstrip"><span class="spin"></span><span>Choosing the apps worth studying…</span></div>`;
+  return `<div class="rstrip">${T.map(c => `<span class="rc ${S.comp === c.domain ? "on" : ""}" title="${esc((FAM[c.type] || "") + (c.why ? ": " + c.why : ""))}"><button type="button" class="rcb" data-comp="${esc(c.domain)}"><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'">${esc(c.name)}</button><button type="button" class="rx" data-unref="${esc(c.domain)}" aria-label="Stop studying ${esc(c.name)}" title="Remove">×</button></span>`).join("")}
+    <form class="radd" data-radd><input name="r" placeholder="+ Add an app" aria-label="Add an app to study" autocomplete="off" maxlength="80"></form></div>`;
+}
 function refBar(){
   const o = OBD || {}, T = tracked(o), sug = (o.competitors || []).filter(c => !c.removed && !T.includes(c)).slice(0, 8);
   if(S.refsBusy) return `<div class="refs"><div class="rrow"><span class="spin"></span><b>Choosing the apps worth studying</b><span class="rhint" style="margin:0">Your competitors, the apps your customers already pay for, and the ones that grew with creators. Each one is checked on TikTok first. About 1 minute.</span></div></div>`;
@@ -2189,8 +2205,7 @@ function prodRender(){
   if(S.searching && S.page !== "saved"){ $("view").innerHTML = pageSearching(); document.body.classList.remove("sbo"); return; }
   if(!OBD || !(OBD.competitors||[]).length){
     $("view").innerHTML = `<div class="empty2 big"><h1>No search yet</h1><p class="lead">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
-  $("view").innerHTML = S.page === "saved" ? pageSaved() : pageFeed();
-  if(OBD && !OBD.plan && !S.planBusy && !S.planErr) setTimeout(() => ensurePlan(false), 50);
+  $("view").innerHTML = S.page === "saved" ? pageSaved() : refStrip() + pageExplore();
   document.body.classList.remove("sbo");
 }
 function goPage(p){ S.page = p; S.flt = false; prodRender(); $("view").scrollTo ? scrollTo({top:0}) : 0; }
@@ -2242,7 +2257,7 @@ document.addEventListener("click", ev => {
   if(el.dataset.fmt){ S.fmt = el.dataset.fmt === "all" ? "" : el.dataset.fmt; prodRender(); return; }
   if(el.dataset.upgrade !== undefined){ upgrade(); return; }
   if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
-  if(el.dataset.comp){ goPage("feed"); return; }
+  if(el.dataset.comp){ S.comp = S.comp === el.dataset.comp ? "all" : el.dataset.comp; goPage("feed"); return; }
   if(el.dataset.pang){ S.pang = el.dataset.pang; prodRender(); }
 }, true);
 
