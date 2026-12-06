@@ -794,70 +794,117 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .hw-out3 > div{padding-top:30px}
 }
 
-/* ---- 03 : le dashboard, annoté ---- */
+/* ---- 03 : ce que Lemonspy trouve (3 versions, sélecteur ?versions) ---- */
 .ls-inside{padding:40px 0 0}
-.ls-dtrack{position:relative;height:300vh;margin-top:10px}
-.ls-dstage{position:sticky;top:max(70px,calc(50vh - 370px));padding:96px 0 30px}
-.ls-dash{position:relative;width:calc(100% - 236px);display:grid;grid-template-columns:160px minmax(0,1fr) 270px;border:2px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;height:560px;font-size:13px}
-.ls-d-side{border-right:1.5px solid var(--line);padding:16px 12px;background:var(--tint)}
-.ls-d-logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;margin-bottom:18px}
-.ls-d-logo img{width:22px;height:22px}
-.ls-d-side h5{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600}
-.ls-d-c{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-weight:550}
-.ls-d-c.on{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
-.ls-d-c i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#fff;flex:none}
-.ls-d-c span{margin-left:auto;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
-.ls-d-main{padding:16px 18px;overflow:hidden}
-.ls-d-top{display:flex;align-items:center;gap:6px;margin-bottom:14px}
-.ls-d-top b{font-size:16px;margin-right:8px;letter-spacing:-.02em}
-.ls-d-pill{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:550;font-size:12px}
-.ls-d-pill.on{border-color:var(--ink);background:var(--ink);color:#fff}
-.ls-d-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.ls-d-card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.ls-d-card.sel{border:2px solid var(--ink)}
-.ls-d-th{height:168px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:-.01em}
-.ls-d-th em{position:absolute;top:8px;left:8px;font-style:normal;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:0 7px}
-.ls-d-th s{position:absolute;top:8px;right:8px;text-decoration:none;font-size:11px;font-weight:600;color:#fff;opacity:.85}
-.ls-d-meta{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.ls-d-meta b{font-size:14px;font-variant-numeric:tabular-nums}
-.ls-d-meta span{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ls-d-meta .ls-visit{font-size:11.5px;white-space:nowrap}
-.ls-d-det{border-left:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.ls-d-who{display:flex;gap:10px;align-items:center}
-.ls-d-who .ls-av{background:var(--lemon);color:var(--ink);width:34px;height:34px}
-.ls-d-who b{display:block;font-size:14px}
-.ls-d-who small{color:var(--mute)}
-.ls-d-st{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:10px}
-.ls-d-st div{padding:8px 10px;font-size:11.5px;color:var(--mute)}
-.ls-d-st div+div{border-left:1.5px solid var(--line)}
-.ls-d-st b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.02em}
-.ls-d-vis{display:flex;align-items:baseline;gap:8px;border-radius:10px;background:var(--lemon);padding:10px 12px}
-.ls-d-vis b{font-size:24px;letter-spacing:-.04em;line-height:1}
-.ls-d-vis span{font-size:12px}
-.ls-d-box{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
-.ls-d-box h6{margin:0 0 4px;font-size:11.5px;color:var(--mute);font-weight:600}
-.ls-d-box p{margin:0;font-size:14px;font-weight:600;line-height:1.3}
-.ls-d-box ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--body)}
-.ls-d-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);background:var(--lemon);border-radius:999px;padding:10px;font-weight:700;font-size:14px}
-.ls-d-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ls-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
-.ls-arrows path{fill:none;stroke:var(--marker);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.ls-ann{position:absolute;z-index:4;font-family:"Kalam",cursive;font-weight:700;font-size:21px;line-height:1.15;color:var(--ink);max-width:250px;opacity:0;transition:opacity .35s}
-.ls-ann.on{opacity:1}
-.ls-ann small{display:block;font-weight:400;font-size:17px;color:var(--pencil)}
-.ls-ann[data-a="1"]{left:200px;top:2px}
-.ls-ann[data-a="2"],.ls-ann[data-a="3"]{right:0;top:300px;width:206px}
-.ls-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 0 120px}
+.lsv{display:none;margin-top:56px}
+.lsv.on{display:block}
+.ls-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:48px 0 120px}
 .ls-cta p{margin:0;color:var(--body);font-size:17px}
 .ls-cta .btn{background:var(--lemon);color:var(--ink);border:2px solid var(--ink)}
 .ls-cta .btn:hover{background:#FFE14D}
+.ls-av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lemon);border:1.5px solid var(--ink);font-weight:700;font-size:13px;flex:none}
 
-@media (max-width:980px){
-  .ls-dash{grid-template-columns:minmax(0,1fr) 280px}
-  .ls-d-side{display:none}
-  .ls-ann[data-a="1"]{left:0}
-  .ls-dash{grid-template-columns:minmax(0,1fr) 270px}
-}
+/* sélecteur de version */
+.lsv-sw{position:fixed;top:84px;right:16px;z-index:45;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:var(--ink);box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.lsv-sw span{color:#9A968B;font-size:12px;font-weight:600;padding:0 8px 0 10px}
+.lsv-sw button{white-space:nowrap;border:0;background:none;color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
+.lsv-sw button.on{background:var(--lemon);color:var(--ink)}
+@media (max-width:640px){.lsv-sw{top:auto;bottom:14px;right:50%;transform:translateX(50%)}.lsv-sw span{display:none}.lsv-sw button{font-size:12px;padding:7px 9px}}
+
+/* vignette vidéo commune (format vertical) */
+.vthumb{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;isolation:isolate}
+.vthumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 30%,transparent 55%,rgba(0,0,0,.65));z-index:-1}
+.vthumb .net{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:6px;background:#fff;padding:3px;object-fit:contain}
+.vthumb em{position:absolute;top:11px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:var(--lemon);color:var(--ink);border-radius:999px;padding:1px 8px}
+.vthumb .cap{margin:0;text-align:center;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+
+/* ===== V1 : le mur ===== */
+.v1-wall{overflow:hidden;display:grid;gap:18px;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.v1-row{display:flex;gap:18px;width:max-content;animation:v1m 60s linear infinite}
+.v1-row.rev{animation-direction:reverse;animation-duration:70s}
+.v1-wall:hover .v1-row{animation-play-state:paused}
+@keyframes v1m{to{transform:translateX(-50%)}}
+.v1-card{width:210px;flex:none;border:2px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;transition:transform .25s}
+.v1-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.v1-card .vthumb{border-radius:0;aspect-ratio:9/13}
+.v1-meta{padding:10px 12px 12px;display:grid;gap:6px}
+.v1-vis{display:inline-flex;align-items:baseline;gap:6px;justify-self:start;background:var(--lemon);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.v1-vis b{font-size:16px;letter-spacing:-.03em}
+.v1-meta small{color:var(--mute);font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.v1-meta small b{color:var(--ink);font-weight:600}
+.v1-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;border-top:2px solid var(--ink);padding-top:26px}
+.v1-facts b{display:block;font-size:40px;line-height:1;letter-spacing:-.01em}
+.v1-facts span{display:block;margin-top:8px;color:var(--body);font-size:16px;max-width:28ch}
+@media (max-width:760px){.v1-facts{grid-template-columns:1fr;gap:20px}.v1-card{width:170px}}
+@media (prefers-reduced-motion:reduce){.v1-row{animation:none}.v1-wall{overflow-x:auto}}
+
+/* ===== V2 : leur post → ta version ===== */
+.v2-tabs{display:inline-flex;gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.v2-tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--body);cursor:pointer}
+.v2-tabs button.on{background:var(--ink);color:#fff}
+.v2-grid{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.1fr);gap:16px;align-items:center;margin-top:30px}
+.v2-lab{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.v2-post{display:grid;grid-template-columns:200px minmax(0,1fr);border:2px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;transition:opacity .25s}
+.v2-vid{border-radius:0}
+.v2-vid p{font-size:18px}
+.v2-info{padding:18px;display:flex;flex-direction:column;gap:14px}
+.v2-who{display:flex;gap:10px;align-items:center}
+.v2-who b{display:block;font-size:15px}
+.v2-who small{color:var(--mute);font-size:13px}
+.v2-vis{background:var(--lemon);border-radius:14px;padding:14px}
+.v2-vis b{display:block;font-size:40px;letter-spacing:-.05em;line-height:1}
+.v2-vis span{font-size:13px;font-weight:500}
+.v2-row{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--mute)}
+.v2-row b{color:var(--ink)}
+.v2-tags{display:flex;flex-wrap:wrap;gap:6px}
+.v2-tags i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
+.v2-mid{text-align:center}
+.v2-mid span{display:block;font-size:22px;line-height:1.1;transform:rotate(-4deg)}
+.v2-mid svg{width:120px;height:60px;fill:none;stroke:var(--marker);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.v2-note{position:relative;background-color:var(--paper);background-image:repeating-linear-gradient(180deg,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px);background-position:0 18px;border-radius:4px;padding:26px 28px 22px;transform:rotate(1.2deg);box-shadow:0 1px 0 rgba(60,45,0,.08),0 22px 40px -26px rgba(60,45,0,.45);transition:opacity .25s}
+.v2-nt{margin:0 0 10px;font-size:15px;color:var(--pencil)}
+.v2-note dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px 12px}
+.v2-note dt{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pencil);padding-top:3px}
+.v2-note dd{margin:0;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.v2-note dd.hk{font-family:"Kalam",cursive;font-weight:700;font-size:21px;line-height:1.2}
+.v2-note dd mark{background:linear-gradient(transparent 55%,var(--lemon) 55%);color:inherit}
+.v2-fade{opacity:0}
+@media (max-width:1060px){.v2-grid{grid-template-columns:1fr}.v2-mid{display:flex;align-items:center;justify-content:center;gap:10px}.v2-mid svg{transform:rotate(90deg);width:70px}}
+@media (max-width:560px){.v2-post{grid-template-columns:1fr}.v2-vid{aspect-ratio:4/3}.v2-tabs{display:flex;overflow-x:auto}.v2-tabs button{white-space:nowrap;padding:8px 12px}}
+
+/* ===== V3 : le classement ===== */
+.v3-wrap{position:relative}
+.v3-board{border:2px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden;width:calc(100% - 230px)}
+.v3-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 22px;border-bottom:1.5px solid var(--line)}
+.v3-head b{font-size:18px;letter-spacing:-.02em}
+.v3-head span{color:var(--mute);font-size:13.5px}
+.v3-head .v3-sort{margin-left:auto;color:var(--ink);font-weight:600;background:var(--lemon);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.v3-cols,.v3-list li{display:grid;grid-template-columns:34px minmax(0,1fr) 90px 220px;gap:16px;align-items:center;padding:0 22px}
+.v3-cols{padding-top:10px;padding-bottom:10px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.v3-list{list-style:none;margin:0;padding:0}
+.v3-list li{padding-top:12px;padding-bottom:12px;border-top:1.5px solid var(--line)}
+.v3-list li.bad{background:var(--tint)}
+.v3-rk{font-size:20px;font-weight:700;letter-spacing:-.04em;color:var(--soft)}
+.v3-list li:first-child .v3-rk{color:var(--ink)}
+.v3-post{display:flex;gap:14px;align-items:center;min-width:0}
+.v3-post .vthumb{width:46px;flex:none;border-radius:9px;padding:0}
+.v3-post .vthumb .net{width:16px;height:16px;top:auto;bottom:5px;left:5px;border-radius:4px;padding:2px}
+.v3-post p{margin:0;font-weight:600;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3-post small{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-top:3px}
+.v3-post small i{font-style:normal;font-size:11px;font-weight:700;background:var(--lemon);color:var(--ink);border-radius:999px;padding:0 7px}
+.v3-c-v,.v3-vw{text-align:right}
+.v3-vw{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.v3-bar{display:flex;align-items:center;gap:10px}
+.v3-bar span{flex:1;height:12px;border-radius:999px;background:#F1EEE4;overflow:hidden}
+.v3-bar span i{display:block;height:100%;width:0;background:var(--lemon);border-right:2px solid var(--ink);border-radius:999px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.v3-board.go .v3-bar span i{width:var(--w)}
+.v3-bar b{width:58px;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.v3-ann{position:absolute;right:0;width:200px;font-size:21px;line-height:1.15;margin:0}
+.v3-ann small{display:block;font-weight:400;font-size:17px;color:var(--pencil);margin-top:4px}
+.v3-ann:before{content:"";position:absolute;left:-46px;top:12px;width:38px;height:4px;border-radius:4px;background:var(--marker)}
+@media (max-width:980px){.v3-board{width:100%}.v3-ann{position:static;width:auto;margin:20px 0 0 4px}.v3-ann:before{display:none}}
+@media (max-width:640px){.v3-cols,.v3-list li{grid-template-columns:24px minmax(0,1fr) 110px;gap:10px;padding-left:14px;padding-right:14px}.v3-c-v,.v3-vw{display:none}.v3-bar span{display:none}.v3-post .vthumb{width:36px}.v3-post p{font-size:14px}}
+
 @media (max-width:860px){
   .ls-pain{padding-top:110px}
   .ls-pain-grid{margin-left:0}
@@ -868,15 +915,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
   .ls-tr-top,.ls-tr-stats{padding-left:0}
   .ls-flop-note{position:static;width:auto;margin-top:12px;transform:none}
   .ls-pain-grid.go .ls-traffic{transform:rotate(-1.5deg)}
-  .ls-dtrack{height:auto}
-  .ls-dstage{position:static;padding:0}
-  .ls-dash{grid-template-columns:1fr;height:auto;width:100%}
-  .ls-d-main{display:none}
-  .ls-d-det{border-left:0}
-  .ls-arrows{display:none}
-  .ls-ann{position:static;opacity:1;max-width:none;margin:0 0 14px;text-align:left!important;padding-left:30px;text-indent:-30px}
-  .ls-ann:before{content:attr(data-a);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--lemon);border:1.5px solid var(--ink);font-family:"Geist",sans-serif;font-size:12px;text-indent:0}
-  .ls-anns{display:block;margin-top:22px}
 }
 @media (max-width:560px){
   .ls-note{padding:28px 20px 24px 54px;background-image:linear-gradient(90deg,transparent 38px,rgba(200,70,50,.35) 38px,rgba(200,70,50,.35) 39.5px,transparent 39.5px),repeating-linear-gradient(180deg,transparent 0,transparent 37px,var(--rule) 37px,var(--rule) 38px)}
@@ -1070,48 +1108,78 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 <section class="ls-inside" id="inside">
   <div class="wrap ls-w">
     <h2 class="ls-h">See what actually sends users to your competitors.</h2>
-    <p class="ls-sub">This is your dashboard after a scan. Every post comes with its hook, the signals behind it and an estimate of the visitors it sent.</p>
-    <div class="ls-dtrack" id="dashTrack">
-      <div class="ls-dstage" id="dashStage">
-        <div class="ls-dash" aria-label="Lemonspy dashboard example">
-          <aside class="ls-d-side">
-            <div class="ls-d-logo"><img src="assets/lemonspy.png" alt="">Lemonspy</div>
-            <h5>Your market</h5>
-            <div class="ls-d-c on"><i style="background:#5B5BD6">F</i>Formloop<span>14</span></div>
-            <div class="ls-d-c"><i style="background:#0F9D7A">S</i>Surveyo<span>11</span></div>
-            <div class="ls-d-c"><i style="background:#E0662F">Q</i>Quillform<span>9</span></div>
-            <div class="ls-d-c"><i style="background:#1F2937">A</i>Askly<span>8</span></div>
-            <div class="ls-d-c"><i style="background:#C2410C">P</i>Pollen<span>6</span></div>
-          </aside>
-          <div class="ls-d-main">
-            <div class="ls-d-top"><b>Formloop</b><span class="ls-d-pill on">All</span><span class="ls-d-pill">TikTok</span><span class="ls-d-pill">Instagram</span><span class="ls-d-pill">YouTube</span></div>
-            <div class="ls-d-grid">
-              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#5d6b7c,#1b222b)"><s>TikTok</s>I tested 6 form builders so you don't have to</div><div class="ls-d-meta"><b class="n">1.2M</b><span>≈600 visitors</span></div></div>
-              <div class="ls-d-card sel"><div class="ls-d-th" style="background:linear-gradient(165deg,#7a5a3c,#2a1d12)"><em>Hidden gem</em><s>TikTok</s>stop paying for 4 form tools</div><div class="ls-d-meta"><b class="n">24.3K</b><span class="ls-visit n" data-t="1">≈1,350 visitors</span></div></div>
-              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#4b4f86,#171a33)"><em>Hidden gem</em><s>TikTok</s>my $0 client onboarding</div><div class="ls-d-meta"><b class="n">31K</b><span class="ls-visit n">≈1,260 visitors</span></div></div>
-              <div class="ls-d-card"><div class="ls-d-th" style="background:linear-gradient(165deg,#6b4b6e,#241526)"><s>Reels</s>the form trick nobody shows you</div><div class="ls-d-meta"><b class="n">410K</b><span>≈200 visitors</span></div></div>
+    <p class="ls-sub">Not the posts with the most views. The ones that brought sign-ups: a link, a code, a tutorial, and the traffic behind it.</p>
+  </div>
+
+  <!-- V1 : le mur de vidéos -->
+  <div class="lsv" data-v="1">
+    <div class="v1-wall" aria-label="Examples of posts found by Lemonspy">
+      <div class="v1-row" id="v1r1"></div>
+      <div class="v1-row rev" id="v1r2"></div>
+    </div>
+    <div class="wrap ls-w">
+      <div class="v1-facts">
+        <div><b class="ls-hand">≈1,350</b><span>Estimated visitors for every post, not just views.</span></div>
+        <div><b class="ls-hand">4.2K</b><span>Followers. Small creators who quietly send traffic.</span></div>
+        <div><b class="ls-hand">1 click</b><span>Turn any winning post into a script for your product.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V2 : leur post gagnant → ta version -->
+  <div class="lsv" data-v="2">
+    <div class="wrap ls-w">
+      <div class="v2-tabs" role="tablist" aria-label="Examples">
+        <button type="button" class="on" data-x="0">TikTok tutorial</button>
+        <button type="button" data-x="1">Reel comparison</button>
+        <button type="button" data-x="2">X thread</button>
+      </div>
+      <div class="v2-grid">
+        <div class="v2-col">
+          <p class="v2-lab">Their post that worked</p>
+          <div class="v2-post">
+            <div class="vthumb v2-vid" id="v2vid"><img class="net" id="v2net" src="assets/logos/tiktok.png" alt=""><em id="v2gem">Hidden gem</em><p class="cap" id="v2hook"></p></div>
+            <div class="v2-info">
+              <div class="v2-who"><span class="ls-av" id="v2av"></span><div><b id="v2user"></b><small id="v2fol"></small></div></div>
+              <div class="v2-vis"><b class="n" id="v2visn"></b><span id="v2vist"></span></div>
+              <div class="v2-row"><span><b class="n" id="v2views"></b> views</span><span class="v2-tags" id="v2tags"></span></div>
             </div>
           </div>
-          <div class="ls-d-det">
-            <div class="ls-d-who"><span class="ls-av">AB</span><div><b>@ana.builds</b><small>TikTok · 4.2K followers</small></div></div>
-            <div class="ls-d-st"><div><b class="n">24.3K</b>views</div><div><b class="n">2.1K</b>likes</div><div><b class="n">186</b>comments</div></div>
-            <div class="ls-d-vis"><b class="n">≈1,350</b><span>estimated visitors to Formloop</span></div>
-            <div class="ls-d-box" data-t="2"><h6>Hook · Tutorial</h6><p>“I stopped paying for 4 form tools. Here's my $0 setup.”</p></div>
-            <div class="ls-d-box"><h6>Why it counts</h6><ul><li>Link in bio to the app</li><li>Promo code in the caption</li><li>Step-by-step tutorial</li></ul></div>
-            <div class="ls-d-btn" data-t="3"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>Adapt to my product</div>
-          </div>
         </div>
-        <svg class="ls-arrows" id="dashArrows" aria-hidden="true"></svg>
-        <div class="ls-anns">
-          <p class="ls-ann" data-a="1">≈1,350 visitors from a 4.2K-follower account.<small>Nobody else finds these.</small></p>
-          <p class="ls-ann" data-a="2">The hook, pulled out and tagged.<small>See why it works.</small></p>
-          <p class="ls-ann" data-a="3">Make it yours in one click.</p>
+        <div class="v2-mid" aria-hidden="true">
+          <span class="ls-hand">Adapt to<br>my product</span>
+          <svg viewBox="0 0 120 60"><path d="M4 30C30 6 70 52 112 28"/><path d="M98 20L113 28L101 40"/></svg>
+        </div>
+        <div class="v2-col">
+          <p class="v2-lab">Your next post</p>
+          <div class="v2-note">
+            <p class="ls-hand v2-nt">yourapp.com · script</p>
+            <dl id="v2script"></dl>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- V3 : le classement -->
+  <div class="lsv" data-v="3">
+    <div class="wrap ls-w">
+      <div class="v3-wrap">
+        <div class="v3-board" id="v3board">
+          <div class="v3-head"><b>Formloop's market</b><span>Last 90 days · 48 posts that sent traffic</span><span class="v3-sort">Sorted by visitors ↓</span></div>
+          <div class="v3-cols" aria-hidden="true"><span>#</span><span>Post</span><span class="v3-c-v">Views</span><span>Est. visitors</span></div>
+          <ol class="v3-list" id="v3list"></ol>
+        </div>
+        <p class="v3-ann ls-hand" aria-hidden="true">1.2M views, only 600 visitors.<small>Views lie. Visitors don't.</small></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap ls-w">
     <div class="ls-cta"><button class="btn lg" type="button" id="lsCta">Scan my market for free</button><p>Paste your site. Your competitors in under a minute.</p></div>
   </div>
 </section>
+<div class="lsv-sw" id="lsvSw" hidden role="tablist" aria-label="Dashboard section versions"><span>Section</span><button type="button" data-v="1">V1 · Wall</button><button type="button" data-v="2">V2 · Theirs → yours</button><button type="button" data-v="3">V3 · Ranking</button></div>
 
 <section class="s center" id="pricing" style="padding-top:0">
   <div class="pdark">
@@ -1859,56 +1927,98 @@ $("resClose").onclick = closeRes;
     if(RM){ [...S1, ...S3b, ...S3s].forEach(x => x.classList.add("in")); }
   }
 
-  /* 03 : flèches jaunes qui se dessinent sur le dashboard */
-  const dTrack = $("dashTrack"), stage = $("dashStage"), svg = $("dashArrows");
-  const anns = stage ? [...stage.querySelectorAll(".ls-ann")] : [];
-  let paths = [];
-  function buildArrows(){
-    if(!stage || mobile()){ if(svg) svg.innerHTML = ""; paths = []; return; }
-    const S = stage.getBoundingClientRect();
-    const box = el => { const b = el.getBoundingClientRect(); return { l:b.left - S.left, t:b.top - S.top, r:b.right - S.left, b:b.bottom - S.top, w:b.width, h:b.height }; };
-    const t1 = stage.querySelector('[data-t="1"]'), t2 = stage.querySelector('[data-t="2"]'), t3 = stage.querySelector('[data-t="3"]');
-    if(!t1 || !t2 || !t3) return;
-    const card = box(t1.closest(".ls-d-card")), B1 = box(t1), B2 = box(t2), B3 = box(t3);
-    // annotations : 1 au-dessus de la carte, 2 et 3 dans la marge droite, alignées sur leur cible
-    anns[0].style.left = Math.max(0, card.r - 150) + "px";
-    anns[1].style.top = (B2.t + B2.h / 2 - 16) + "px";
-    anns[2].style.top = (B3.t + B3.h / 2 - 16) + "px";
-    const A1 = box(anns[0]), A2 = box(anns[1]), A3 = box(anns[2]);
-    const head = (x, y, ang) => { const L = 14, sp = .5; return ` M${x - L * Math.cos(ang - sp)},${y - L * Math.sin(ang - sp)} L${x},${y} L${x - L * Math.cos(ang + sp)},${y - L * Math.sin(ang + sp)}`; };
-    // 1 : descend dans l'espace entre les cartes, entoure le badge visiteurs
-    const gx = card.r + 6, y1 = A1.b + 6, ey = B1.t + B1.h / 2, ex = B1.r + 12;
-    const cx = B1.l + B1.w / 2, cy = ey, rx = B1.w / 2 + 9, ry = B1.h / 2 + 7;
-    const d1 = `M${gx},${y1} C${gx + 4},${(y1 + ey) / 2} ${gx + 2},${ey - 8} ${ex},${ey}` + head(ex, ey, Math.atan2(ey - (ey - 8), ex - (gx + 2)));
-    const ring = `M${cx + rx * .2},${cy - ry} C${cx + rx * 1.15},${cy - ry * 1.05} ${cx + rx * 1.12},${cy + ry * 1.1} ${cx},${cy + ry} C${cx - rx * 1.15},${cy + ry * 1.05} ${cx - rx * 1.1},${cy - ry * 1.15} ${cx + rx * .35},${cy - ry * 1.12}`;
-    // 2 et 3 : flèches courtes depuis la marge droite
-    const side = (A, T) => { const x1 = A.l - 10, y1 = A.t + 16, x2 = T.r + 10, y2 = T.t + T.h / 2; return `M${x1},${y1} C${x1 - 26},${y1} ${x2 + 30},${y2} ${x2},${y2}` + head(x2, y2, Math.PI); };
-    svg.setAttribute("viewBox", `0 0 ${S.width} ${S.height}`);
-    svg.innerHTML = `<path d="${d1}"/><path d="${ring}"/><path d="${side(A2, B2)}"/><path d="${side(A3, B3)}"/>`;
-    paths = [...svg.querySelectorAll("path")].map(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; return { p, l }; });
-    onDash();
-  }
-  function onDash(){
-    if(!dTrack || mobile()) return;
-    const r = dTrack.getBoundingClientRect();
-    const p = RM ? 1 : clamp(-r.top / Math.max(1, r.height - vh()), 0, 1);
-    const at = s => RM ? 1 : clamp((p - s) / .2, 0, 1);
-    const ks = [at(.06), at(.2), at(.4), at(.66)];
-    paths.forEach((x, i) => { x.p.style.strokeDashoffset = x.l * (1 - ks[i]); });
-    [ks[0], ks[2], ks[3]].forEach((k, i) => anns[i] && anns[i].classList.toggle("on", k > .02));
-  }
-
   const cta = $("lsCta");
   if(cta) cta.onclick = () => { const i = document.querySelector(".hero [name=app]"); scrollTo({ top:0, behavior:RM ? "auto" : "smooth" }); setTimeout(() => i && i.focus({ preventScroll:true }), RM ? 0 : 600); };
 
   let tick = false;
-  const frame = () => { tick = false; onHow(); onDash(); };
+  const frame = () => { tick = false; onHow(); };
   addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(frame); } }, { passive:true });
-  const layout = () => { placeDots(); cur = -1; buildArrows(); frame(); };
+  const layout = () => { placeDots(); cur = -1; frame(); };
   addEventListener("resize", layout);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   addEventListener("load", layout);
   layout();
+})();
+
+/* ===== 03 : ce que Lemonspy trouve : 3 versions (sélecteur visible avec ?versions) ===== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+  const NET = { tt:"tiktok", ig:"instagram", yt:"youtube", x:"x" };
+  const thumb = (p, cls = "") => `<div class="vthumb ${cls}" style="background:${p.bg}"><img class="net" src="assets/logos/${NET[p.n]}.png" alt="">${p.gem ? "<em>Hidden gem</em>" : ""}<p class="cap">${esc(p.h)}</p></div>`;
+
+  // exemples (marché fictif : constructeurs de formulaires)
+  const POSTS = [
+    { n:"tt", h:"stop paying for 4 form tools", u:"@ana.builds", f:"4.2K", v:"24.3K", vis:1350, gem:1, bg:"linear-gradient(165deg,#8a6440,#2a1d12)" },
+    { n:"tt", h:"my $0 client onboarding", u:"@leo.ops", f:"2.8K", v:"31K", vis:1260, gem:1, bg:"linear-gradient(165deg,#4b4f86,#171a33)" },
+    { n:"ig", h:"the form trick nobody shows you", u:"@studio.mae", f:"11K", v:"88K", vis:940, bg:"linear-gradient(165deg,#7b4a7e,#241526)" },
+    { n:"yt", h:"Typeform vs Formloop (honest)", u:"@nocode.sam", f:"6.1K", v:"52K", vis:810, gem:1, bg:"linear-gradient(165deg,#a23b2c,#2b0f0b)" },
+    { n:"x", h:"how we got 300 leads with one form", u:"@julia_saas", f:"3.4K", v:"140K", vis:720, gem:1, bg:"linear-gradient(165deg,#2f3a45,#0b0f13)" },
+    { n:"tt", h:"I tested 6 form builders so you don't have to", u:"@techreviews", f:"1.1M", v:"1.2M", vis:600, bg:"linear-gradient(165deg,#5d6b7c,#1b222b)", bad:1 },
+    { n:"ig", h:"POV: your survey actually gets answers", u:"@tiny.growth", f:"5.7K", v:"64K", vis:540, bg:"linear-gradient(165deg,#3f7a5c,#0f2419)" },
+    { n:"tt", h:"freelancers, steal this intake form", u:"@coach.ines", f:"9.3K", v:"41K", vis:480, bg:"linear-gradient(165deg,#b07a1c,#3a2607)" },
+  ];
+  const fmt = n => n.toLocaleString("en-US");
+
+  /* V1 : deux rangées qui défilent */
+  const card = p => `<div class="v1-card">${thumb(p)}<div class="v1-meta"><span class="v1-vis"><b class="n">≈${fmt(p.vis)}</b>visitors</span><small><b>${esc(p.u)}</b><span>${p.f} followers</span></small><small><span>${p.v} views</span></small></div></div>`;
+  const r1 = POSTS.filter((_, i) => i % 2 === 0), r2 = POSTS.filter((_, i) => i % 2 === 1);
+  const row = a => { const h = a.concat(a, a).map(card).join(""); return h + h; };
+  if($("v1r1")){ $("v1r1").innerHTML = row(r1); $("v1r2").innerHTML = row(r2); }
+
+  /* V2 : leur post → ton script */
+  const EX = [
+    { p:POSTS[0], tags:["Link in bio","Promo code","Tutorial"], to:"Formloop",
+      s:[["Hook","“I stopped paying for 4 tools. Here's my $0 setup.”",1],["0-3 s","Screen: your 4 old tabs closing one by one."],["3-15 s","Show <mark>yourapp</mark> doing the job of all four, in one flow."],["15-25 s","Real result: “saved 3 h this week”."],["CTA","“Link in bio, free to start.”"]] },
+    { p:POSTS[2], tags:["Tagged the app","Before / after"], to:"Formloop",
+      s:[["Hook","“The trick nobody shows you about <mark>[your task]</mark>.”",1],["0-3 s","Before: the slow, painful way."],["3-12 s","After: same thing in <mark>yourapp</mark>, 10× faster."],["12-20 s","Zoom on the one setting that makes it work."],["CTA","“Save this. Tool is in my bio.”"]] },
+    { p:POSTS[4], tags:["Link in thread","Numbers","Story"], to:"Formloop",
+      s:[["Hook","“How we got <mark>300 users</mark> with one page.”",1],["Tweet 1","The problem, with a real number."],["Tweet 2-4","What you built in <mark>yourapp</mark>, with screenshots."],["Tweet 5","The result, before vs after."],["CTA","“Steal the template, link below.”"]] },
+  ];
+  function v2(i){
+    const e = EX[i], p = e.p, vid = $("v2vid"); if(!vid) return;
+    vid.style.background = p.bg; $("v2net").src = `assets/logos/${NET[p.n]}.png`;
+    $("v2hook").textContent = p.h; $("v2gem").hidden = !p.gem;
+    $("v2av").textContent = p.u.replace("@","").slice(0,2).toUpperCase();
+    $("v2user").textContent = p.u; $("v2fol").textContent = `${({tt:"TikTok",ig:"Instagram",yt:"YouTube",x:"X"})[p.n]} · ${p.f} followers`;
+    $("v2visn").textContent = "≈" + fmt(p.vis); $("v2vist").textContent = `estimated visitors to ${e.to}`;
+    $("v2views").textContent = p.v; $("v2tags").innerHTML = e.tags.map(t => `<i>${esc(t)}</i>`).join("");
+    $("v2script").innerHTML = e.s.map(([k, v, hk]) => `<dt>${k}</dt><dd${hk ? ' class="hk"' : ""}>${v}</dd>`).join("");
+  }
+  const tabs = document.querySelectorAll(".v2-tabs button");
+  tabs.forEach(b => b.onclick = () => {
+    tabs.forEach(t => t.classList.toggle("on", t === b));
+    const els = [document.querySelector(".v2-post"), document.querySelector(".v2-note")];
+    els.forEach(x => x.classList.add("v2-fade"));
+    setTimeout(() => { v2(+b.dataset.x); els.forEach(x => x.classList.remove("v2-fade")); }, 200);
+  });
+  v2(0);
+
+  /* V3 : classement par visiteurs */
+  const list = $("v3list");
+  if(list){
+    const top = POSTS.slice(0, 7), max = top[0].vis;
+    list.innerHTML = top.map((p, i) => `<li${p.bad ? ' class="bad" id="v3bad"' : ""}><span class="v3-rk">${i + 1}</span><div class="v3-post">${thumb({ ...p, gem:0, h:"" })}<div style="min-width:0"><p>${esc(p.h)}</p><small>${esc(p.u)} · ${p.f} followers${p.gem ? "<i>Hidden gem</i>" : ""}</small></div></div><span class="v3-vw">${p.v}</span><div class="v3-bar"><span><i style="--w:${Math.round(p.vis / max * 100)}%"></i></span><b>≈${fmt(p.vis)}</b></div></li>`).join("");
+    const place = () => { const a = document.querySelector(".v3-ann"), r = $("v3bad"), w = document.querySelector(".v3-wrap"); if(!a || !r || !w) return; a.style.top = innerWidth > 980 ? (r.getBoundingClientRect().top - w.getBoundingClientRect().top + 4) + "px" : ""; };
+    addEventListener("resize", place); place();
+    const board = $("v3board");
+    if("IntersectionObserver" in window){ const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ board.classList.add("go"); place(); } }), { threshold:.3 }); io.observe(board); } else board.classList.add("go");
+    window.__v3place = place;
+  }
+
+  /* sélecteur de version */
+  const q = new URLSearchParams(location.search), sw = $("lsvSw");
+  let cur = +(q.get("versions") || q.get("v") || 1); if(!(cur >= 1 && cur <= 3)) cur = 1;
+  function show(v, scroll){
+    cur = v;
+    document.querySelectorAll(".lsv").forEach(x => x.classList.toggle("on", +x.dataset.v === v));
+    if(sw) sw.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === v));
+    if(v === 3 && window.__v3place) requestAnimationFrame(window.__v3place);
+    if(scroll){ const s = $("inside"); if(s) scrollTo({ top:s.getBoundingClientRect().top + scrollY - 90, behavior:"smooth" }); }
+    if(q.has("versions")){ q.set("versions", v); history.replaceState(null, "", "?" + q.toString() + location.hash); }
+  }
+  if(sw && q.has("versions")){ sw.hidden = false; sw.querySelectorAll("button").forEach(b => b.onclick = () => show(+b.dataset.v, true)); }
+  show(cur, false);
 })();
 
 boot();
