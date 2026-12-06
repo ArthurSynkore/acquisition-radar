@@ -1600,7 +1600,7 @@ async function runDeep(fresh){
   const o = LS.get("radar_onboard", null);
   if(runDeep.busy || !o || !(o.competitors || []).length) return;
   const cur0 = Object.assign({}, o.deep || {}, S.deepMem || {});
-  const all = o.competitors.slice(0, 15).concat([MK]);
+  const all = o.competitors.slice(0, 3).concat([MK]) // économe : les 3 concurrents les plus proches + le marché (≈ 2 $ le scan complet);
   const list = all.filter(c => fresh || !(cur0[c.domain] && ["done","failed"].includes(cur0[c.domain].status)));
   if(!list.length) return;
   // génération : un « Rescan » arrête proprement le scan en cours (ses résultats sont ignorés)
@@ -2054,7 +2054,7 @@ function pageFeed(){
   const busy = S.deepRun || S.shortWait, nOpen = out.filter(r => !r._lock).length;
   const seg = (items, cur, attr) => `<div class="seg" role="group">${items.map(([k, n]) => `<button type="button" class="${cur === k ? "on" : ""}" ${attr}="${k}" aria-pressed="${cur === k}">${n}</button>`).join("")}</div>`;
   return `<div class="fhead"><div><h1>${esc(prodName())}</h1>
-      <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `full scan ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} · 10 to 20 min, posts appear as each one finishes` : "loading"}</span>` : ""}</p></div>
+      <p class="lead">${nOpen ? `<b>${nOpen}</b> posts bringing users to products like yours` : busy ? "Looking for the posts bringing users to products like yours" : "No posts yet"}${busy ? ` <span class="live"><span class="spin"></span>${S.deepRun ? `full scan ${S.deepRun.total - S.deepRun.left}/${S.deepRun.total} · about 10 min, posts appear as each one finishes` : "loading"}</span>` : ""}</p></div>
       <div class="ftools">${tab !== "feed" ? "" : seg(FSORT, S.psort || "signal", "data-fsort")}${fc.slideshow && tab === "feed" ? seg([["all", "All"], ["video", "Videos"], ["slideshow", "Slideshows"]], S.fmt || "all", "data-fmt") : ""}
         <button type="button" class="ytog lang" data-tune title="Languages, audience, formats">🌐 ${esc(((prefs().langs || ["all"]).includes("all") ? ["All"] : (prefs().langs || [])).map(x => x.toUpperCase()).join(" · ") || "All")}</button>
         ${long.length && tab === "feed" ? `<button type="button" class="ytog ${yt ? "on" : ""}" data-yt aria-pressed="${!!yt}">${logo("youtube","pf")} YouTube <span>${long.length}</span></button>` : ""}</div></div>
