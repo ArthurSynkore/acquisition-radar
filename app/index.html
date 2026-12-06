@@ -772,6 +772,9 @@ body{background:#F6F4EC}
 .refs .radd input{font:inherit;font-size:13.5px;border:1px solid #DDD8C8;border-radius:10px;padding:6px 10px;min-width:220px}
 .refs .rsug button{font:inherit;font-size:13px;border:1px dashed #CFCBBE;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;color:#5b5747}
 .refs .rsug button:hover{border-style:solid;color:#1d1b16}
+.refs .rwhy{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#4a4739}
+.refs .rwhy .fam{display:inline-block;font-size:11.5px;font-weight:700;background:#F4F1E6;border-radius:6px;padding:1px 6px;margin:0 4px;color:#6F6C63}
+.refs .spin{flex:none}
 .refs .rhint{margin:10px 0 0;font-size:12.5px;color:#8A8576}
 @media (max-width:640px){.refs .radd{margin-left:0;width:100%}.refs .radd input{min-width:0;flex:1}}
 .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
@@ -1600,6 +1603,7 @@ function prodLoad(){
   // gratuit : les 2 meilleures vidéos YouTube et la meilleure TikTok / Instagram de chaque concurrent restent floutées
   recs.forEach(r => { r._lock = !PRO() && r._rank < (r.platform === "youtube" ? 2 : 1); });
   S.apps = []; prodRender();
+  if(DEEP() && OBD && !OBD.refsAt && !OBD.test){ autoRefs(); return; }
   if(DEEP() && OBD && !runDeep.busy) runDeep(false);
   const missing = spied.filter(c => !(OBD.short || []).some(r => r && r.competitor && r.competitor.domain === c.domain));
   if(missing.length && !prodLoad.busy){ prodLoad.busy = true; S.shortWait = true; prodRender();
@@ -1612,7 +1616,37 @@ const deepKey = c => c.market ? ("__market|" + String(((LS.get("radar_onboard", 
 // « même audience » : autres apps / jeux, hors concurrents connus, qui visent la même audience (scan marché)
 const MK = { name:"Same audience", domain:"__market", type:"market", market:true, overlap:0 };
 /* apps suivies : celles que l'utilisateur a ajoutées, puis les 3 concurrents les plus proches (sauf ceux qu'il a retirés). C'est la seule source du flux et du plan. */
-const tracked = o => { const cs = ((o || {}).competitors || []).filter(c => !c.removed); return cs.filter(c => c.added).concat(cs.filter(c => !c.added).slice(0, 3)).slice(0, 10); };
+const tracked = o => { const cs = ((o || {}).competitors || []).filter(c => !c.removed); return (o && o.refsAt ? cs.filter(c => c.added) : cs.filter(c => c.added).concat(cs.filter(c => !c.added).slice(0, 3))).slice(0, 10); };
+/* mode auto : l'IA choisit les apps à étudier (concurrents directs, apps que tes clients paient déjà, apps qui ont percé avec les créateurs), puis un mini-scan TikTok garde celles qui ont prouvé qu'elles ramènent du monde */
+const FAM = { direct:"Direct competitor", same_buyer:"Your customers use it", playbook:"Grew with creators", added:"Added by you" };
+async function autoRefs(){
+  const o = LS.get("radar_onboard", null);
+  if(autoRefs.busy || !o || o.refsAt || !PRO() || o.test || !(o.product || {}).domain) return;
+  autoRefs.busy = true; S.refsBusy = true; prodRender();
+  const done = ok => { autoRefs.busy = false; S.refsBusy = false; if(!ok){ const x = LS.get("radar_onboard", null); if(x){ x.refsAt = Date.now(); LS.set("radar_onboard", x); } } prodLoad(); };
+  const tk = await LSAuth.ticket((o.competitors || []).slice(0, 3)).catch(() => null);
+  if(!tk || !tk.ok || tk.plan === "free") return done(false);
+  const t0 = Date.now() - 2000, dom = String(o.product.domain).toLowerCase();
+  const r = await fetch(API + "/acq-refs", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ product:o.product, competitors:(o.competitors || []).slice(0, 15).map(c => ({ name:c.name, domain:c.domain, why:c.why || "" })), t:tk.ticket }) }).then(x => x.json()).catch(() => null);
+  if(!r || !r.ok) return done(false);
+  for(let i = 0; i < 24; i++){
+    await new Promise(z => setTimeout(z, i ? 12000 : 30000));
+    const d = await fetch(API + "/acq-deep-result?k=" + encodeURIComponent("__refs|" + dom) + "&since=" + t0, { cache:"no-store" }).then(x => x.json()).catch(() => null);
+    if(!d || !["done", "failed"].includes(d.status)) continue;
+    const refs = ((d.stats || {}).refs || []);
+    const x = LS.get("radar_onboard", null); if(!x) return done(true);
+    const slug = v => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    refs.forEach(f => { const ev = { creators:f.creators, views:f.views, small:f.small, partner:!!f.partner };
+      const ex = (x.competitors || []).find(c => (f.domain && hostOf(c.domain) === hostOf(f.domain)) || String(c.name || "").toLowerCase() === String(f.name).toLowerCase());
+      if(ex){ if(!ex.removed) Object.assign(ex, { added:true, auto:true, type:f.family, why:f.why || ex.why, ev }); }
+      else x.competitors = [{ name:f.name, domain:f.domain || "q:" + slug(f.name), added:true, auto:true, type:f.family, why:f.why || "", ev }].concat(x.competitors || []); });
+    if(!refs.length) (x.competitors || []).filter(c => !c.removed).slice(0, 3).forEach(c => c.added = true); // rien de prouvé : on garde les 3 plus proches
+    x.refsAt = Date.now(); x.plan = null; x.planGen = (x.planGen || 0) + 1; LS.set("radar_onboard", x);
+    toast(refs.length ? refs.length + " apps picked for you: " + refs.map(f => f.name).join(", ") : "No app proved strong enough, we kept your closest competitors.", 6000);
+    return done(true);
+  }
+  done(false);
+}
 async function runDeep(fresh){
   const o = LS.get("radar_onboard", null);
   if(runDeep.busy || !o || !(o.competitors || []).length) return;
@@ -2088,10 +2122,13 @@ function pageFeed(){
 /* apps suivies : retirer, ajouter (nom ou site), suggestions issues de la recherche de concurrents */
 function refBar(){
   const o = OBD || {}, T = tracked(o), sug = (o.competitors || []).filter(c => !c.removed && !T.includes(c)).slice(0, 8);
-  return `<div class="refs"><div class="rrow"><span class="rl">Tracking</span>${T.map(c => `<span class="rc"><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'">${esc(c.name)}${extA(c.domain, c.name)}<button type="button" class="rx" data-unref="${esc(c.domain)}" aria-label="Stop tracking ${esc(c.name)}" title="Stop tracking">×</button></span>`).join("")}
+  if(S.refsBusy) return `<div class="refs"><div class="rrow"><span class="spin"></span><b>Choosing the apps worth studying</b><span class="rhint" style="margin:0">Your competitors, the apps your customers already pay for, and the ones that grew with creators. Each one is checked on TikTok first. About 1 minute.</span></div></div>`;
+  const ev = c => c.ev ? ` · ${c.ev.creators} creators${c.ev.partner ? " · creator program" : ""}` : "";
+  return `<div class="refs"><div class="rrow"><span class="rl">Studying</span>${T.map(c => `<span class="rc" title="${esc((FAM[c.type] || "") + (c.why ? ": " + c.why : ""))}"><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'">${esc(c.name)}${extA(c.domain, c.name)}<button type="button" class="rx" data-unref="${esc(c.domain)}" aria-label="Stop tracking ${esc(c.name)}" title="Stop tracking">×</button></span>`).join("")}
     <form class="radd" data-radd><input name="r" placeholder="Add an app: name or website" aria-label="Add an app to track" autocomplete="off" maxlength="80"><button class="btn sm dark" type="submit">Add</button></form></div>
     ${sug.length ? `<div class="rrow rsug"><span class="rl">Suggestions</span>${sug.map(c => `<button type="button" data-addref="${esc(c.domain)}" title="${esc(c.why || "")}">+ ${esc(c.name)}</button>`).join("")}</div>` : ""}
-    <p class="rhint">Posts, hooks and the plan come only from the apps you track. Add the ones your customers already use, even outside your category.</p></div>`;
+    ${T.some(c => c.why) ? `<ul class="rwhy">${T.filter(c => c.why).map(c => `<li><b>${esc(c.name)}</b> <span class="fam">${esc(FAM[c.type] || "")}</span> ${esc(c.why)}${ev(c)}</li>`).join("")}</ul>` : ""}
+    <p class="rhint">Picked automatically, then checked on TikTok. Posts, hooks and the plan come only from these apps. Remove one with ×, or add your own.</p></div>`;
 }
 function refSave(fn){ const o = LS.get("radar_onboard", null); if(!o) return; fn(o); o.plan = null; o.planGen = (o.planGen || 0) + 1; LS.set("radar_onboard", o);
   if(runDeep.busy) runDeep.again = true; S.shown = 40; prodLoad(); }
