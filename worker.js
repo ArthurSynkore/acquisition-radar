@@ -14,7 +14,7 @@ export default {
     let res = await env.ASSETS.fetch(request);
     // Safari/iPhone lit les vidéos par morceaux (en-tête Range) : on répond 206
     const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
-    if (range && (range[1] || range[2]) && res.status === 200 && url.pathname.endsWith(".mp4")) {
+    if (request.method === "GET" && range && (range[1] || range[2]) && res.status === 200 && url.pathname.endsWith(".mp4")) {
       const buf = await res.arrayBuffer(), size = buf.byteLength;
       const start = range[1] ? Number(range[1]) : Math.max(size - Number(range[2]), 0);
       const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
