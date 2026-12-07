@@ -22,6 +22,16 @@ Animation de la mascotte : `assets/mascot-1.mp4` et `assets/mascot-2.mp4` (joué
 
 `https://lemonspy.com/?test` : simulation de A à Z sur 0tobillions.com (`assets/demo-scan.json` pour le scan light, `assets/replays/0tobillions.json` pour le deep scan). Dans le dashboard, menu du compte → Test mode : bascule Free / Pro / Agency, et le bouton Unlock simule l'achat. Le passage en Pro/Agency rejoue le deep scan avec sa progression. `app/?replay=0tobillions` ouvre directement le dashboard enregistré.
 
+## Coach IA (déc. 2026)
+
+`app/` s'ouvre sur **Coach** (barre latérale, badge AI) : un chat qui répond à partir du scan affiché. Le flux reste dans **Feed**, avec une barre « Ask your coach » au-dessus, et le lecteur a un bouton « Remake with my coach ».
+- Réponses : plan du jour (réseaux, rythme 1/3/5/10 posts par jour, 5 cartes : vignette, hook, à tourner, preuve abonnés → vues, pourquoi), script complet, 3 autres hooks, posts sans visage, autres idées, pourquoi ces réseaux, hooks qui ont marché, « comment X a des utilisateurs », refaire une vidéo du flux. Questions libres : routées par mots-clés (anglais et français) ; sinon le coach dit ce qu'il sait faire.
+- **Aucun crédit API.** En replay, les réponses sont préenregistrées dans le fichier du replay (clé `coach` : `lead`, `nets`, `tip`, `plan[]` avec les URL de preuve, `more[]`, `simple`, `hooks[]`). Sur un vrai scan, elles sont calculées dans le navigateur à partir des posts (format = réseau + type + angle ; 3 comptes ou plus = « Proven »). `COACH_LIVE` (faux) réserve la place d'un futur `POST /acq-coach`.
+- Gratuit : les 3 premières cartes du plan, le reste flouté (Unlock with Pro).
+- Historique du chat par projet dans `localStorage.radar_coach:<domaine>`.
+
+Replays : `app/?replay=lemonspy` (marché de lemonspy.com : Lovable, Captions, Cal AI, Rizz, Sensor Tower, construit depuis les scans en cache des 5-6 déc., aucun nouveau scraping) et `app/?replay=0tobillions`. Chaque replay ouvert reste dans « Projects » pour passer de l'un à l'autre.
+
 ## Deep scan et scan « Same audience » (Pro / Agency)
 
 - Deep scan par concurrent (`POST /webhook/acq-spy-deep`) : YouTube, TikTok (vidéos + slideshows), Instagram (reels + carrousels), X (tweets texte / photos / vidéo), pubs Meta (bibliothèque publicitaire : créa, texte, bouton, lien, durée de diffusion). Tri IA (Gemini), pépites, 340 posts + 60 pubs max.

@@ -869,6 +869,123 @@ body{background:#F6F4EC}
 .hksrc{display:flex;align-items:center;gap:8px;border:0;background:#F6F4EC;border-radius:10px;padding:5px 8px 5px 5px;font:inherit;font-size:12.5px;cursor:pointer}.hksrc img{width:28px;height:40px;object-fit:cover;border-radius:6px}
 .hkn{background:#FFF6C7;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.hkn b{font-size:16px;line-height:1.35}
 @media (max-width:700px){.hk{grid-template-columns:1fr}.plays{grid-template-columns:1fr}}
+/* ---------- coach IA (page Coach + barre « Ask your coach » sur le flux) ---------- */
+.coachp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;margin:-26px -40px -90px -40px;padding:0 40px 0 40px;min-height:100vh}
+.cmain{display:flex;flex-direction:column;min-height:100vh;min-width:0}
+.cthread{flex:1;max-width:820px;width:100%;margin:0 auto;padding:30px 0 24px;display:flex;flex-direction:column;gap:24px}
+.chello{text-align:center;padding:6vh 0 4px}
+.chello .cmas{width:84px;height:84px;border-radius:24px;background:#FFD400;border:2px solid #0A0A0A;box-shadow:0 4px 0 #0A0A0A;display:inline-grid;place-items:center;overflow:hidden}
+.chello .cmas img,.chello .cmas video{width:70px;height:70px;object-fit:contain;mix-blend-mode:multiply}
+.chello h1{font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 6px;text-wrap:balance}
+.chello h1 em{font-style:normal;background:#FFD400;padding:0 8px;border-radius:8px}
+.chello p{color:var(--body);max-width:54ch;margin:0 auto}
+.csugg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;text-align:left}
+.csg{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;min-height:66px;font:inherit;color:inherit;text-align:left}
+.csg:hover{border-color:#0A0A0A}
+.csg .th{width:38px;height:50px;border-radius:8px;overflow:hidden;background:var(--g100);flex:none}
+.csg .th img{width:100%;height:100%;object-fit:cover;display:block}
+.csg b{display:block;font-size:14.5px;line-height:1.3}.csg small{color:var(--mute);font-size:12.5px}
+.cu{align-self:flex-end;background:#0A0A0A;color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;max-width:80%;font-weight:550;white-space:pre-wrap}
+.ca{display:flex;gap:12px;align-items:flex-start;scroll-margin-top:16px}
+.ca>.cav{flex:none;width:34px;height:34px;border-radius:10px;background:#FFD400;display:grid;place-items:center;border:1.5px solid #0A0A0A}
+.ca>.cav img{width:26px;height:26px}
+.ca>.cbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cfade{animation:cfi .35s ease both}@keyframes cfi{from{opacity:0;transform:translateY(6px)}}
+.cthink{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;padding:6px 0}
+.cthink i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:cbl 1s infinite}
+.cthink i:nth-child(2){animation-delay:.15s}.cthink i:nth-child(3){animation-delay:.3s}
+@keyframes cbl{50%{opacity:.2}}
+.clead{font-size:18px;font-weight:650;letter-spacing:-.015em;line-height:1.38;margin:4px 0 0;text-wrap:pretty}
+.cp{margin:0;color:var(--body)}.cp b{color:var(--ink)}
+.cul{margin:0;padding-left:20px;color:var(--body)}.cul li{margin:4px 0}.cul b{color:var(--ink)}
+.cnets{display:flex;flex-direction:column;gap:8px}
+.cnet{display:flex;gap:10px;align-items:baseline}
+.cpill{flex:none;font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px;border:1.5px solid #0A0A0A;white-space:nowrap;background:#FFD400}
+.cpill.off{background:#fff;border-color:var(--line);color:var(--mute)}
+.cnet span:last-child{color:var(--body);font-size:14.5px}
+.cvol{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--body);border:1px dashed #D9D5CA;border-radius:14px;padding:10px 12px;background:#fff}
+.cvol button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:34px}
+.cvol button[aria-pressed=true]{background:#0A0A0A;color:#FFD400;border-color:#0A0A0A}
+.cvol .cmix{flex-basis:100%;display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line)}
+.cvol .cmix i{display:block;height:100%}
+.cvol .cmixl{flex-basis:100%;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.cvol .cmixl b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.cc{position:relative;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.cc .cin{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:14px}
+.cth{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--g100);border:0;padding:0;cursor:pointer;width:100%}
+.cth img{width:100%;height:100%;object-fit:cover;display:block}
+.cth .cpl{position:absolute;left:7px;bottom:7px;background:rgba(10,10,10,.75);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.cth .cnt{position:absolute;right:7px;top:7px;background:#fff;border-radius:7px;padding:2px 6px;font-size:11px;font-weight:700}
+.ckick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;font-weight:650;color:var(--mute)}
+.ctag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--body);white-space:nowrap}
+.ctag.ok{background:var(--g200);border-color:transparent;color:#0A0A0A}
+.cc h3{margin:4px 0 8px;font-size:19px;letter-spacing:-.02em;line-height:1.25}
+.chook{position:relative;margin:0 0 9px;background:var(--g100);border-radius:12px;padding:9px 12px;font-weight:650;font-size:15.5px;line-height:1.4}
+.chook small{display:block;font-weight:600;color:var(--g700);font-size:12px;margin-bottom:1px}
+.cln{margin:0 0 8px;font-size:14.5px;color:var(--body)}.cln b{color:var(--ink)}
+.cproof{margin:0 0 8px;font-size:14px;color:var(--body)}.cproof b{color:var(--ink)}.cproof q{color:var(--mute)}
+.cwarn{margin:0 0 8px;background:#FFF1E6;color:#8a3b00;border-radius:10px;padding:8px 11px;font-size:13.5px}
+.cminis{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 10px}
+.cmini{display:flex;gap:7px;align-items:center;font:inherit;font-size:12.5px;color:var(--body);border:1px solid var(--line);border-radius:10px;padding:4px 9px 4px 4px;background:#fff;cursor:pointer;text-align:left}
+.cmini:hover{border-color:#0A0A0A}
+.cmini .th{width:26px;height:34px;border-radius:5px;overflow:hidden;background:var(--g100);flex:none}
+.cmini .th img{width:100%;height:100%;object-fit:cover;display:block}
+.cmini b{color:var(--ink);font-weight:650;display:block}
+.cact{display:flex;gap:7px;flex-wrap:wrap}
+.cc.lk .cin{filter:blur(5px);pointer-events:none;user-select:none}
+.cc.lk .lko{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;background:rgba(250,249,244,.35)}
+.cc.lk .lko i{font-style:normal;background:#0A0A0A;color:#FFD400;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+.cc.lk .lko b{background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;box-shadow:0 4px 14px -6px rgba(10,10,8,.3)}
+.cscript{border:1.5px solid #0A0A0A;border-radius:16px;overflow:hidden;background:#fff}
+.cscript .hd{background:#FFD400;padding:9px 14px;font-weight:750;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cscript ol{margin:0;padding:10px 14px 10px 34px;display:grid;gap:7px;font-size:15px;color:var(--body)}
+.cscript .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:14px}
+.cscript .cap span{flex:1;min-width:200px}
+.chks{display:grid;gap:8px}
+.chkr{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}
+.chkr>span{flex:1;min-width:0}.chkr .cmini{padding:3px;flex:none}.chkr b{font-size:15px}.chkr small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+.cbars{display:grid;gap:7px}
+.cbr{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.cbr i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.cbr i b{display:block;height:100%;background:#0A0A0A;border-radius:5px}
+.cbr i b.y{background:#FFD400}.cbr span:last-child{text-align:right;font-weight:700}
+.cmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cmo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.cmo .cth{border-radius:9px}
+.cmo b{display:block;font-size:14px;line-height:1.3}.cmo p{margin:4px 0;font-size:13.5px;color:var(--body)}.cmo small{color:var(--mute);font-size:12.5px;display:block;margin-bottom:6px}
+.ccomp{position:sticky;bottom:0;z-index:20;background:linear-gradient(to bottom,rgba(250,249,244,0),var(--bg) 22%);padding:22px 0 16px}
+.ccomp .w{max-width:820px;margin:0 auto}
+.cchips{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.cchips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:650;font-size:13.5px;cursor:pointer;min-height:36px;white-space:nowrap}
+.cchips button:hover{border-color:#0A0A0A}
+.cbox{display:flex;gap:8px;align-items:flex-end;border:1.5px solid #0A0A0A;border-radius:18px;padding:6px 6px 6px 16px;box-shadow:0 3px 0 #0A0A0A;background:#fff}
+.cbox textarea{flex:1;border:0;background:none;resize:none;font:inherit;font-size:16px;line-height:1.45;padding:8px 0;max-height:150px;outline:none;overflow:hidden}
+.cbox button{border:0;background:#FFD400;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer}
+.cbox button:disabled{opacity:.4;cursor:default}
+.cfoot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin:8px 2px 0}
+.crail{position:sticky;top:0;padding:30px 0 30px;display:flex;flex-direction:column;gap:20px;max-height:100vh;overflow:auto;scrollbar-width:thin}
+.crail h4{margin:0 0 8px;font-size:12.5px;color:var(--mute);font-weight:700}
+.crail .big{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.crail .big+p{margin:4px 0 0;color:var(--body);font-size:13.5px}
+.crail .cbr{grid-template-columns:78px minmax(0,1fr) 34px;font-size:13px}
+.crf{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;font:inherit}
+.crf .th{width:32px;height:42px;border-radius:6px;overflow:hidden;background:var(--g100);flex:none}.crf .th img{width:100%;height:100%;object-fit:cover;display:block}
+.crf b{display:block;font-size:13.5px}.crf small{display:block;color:var(--mute);font-size:12.5px}
+.crapps{display:flex;flex-wrap:wrap;gap:6px}
+.crapps span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;font-weight:600}
+.crapps img{width:18px;height:18px;border-radius:5px}
+.crail ul{margin:0;padding-left:16px;font-size:13px;color:var(--body)}.crail li{margin:3px 0}
+.cbar{display:flex;align-items:center;gap:10px;border:1.5px solid #0A0A0A;border-radius:16px;background:#fff;padding:7px 7px 7px 10px;box-shadow:0 3px 0 #0A0A0A;margin:0 0 16px}
+.cbar .cav{width:32px;height:32px;border-radius:9px;background:#FFD400;display:grid;place-items:center;flex:none}
+.cbar .cav img{width:24px;height:24px}
+.cbar input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;background:none}
+.cbar .cbq{display:flex;gap:6px}
+.cbar .cbq button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
+.cbar .cbq button:hover{border-color:#0A0A0A}
+.nv .ai{font-style:normal;font-size:11px;font-weight:800;background:#0A0A0A;color:#FFD400;border-radius:6px;padding:1px 7px}
+.nv.on .ai{background:#FFD400;color:#0A0A0A}
+@media (max-width:1200px){.coachp{grid-template-columns:minmax(0,1fr)}.crail{display:none}.cbar .cbq{display:none}}
+@media (max-width:900px){.coachp{margin:-18px -16px -80px;padding:0 16px}.cthread{padding-top:18px}.csugg{grid-template-columns:1fr}.cc .cin{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px}.cc h3{font-size:17px}.ca>.cav{display:none}.chello{padding-top:3vh}}
+@media (prefers-reduced-motion:reduce){.cfade,.cthink i{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/auth.js"></script>
@@ -1404,7 +1521,7 @@ function openDetail(id){
     <div class="box green"><h4>Hook · ${ANGLE[r._angle].em} ${esc(ANGLE[r._angle].n)}</h4><div class="big">“${esc(r._hook)}”</div></div>`}
     ${mine.length>1?`<button class="more-posts" data-creator="${esc(ckey(r))}"><div class="mp-top"><b class="n">${mine.length}</b><span>posts about ${esc(r.app)} by ${esc(r.author_name||"this creator")}<small>${fmt(mine.reduce((s,x)=>s+(x.views||0),0))} views in total · see them all</small></span><span class="arr">→</span></div><div class="mp-strip">${mine.slice(0,7).map(x=>`<span data-id="${x.id}" class="${x===r?"cur":""} ${x.platform==="youtube"?"w":""}">${img(x)}<i class="n">${fmt(x.views||x.likes)}</i></span>`).join("")}</div></button>`:""}
     ${w.length?`<div class="box"><h4>Why it counts</h4>This post ${w.join(", ")}.</div>`:""}
-    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${PROD && !isAd ? `<button class="btn adapt" data-gen="${r.id}">✨ Adapt to my product</button>` : ""}${PROD && r.kind === "slideshow" ? `<button class="btn soonb" data-soon>🖼️ Make my slideshow <em>Coming soon</em></button>` : ""}${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
+    <div class="dact"><a class="btn dark" href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform].n.replace("Meta ads","the Ad Library")}</a>${PROD && !isAd ? `<button class="btn adapt" data-coach-remake="${r.id}">✨ Remake with my coach</button>` : ""}${PROD && r.kind === "slideshow" ? `<button class="btn soonb" data-soon>🖼️ Make my slideshow <em>Coming soon</em></button>` : ""}${(isAd||PROD)?"":`<button class="btn" data-gen="${r.id}">✨ 3 hooks for my product</button><button class="btn" data-save="${esc(r.url)}">${saved?"✓ Saved":"Save"}</button><button class="btn" data-contact="${esc(ckey(r))}">${inList?"✓ In my list":"+ Contact list"}</button>`}</div>
     <dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <div class="dtext">${esc(r.text||"")}</div>
     ${PROD && r._comp ? `<button class="dwrong" type="button" data-hide="${r.id}">Not about ${esc(r._market ? r.app : r._comp.name)}? Hide this post</button>` : ""}
@@ -1754,7 +1871,7 @@ function prodCard(r){
   return `<article class="card sm ${plKey(r) === "youtube" ? "yt" : ""} ${r._lock ? "lk" : ""}">${inner}${r._lock ? `<div class="lko"><i>Top performer</i><b>One of ${esc(r._comp.name)}'s best</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
 }
 /* ---------- dashboard : barre latérale (compte, navigation, recherches enregistrées, outils), pages ---------- */
-S.page = "feed"; S.psort = "signal"; S.minv = 0; S.since = 0; S.fmt = "";
+S.page = "coach"; S.psort = "signal"; S.minv = 0; S.since = 0; S.fmt = "";
 setTimeout(() => { if($("sbOpen")) $("sbOpen").innerHTML = ICO.menu; });
 const ICO = {
   home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -1770,6 +1887,7 @@ const ICO = {
   chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>',
   left:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
   right:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  coach:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
   menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
 const isTest = () => !!((LS.get("radar_user", null) || {}).test || (OBD && (OBD.test || OBD.replay)));
@@ -1847,7 +1965,7 @@ function sideRender(){
   $("sb").innerHTML = `
     <button class="sbacct" id="btnUser" type="button" aria-label="Account">${avatar(u.name || u.email || "?")}<span class="who"><b>${esc(u.name || "Log in")}</b><small>${planN} plan${isTest() ? " · test" : ""}</small></span>${ICO.chev}</button>
     <button class="newbtn" type="button" data-new>${ICO.plus}<span>New search</span></button>
-    <nav class="sbnav">${nav("feed", ICO.explore, "Feed", all.filter(inFeed).filter(r => !r._lock).length || null)}${nav("saved", ICO.bookmark, "Saved", nSaved || null)}</nav>
+    <nav class="sbnav"><button class="nv ${S.page==="coach"?"on":""}" data-page="coach">${ICO.coach}<span>Coach</span><i class="ai">AI</i></button>${nav("feed", ICO.explore, "Feed", all.filter(inFeed).filter(r => !r._lock).length || null)}${nav("saved", ICO.bookmark, "Saved", nSaved || null)}</nav>
     <div class="sbh"><span>Projects</span><button class="sbadd" type="button" data-new aria-label="New search" title="New search">${ICO.plus}</button></div>
     <div class="sbsearch">${ss.filter(s => !gone(s)).map(s => { const cur = s.domain === curD;
       return `<div class="pj ${cur ? "cur" : ""}"><button class="pjb" ${cur ? `data-proj="${esc(s.domain)}"` : `data-open-search="${esc(s.replay || "")}" data-scan-id="${esc(s.scan_id || "")}" data-sname="${esc(s.name)}"`}><img src="${pfav(s.domain)}" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(s.name)}</b><small>${esc(hostOf(s.domain))}${s.at ? " · " + new Date(s.at).toLocaleDateString() : ""}</small></span></button>${cur ? `<button class="pjm" type="button" data-pmenu="${esc(s.domain)}" aria-label="Project options" title="Rescan or delete">⋯</button>` : ""}</div>`; }).join("") || `<p class="sbempty">No project yet.</p>`}</div>
@@ -2095,6 +2213,228 @@ function pageHooks(){
         <div class="hkn"><small>For ${esc(prodName())}</small><b>“${esc(h.ours || "")}”</b><button class="btn sm" type="button" data-copy="${esc(h.ours || "")}">Copy</button></div>
         ${lock ? `<div class="lko"><b>Hook ${i + 1}</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</div>`; }).join("")}</div>`;
 }
+/* ---------- coach IA ----------
+   Le coach répond à partir du scan affiché.
+   1. Replay (assets/replays/*.json) : réponses préenregistrées du fichier (clé « coach »), aucun appel.
+   2. Scan réel : réponses calculées sur les posts du scan (formats, petits comptes, preuves), aucun appel payant.
+   3. Plus tard : COACH_LIVE = true branchera POST /acq-coach (Claude) pour les questions libres. */
+const COACH_LIVE = false;
+S.coach = { pending:null, fresh:-1, draft:"", vol:LS.get("radar_coach_vol", 3) };
+const cKey = () => "radar_coach:" + String(((OBD || {}).product || {}).domain || (OBD || {}).input || "x").toLowerCase();
+const cHist = () => LS.get(cKey(), []);
+const cSaveH = h => { try{ LS.set(cKey(), h.slice(-24)); }catch(e){} };
+const cPack = () => (OBD && OBD.coach) || null;
+const cByUrl = u => ((S.data && S.data.contents) || []).find(r => r.url === u);
+const cByCp = id => ((S.data && S.data.contents) || []).find(r => String(r.id) === String(id));
+const cRatio = r => r._ratio || (r.views && r.author_followers ? r.views / r.author_followers : 0);
+const cNet = r => ({ tiktok:"TikTok", instagram:"Instagram", yt_shorts:"YouTube Shorts", youtube:"YouTube", x:"X" })[plKey(r)] || PLAT[r.platform].n;
+const cWho = r => cleanHandle(r.author_handle) || r.author_name || "a small account";
+const cTh = r => `<span class="th">${img(r)}</span>`;
+const CFNAME = { list:"List video", tuto:"Quick tutorial", cmp:"Side-by-side comparison", proof:"Results video", pain:"Problem-first video", secret:"Contrarian take", speed:"Before / after in seconds", review:"Honest review", news:"New-feature reaction", demo:"Quick demo" };
+const CFILM = { list:"Face to camera, a numbered list on screen. Under 30 seconds, end with “save this”.", tuto:"Screen recording of {P} doing one task, step by step, with captions. Under 40 seconds.", cmp:"Split screen: the old way vs {P} on the same task. Show both results.", proof:"Show the number first (users, money, time saved), then how {P} got you there.", pain:"Open on the problem your viewer has, say it out loud, then show {P} fixing it.", secret:"Face to camera, one surprising claim, then the proof on screen.", speed:"Before / after: the blank start, then the result made with {P}, in seconds.", review:"Face to camera after a week of use: one thing you love, one honest limit.", news:"React to one new feature: what it is, then show it working once.", demo:"Screen recording of {P} doing its main job in 10 to 20 seconds, little talking.", slideshow:"6 to 8 photos with big text, one idea per slide, the last slide says what to do next.", x:"Four short lines: the problem, the reframe, what {P} does, the free offer. One simple image.", post:"One image with big text and a short caption." };
+const CEFF = { list:"Alone, face to camera", tuto:"Screen recording", cmp:"Screen recording", proof:"Screen + face", pain:"Face to camera", secret:"Face to camera", speed:"Screen recording", review:"Face to camera", news:"Screen recording", demo:"Screen recording", slideshow:"No face · 15 min", x:"5 minutes", post:"No face · 10 min" };
+const cType = r => plKey(r) === "x" ? "x" : fmtOf(r) === "video" ? r._angle : fmtOf(r);
+const cName = r => { const t = cType(r); return t === "x" ? "X post" : t === "slideshow" ? "Photo slideshow" : t === "post" ? "Image post" : CFNAME[t] || "Quick demo"; };
+function cFill(t, r){
+  const P = prodName(), pr = (OBD && OBD.product) || {}, lc = s => String(s || "").charAt(0).toLowerCase() + String(s || "").slice(1);
+  return t.replaceAll("{P}", P).replaceAll("{A}", r && r._comp ? r._comp.name : "the big one").replaceAll("{TASK}", pr.task || lc((pr.desires || [])[0]) || "get it done")
+    .replaceAll("{RESULT}", pr.result || lc((pr.value || [])[0]) || "the result").replaceAll("{TIME}", "10 minutes").replaceAll("{N}", "5").replaceAll("{KEYWORD}", P.split(" ")[0].toUpperCase());
+}
+/* les posts que le coach étudie : petits comptes qui dépassent leur audience d'abord (jamais les comptes officiels ni les pubs) */
+function cPool(){
+  return ((S.data && S.data.contents) || []).filter(r => !r._lock && !r.is_official && r.platform !== "meta_ads" && !isLong(r) && r._comp && !r._market && langOk(r))
+    .map(r => { const f = r.author_followers, x = cRatio(r);
+      r._cs = Math.log10((r.views || 0) + 10) * (f ? (f <= 30000 ? Math.min(Math.log10(x + 1), 3.5) + .5 : .4) : .6) + (r._gem ? .8 : 0) + ((r._tags || []).includes("aff") ? .4 : 0); return r; })
+    .sort((a, b) => b._cs - a._cs);
+}
+function cFromPosts(posts){
+  const r = posts[0], t = cType(r), n = new Set(posts.map(ckey)).size, H = HOOKS[r._angle] || HOOKS.demo;
+  return { title:cName(r), net:cNet(r), effort:CEFF[t] || "Screen recording", conf:n >= 3, n, t, posts, src:r._hook,
+    hook:cFill(H[0], r), alt:H.slice(1).map(h => cFill(h, r)), film:(CFILM[t] || CFILM.demo).replaceAll("{P}", prodName()),
+    why:((ANGLE[r._angle] || {}).d || "") + " " + (n >= 3 ? `Seen on ${n} different accounts in your market.` : `Seen on ${n === 1 ? "one account" : n + " accounts"} so far: a lead to test, not a proven format.`) };
+}
+/* le plan : celui du replay s'il existe, sinon calculé (un format = même réseau, même type, même angle ; 3 comptes ou plus = prouvé) */
+function cPlan(){
+  if(S.coach.planAt === S.data && S.coach.plan) return S.coach.plan;
+  const pk = cPack(); let plan;
+  if(pk && pk.plan){
+    const cards = pk.plan.map(c => { const posts = (c.proof || []).map(cByUrl).filter(Boolean); return posts.length ? Object.assign({ t:cType(posts[0]), n:new Set(posts.map(ckey)).size }, c, { posts }) : null; }).filter(Boolean);
+    const more = (pk.more || []).map(m => { const r = cByUrl(m.proof); return r ? Object.assign({}, m, { r }) : null; }).filter(Boolean);
+    plan = { lead:pk.lead, nets:pk.nets, tip:pk.tip, cards, more, simple:pk.simple, pre:true };
+  } else {
+    const G = {}; cPool().forEach(r => { const k = (plKey(r) === "x" ? "x" : "sf") + ":" + cType(r); const g = G[k] = G[k] || { posts:[], who:new Set() }; if(!g.who.has(ckey(r))){ g.who.add(ckey(r)); g.posts.push(r); } });
+    const gs = Object.values(G).map(g => Object.assign(g, { score:g.posts.slice(0, 3).reduce((s, r) => s + r._cs, 0) + Math.min(g.who.size, 6) * .3 })).sort((a, b) => b.score - a.score);
+    const cards = gs.slice(0, 10).map(g => cFromPosts(g.posts.slice(0, 4)));
+    const cnt = {}; cPool().forEach(r => { const k = cNet(r); cnt[k] = (cnt[k] || 0) + 1; });
+    const top = Object.entries(cnt).filter(([k]) => k !== "YouTube").sort((a, b) => b[1] - a[1]), on = top.slice(0, 2).map(x => x[0]);
+    const nets = top.slice(0, 3).map(([k, v], i) => ({ k, on:i < 2 && v >= 5, t: i < 2 && v >= 5 ? `${v} posts from your market here. ${k === "X" ? "One post a day." : "Repost each one to Reels and Shorts."}` : `Only ${v} posts in your market: repost there, don't plan for it alone.` }));
+    plan = { lead:on.length ? `Post on ${on.join(" and ")}. Here are your next posts: copy the idea, not the video.` : "Here are your next posts: copy the idea, not the video.",
+      nets, tip:"Start with post 1: it's the strongest format in your scan.", cards:cards.slice(0, 5), more:cards.slice(5).map(c => ({ r:c.posts[0], title:c.title, hook:c.hook, why:c.why })), pre:false };
+  }
+  S.coach.plan = plan; S.coach.planAt = S.data; return plan;
+}
+const cMini = r => `<button type="button" class="cmini" data-id="${r.id}">${cTh(r)}<span><b>${esc(cWho(r))}</b>${r.author_followers ? fmt(r.author_followers) + " → " : ""}${fmt(r.views)} views</span></button>`;
+function cCard(c, i, key){
+  const r = c.posts[0], f = r.author_followers, x = cRatio(r), lock = !PRO() && i >= 3;
+  return `<article class="cc ${lock ? "lk" : ""}"><div class="cin">
+    <button type="button" class="cth" data-id="${r.id}" aria-label="Watch the inspiration video">${img(r)}<span class="cpl">▶ Watch</span>${c.posts.length > 1 ? `<span class="cnt">${c.n || c.posts.length} accounts</span>` : ""}</button>
+    <div><div class="ckick">${key === "remake" ? "Remake" : "Post " + (i + 1)} · ${esc(c.net)} <span class="ctag ${c.conf ? "ok" : ""}">${c.conf ? "Proven" : "To test"}</span><span class="ctag">${esc(c.effort)}</span></div>
+    <h3>${esc(c.title)}</h3>
+    <p class="chook"><small>Your hook, first line on screen</small>${esc(c.hook)}</p>
+    <p class="cln"><b>Film:</b> ${esc(c.film)}</p>
+    <p class="cproof"><b>Copied from ${esc(cWho(r))}</b>: ${f ? fmt(f) + " followers → " : ""}<b>${fmt(r.views)} views</b>${f && x >= 2 ? ` (×${fmt(Math.round(x))} its audience)` : ""} · ${esc(r._comp.name)}${c.src ? `<br><q>${esc(String(c.src).slice(0, 110))}</q>` : ""}</p>
+    <p class="cln"><b>Why it works:</b> ${esc(c.why)}</p>
+    ${c.warn ? `<p class="cwarn">${esc(c.warn)}</p>` : ""}
+    ${c.posts.length > 1 ? `<div class="cminis">${c.posts.slice(1, 4).map(cMini).join("")}</div>` : ""}
+    <div class="cact"><button class="btn dark sm" type="button" data-cask="${key === "remake" ? "rscript:" + r.id : "script:" + i}">Write the full script</button><button class="btn sm" type="button" data-cask="${key === "remake" ? "rhooks:" + r.id : "hooks:" + i}">3 more hooks</button></div></div></div>
+    ${lock ? `<div class="lko"><i>Ready for you</i><b>Post ${i + 1} of your plan</b><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>` : ""}</article>`;
+}
+const cNets = nets => `<div class="cnets">${(nets || []).map(n => `<div class="cnet"><span class="cpill ${n.on ? "" : "off"}">${esc(n.k)}</span><span>${esc(n.t)}</span></div>`).join("")}</div>`;
+const CMIXC = ["#FFD400", "#0A0A0A", "#8C6A00", "#A9A59A", "#E6E1D2"];
+function cVol(p){
+  const v = S.coach.vol, on = Math.max(1, (p.nets || []).filter(n => n.on).length), cs = p.cards.slice(0, 5), w = cs.map(c => c.conf ? 2 : 1), tw = w.reduce((a, b) => a + b, 0) || 1, tot = v * on;
+  let left = tot; const n = cs.map((c, i) => { const k = i === cs.length - 1 ? left : Math.max(0, Math.round(tot * w[i] / tw)); left -= k; return Math.max(0, k); });
+  return `<div class="cvol"><span>Your pace:</span>${[1, 3, 5, 10].map(k => `<button type="button" data-cvol="${k}" aria-pressed="${k === v}">${k} a day</button>`).join("")}<span>per network · ${tot * 7} posts a week</span>
+    <div class="cmix">${n.map((k, i) => k ? `<i style="width:${k / tot * 100}%;background:${CMIXC[i]}"></i>` : "").join("")}</div>
+    <div class="cmixl">${n.map((k, i) => k ? `<span><b style="background:${CMIXC[i]}"></b>Post ${i + 1} × ${k}/day</span>` : "").join("")}</div></div>`;
+}
+function cScript(c){
+  if(c.script) return { lines:c.script, cap:c.caption || "" };
+  const P = prodName(), pr = (OBD && OBD.product) || {}, kw = P.split(" ")[0].toUpperCase(), lc = s => String(s || "").charAt(0).toLowerCase() + String(s || "").slice(1);
+  const pain = lc((pr.pains || [])[0]) || "the problem", val = lc((pr.value || [])[0]) || "the result";
+  const tags = {}; c.posts.forEach(r => (String(r.text || "").match(/#[\w.]+/g) || []).forEach(t => { t = t.toLowerCase(); if(!/^#(fyp|foryou|foryoupage|viral|xyzbca|parati)/.test(t)) tags[t] = (tags[t] || 0) + 1; }));
+  const cap = c.hook + " " + Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(" ");
+  if(c.t === "x") return { lines:[`Line 1: ${c.hook}`, `Line 2: ${pain}? you're not alone.`, `Line 3: ${P}: ${val}.`, "Line 4: try it free 👇", `Image: one screenshot of ${P}`, "First reply: your link"], cap:"" };
+  if(c.t === "slideshow") return { lines:[`Slide 1: “${c.hook}”`, `Slide 2: ${pain}`].concat((pr.value || []).slice(0, 3).map((v, i) => `Slide ${i + 3}: ${v}`), [`Last slide: “save this” + ${P} in your bio`]), cap };
+  return { lines:[`0–2 s: “${c.hook}” on screen, said out loud`, `2–6 s: the problem: ${pain}`, `6–15 s: show ${P} doing it, on screen`, `15–22 s: the result: ${val}`, `End: “comment ${kw} and I'll send you the link”`], cap };
+}
+const cScriptHtml = (c, title) => { const s = cScript(c), r = c.posts[0];
+  return `<p class="clead">${esc(title)}</p><div class="cscript cfade"><div class="hd"><span>${esc(c.title)} · ${esc(c.net)}</span><button class="btn sm" type="button" data-ccopy="${esc([c.hook, "", ...s.lines, "", s.cap].join("\n"))}">Copy all</button></div>
+    <ol>${s.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ol>${s.cap ? `<div class="cap"><span><b>Caption:</b> ${esc(s.cap)}</span><button class="btn sm" type="button" data-ccopy="${esc(s.cap)}">Copy</button></div>` : ""}</div>
+    <p class="cp">Based on ${esc(cWho(r))} (${r.author_followers ? fmt(r.author_followers) + " followers → " : ""}${fmt(r.views)} views). Film it twice with two hooks and keep the one with the most saves.</p>`; };
+const cHooksHtml = (c, title) => `<p class="clead">${esc(title)}</p><div class="chks">${[c.hook].concat(c.alt || []).slice(0, 4).map((h, i) => `<div class="chkr cfade"><span><small>${i ? "New hook " + i : "Current hook"}</small><b>${esc(h)}</b></span><button class="btn sm" type="button" data-ccopy="${esc(h)}">Copy</button></div>`).join("")}</div>
+  <p class="cp">Test them one a day on the same video: only the first line changes. Keep the one with the most saves, not the most views.</p>`;
+function cNetBars(){
+  const P = cPool(), cnt = {}; P.forEach(r => { const k = cNet(r); cnt[k] = (cnt[k] || 0) + 1; });
+  const rows = Object.entries(cnt).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...rows.map(x => x[1]));
+  return { P, rows, html:`<div class="cbars">${rows.map(([k, v], i) => `<div class="cbr"><span>${esc(k)}</span><i><b class="${i ? "" : "y"}" style="width:${v / mx * 100}%"></b></i><span>${v}</span></div>`).join("")}</div>` };
+}
+/* réponses : une clé = une réponse, rejouable à l'identique (l'historique ne garde que les clés) */
+const CA = {
+  plan:() => { const p = cPlan(); if(!p.cards.length) return cEmpty();
+    return `<p class="clead">${esc(p.lead)}</p>${cNets(p.nets)}${cVol(p)}${p.cards.slice(0, 5).map((c, i) => cCard(c, i)).join("")}<p class="cp">${esc(p.tip || "")}</p>`; },
+  script:i => { const c = cPlan().cards[i]; if(!c) return CA.plan(); if(!PRO() && i >= 3) return cLocked(i);
+    return cScriptHtml(c, `Post ${i + 1}, ready to film.`); },
+  hooks:i => { const c = cPlan().cards[i]; if(!c) return CA.plan(); if(!PRO() && i >= 3) return cLocked(i); return cHooksHtml(c, `3 more hooks for post ${i + 1}.`); },
+  rscript:id => { const r = cByCp(id); return r ? cScriptHtml(cFromPosts([r]), "Your version, ready to film.") : cGone(); },
+  rhooks:id => { const r = cByCp(id); return r ? cHooksHtml(cFromPosts([r]), "3 more hooks for your version.") : cGone(); },
+  remake:id => { const r = cByCp(id); if(!r) return cGone(); const c = cFromPosts([r]);
+    return `<p class="clead">Here's how to remake it for ${esc(prodName())}: keep the format, change the subject.</p>${cCard(c, 0, "remake")}`; },
+  simple:() => { const p = cPlan(), sp = p.simple;
+    if(sp) return `<p class="clead">${esc(sp.lead)}</p><div class="cnets">${sp.items.map(([k, t]) => `<div class="cnet"><span class="cpill">${esc(k)}</span><span>${esc(t)}</span></div>`).join("")}</div>${p.cards[sp.card] ? cCard(p.cards[sp.card], sp.card) : ""}`;
+    const easy = p.cards.map((c, i) => [c, i]).filter(([c]) => ["slideshow", "x", "post", "demo", "tuto", "speed"].includes(c.t)).slice(0, 3);
+    if(!easy.length) return `<p class="clead">Every format in your scan needs a face or a voice. The quickest is post 1: one take, under 30 seconds.</p>${p.cards[0] ? cCard(p.cards[0], 0) : ""}`;
+    return `<p class="clead">${easy.length} post${easy.length > 1 ? "s" : ""} you can make without showing your face.</p>${easy.map(([c, i]) => cCard(c, i)).join("")}`; },
+  more:() => { const p = cPlan(); if(!p.more.length) return `<p class="clead">That's everything strong enough in this scan.</p><p class="cp">Add an app to study from the feed, and I'll find more.</p>`;
+    return `<p class="clead">${p.more.length} more ideas. Less proven than your plan: test them.</p><div class="cmore">${p.more.map(m => { const r = m.r;
+      return `<div class="cmo cfade"><button type="button" class="cth" data-id="${r.id}" aria-label="Watch">${img(r)}</button><div><b>${esc(m.title)}</b><small>${esc(cWho(r))} · ${r.author_followers ? fmt(r.author_followers) + " → " : ""}${fmt(r.views)} views</small><p>“${esc(m.hook)}”</p><button class="btn sm" type="button" data-cask="remake:${r.id}">Make it my post</button></div></div>`; }).join("")}</div>`; },
+  why:() => { const b = cNetBars(), P = b.P, small = P.filter(r => r.author_followers && r.author_followers < 10000), big = small.filter(r => cRatio(r) >= 10), xs = P.filter(r => r.platform === "x" && r.views > 1e5 && r.likes != null && r.likes / r.views < .003);
+    return `<p class="clead">I studied ${P.length} posts that brought users to ${esc(cApps())}. Here's where they are.</p>${b.html}
+      <p class="cp"><b>${small.length}</b> come from accounts under 10K followers, and <b>${big.length}</b> of them got more than 10 times their audience in views. That's where a small account can break through.</p>
+      <p class="cp"><b>What I don't know:</b></p><ul class="cul"><li>How many sign-ups each video brought. Nobody knows that without the app's own numbers.</li>${xs.length ? `<li>${xs.length} big X posts have very few likes for their views: likely paid. Copy the text, not the hope of the views.</li>` : ""}${b.rows.filter(([, v]) => v < 10).map(([k, v]) => `<li>${esc(k)}: only ${v} posts, too few to advise.</li>`).join("")}</ul>`; },
+  hookall:() => { const pk = cPack(), seen = {};
+    // replay : hooks préenregistrés ; sinon un modèle différent par angle, pour ne jamais répéter la même phrase
+    const L = pk && pk.hooks ? pk.hooks.map(h => [cByUrl(h.proof), h.ours]).filter(x => x[0])
+      : cPool().filter(r => r.author_followers && cRatio(r) >= 5).slice(0, 6).map(r => { const H = HOOKS[r._angle] || HOOKS.demo, n = seen[r._angle] = (seen[r._angle] || 0) + 1; return [r, cFill(H[(n - 1) % H.length], r)]; }).filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i);
+    if(!L.length) return CA.plan();
+    return `<p class="clead">The first lines that worked for small accounts, and the same trick for ${esc(prodName())}.</p><div class="chks">${L.map(([r, h]) =>
+      `<div class="chkr cfade"><button type="button" class="cmini" data-id="${r.id}" aria-label="Watch">${cTh(r)}</button><span><small>${esc(cWho(r))} · ${r.author_followers ? fmt(r.author_followers) + " → " : ""}${fmt(r.views)} views · “${esc(String(r._hook).slice(0, 70))}”</small><b>${esc(h)}</b></span><button class="btn sm" type="button" data-ccopy="${esc(h)}">Copy</button></div>`).join("")}</div>
+      <p class="cp">Same structure, your subject. Test one a day and keep the one with the most saves.</p>`; },
+  comp:d => { const c = ((OBD || {}).competitors || []).find(x => x.domain === d); if(!c) return cHelp(); const L = cPool().filter(r => r._comp.domain === d);
+    if(!L.length) return `<p class="clead">No post about ${esc(c.name)} in this scan yet.</p><p class="cp">Open the feed and make sure ${esc(c.name)} is one of the apps you study.</p>`;
+    const top = cFromPosts(L.slice(0, 4)), tv = L.reduce((s, r) => s + (r.views || 0), 0), sm = L.filter(r => r.author_followers && r.author_followers < 10000).length;
+    return `<p class="clead">${esc(c.name)}: ${L.length} posts, ${fmt(tv)} views, ${sm} from accounts under 10K followers.</p>${c.why ? `<p class="cp">${esc(c.why)}.</p>` : ""}
+      <p class="cp"><b>What brings them users:</b> ${esc(top.title.toLowerCase())}. ${esc(top.film)}</p><div class="cminis">${L.slice(0, 4).map(cMini).join("")}</div>
+      <div class="cact"><button class="btn dark sm" type="button" data-cask="remake:${L[0].id}">Make it my post</button></div>`; },
+  help:() => cHelp()
+};
+const cApps = () => tracked(OBD || {}).map(c => c.name).slice(0, 4).join(", ") || "your competitors";
+const cGone = () => `<p class="cp">This video is no longer in your scan.</p>`;
+const cLocked = i => `<p class="clead">Post ${i + 1} is part of your full plan.</p><p class="cp">Free shows your first 3 posts. Pro writes all of them, every day.</p><div class="cact"><button class="btn dark sm" data-upgrade>Unlock with Pro</button></div>`;
+const cEmpty = () => `<p class="clead">${S.deepRun || S.shortWait ? "Your scan is still running. I'll write your plan as soon as the first videos arrive." : "I need a few videos from your market before I can plan your posts."}</p><div class="cact"><button class="btn sm" data-page="feed">See the feed</button></div>`;
+const cHelp = () => `<p class="clead">I can't answer that one yet. Here's what I can do with your scan:</p><ul class="cul"><li><b>Your plan:</b> what to post, where, and how often.</li><li><b>A full script</b> for any post of your plan.</li><li><b>Hooks:</b> first lines that worked, rewritten for ${esc(prodName())}.</li><li><b>A competitor:</b> ask “how does ${esc(((tracked(OBD || {})[0]) || {}).name || "Lovable")} get users?”</li><li><b>Any video</b> of the feed: open it and tap “Remake with my coach”.</li></ul>`;
+function cRoute(t){
+  const s = t.toLowerCase(), num = (s.match(/(?:post|#|n°|no\.?|numéro|video)\s*(\d{1,2})/) || [])[1], i = num ? Math.max(0, +num - 1) : 0;
+  const c = ((OBD || {}).competitors || []).find(x => x.name && x.name.length > 2 && s.includes(x.name.toLowerCase()));
+  if(/script|full|write|écri|entier/.test(s)) return "script:" + i;
+  if(/hook|accroche|first line/.test(s)) return num ? "hooks:" + i : "hookall";
+  if(c) return "comp:" + c.domain;
+  if(/face|visage|simple|easy|easier|quick|rapide|facile|lazy|minute/.test(s)) return "simple";
+  if(/more idea|other idea|else|autre|more$|ideas/.test(s)) return "more";
+  if(/plan|today|aujourd|this week|what (should|do|can) i post|quoi poster|post what/.test(s)) return "plan";
+  if(/why|where|network|platform|pourquoi|réseau|tiktok|instagram|\bx\b|twitter|youtube|reels|shorts/.test(s)) return "why";
+  if(/post|poster|start|begin|commencer/.test(s)) return "plan";
+  return "help";
+}
+function cRun(k){ const [a, b] = String(k).split(/:(.*)/s); const f = CA[a]; if(!f) return cHelp(); try{ return b !== undefined ? f(isNaN(b) || a === "comp" || a.startsWith("r") ? b : +b) : f(); }catch(e){ console.error(e); return `<p class="cp">Something went wrong with this answer. Try again.</p>`; } }
+function cAsk(q, k){
+  if(S.coach.pending) return;
+  if(!OBD){ toast("Run a scan first."); return; }
+  k = k || cRoute(q);
+  S.coach.pending = { q, k }; S.coach.scroll = "end"; S.coach.draft = "";
+  if(S.page !== "coach") goPage("coach"); else prodRender();
+  // replay et réponses calculées : aucun appel. Le délai laisse voir que le coach « lit » le scan.
+  setTimeout(() => { const h = cHist(); h.push({ q, k }); cSaveH(h); S.coach.pending = null; S.coach.fresh = h.length - 1; S.coach.scroll = h.length - 1; prodRender(); }, 900 + Math.random() * 600);
+}
+const CCHIPS = [["plan", "My plan for today"], ["simple", "Easier to film"], ["more", "More ideas"], ["hookall", "Hooks that worked"], ["why", "Why these networks?"]];
+function pageCoach(){
+  const u = LS.get("radar_user", null) || {}, h = cHist(), pd = S.coach.pending, p = S.data && S.data.contents.length ? cPlan() : { cards:[] };
+  const P = (S.data && S.data.contents) ? cPool() : [], first = (u.name && u.name !== "Test") ? u.name.split(" ")[0] : "";
+  const av = `<div class="cav"><img src="../assets/lemonspy.png" alt=""></div>`;
+  const s4 = [["plan", "My plan for today", "Your next posts, ready to film", p.cards[0]], ["simple", "Without showing my face", "15 minutes per post", p.cards[1]], ["hookall", "Hooks that worked", "First lines from small accounts", p.cards[2]], ["comp:" + (((tracked(OBD || {}))[0]) || {}).domain, "How does " + ((((tracked(OBD || {}))[0]) || {}).name || "my competitor") + " get users?", "What to copy from them", p.cards[3]]];
+  const hello = `<div class="chello cfade"><span class="cmas"><img src="../assets/lemonspy.png" alt=""></span><h1>${first ? "Hi " + esc(first) + ". " : ""}What do we <em>post</em> today?</h1>
+    <p>I studied ${P.length} posts that brought users to ${esc(cApps())}. Ask me anything: a plan, a script, a hook, what a competitor does.</p>
+    <div class="csugg">${s4.map(([k, t, s, c]) => `<button type="button" class="csg" data-cask="${esc(k)}" data-cq="${esc(t)}">${c ? cTh(c.posts[0]) : `<span class="th"></span>`}<span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}</div></div>`;
+  const msgs = h.map((m, i) => `<div class="cu">${esc(m.q)}</div><div class="ca ${i === S.coach.fresh ? "cfade" : ""}" id="ca${i}">${av}<div class="cbd">${cRun(m.k)}</div></div>`).join("");
+  const think = pd ? `<div class="cu">${esc(pd.q)}</div><div class="ca" id="caw">${av}<div class="cbd"><div class="cthink"><i></i><i></i><i></i><span>${esc(["Reading the posts of your market…", "Comparing small accounts…", "Picking the best videos…"][h.length % 3])}</span></div></div></div>` : "";
+  S.nav = []; [...p.cards.slice(0, 5).map(c => c.posts[0])].forEach(r => r && S.nav.push(r.id));
+  const nb = P.length ? cNetBars() : { rows:[], html:"" }, pc = p.cards.filter(c => c.conf).slice(0, 3);
+  return `<div class="coachp"><div class="cmain"><div class="cthread" id="cthread">${h.length || pd ? msgs + think : hello}</div>
+    <div class="ccomp"><div class="w"><div class="cchips">${CCHIPS.map(([k, l]) => `<button type="button" data-cask="${k}" data-cq="${esc(l)}">${esc(l)}</button>`).join("")}${h.length ? `<button type="button" data-cclear>New chat</button>` : ""}</div>
+      <form class="cbox" id="cform"><textarea id="cq" rows="1" maxlength="600" placeholder="Ask your coach: what to post, a script, a hook…" aria-label="Your message"></textarea><button type="submit" aria-label="Send" ${pd ? "disabled" : ""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+      <div class="cfoot"><span>Every answer comes from the ${P.length} posts of this scan.</span><span>${isTest() ? "Replay · no credits used" : esc(prodName())}</span></div></div></div></div>
+    <aside class="crail" aria-label="Your market"><div><h4>What your coach read</h4><div class="big">${P.length} posts</div><p>${fmt(P.reduce((s, r) => s + (r.views || 0), 0))} views${OBD && OBD.at ? " · scanned " + fdate(OBD.at) : ""}</p></div>
+      ${nb.html}<div><h4>Apps studied</h4><div class="crapps">${tracked(OBD || {}).map(c => `<span><img src="${pfav(c.domain)}" alt="" onerror="this.style.visibility='hidden'">${esc(c.name)}</span>`).join("")}</div></div>
+      ${pc.length ? `<div><h4>Proven formats (3+ accounts)</h4>${pc.map(c => `<button type="button" class="crf" data-id="${c.posts[0].id}">${cTh(c.posts[0])}<span><b>${esc(c.title)}</b><small>${c.n || c.posts.length} accounts · up to ${fmt(Math.max(...c.posts.map(r => r.views || 0)))} views</small></span></button>`).join("")}</div>` : ""}
+      <div><h4>What it doesn't know</h4><ul><li>The sign-ups each video brought.</li><li>Views that were paid for.</li></ul></div>
+      <button class="btn" type="button" data-page="feed">Open the feed</button></aside></div>`;
+}
+function coachAfter(){
+  const q = $("cq"); if(!q) return; q.value = S.coach.draft || ""; const fit = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 150) + "px"; q.style.overflowY = q.scrollHeight > 150 ? "auto" : "hidden"; }; fit();
+  const sc = S.coach.scroll; S.coach.scroll = null;
+  if(sc === "end"){ const w = $("caw"); if(w) w.scrollIntoView({ block:"end", behavior:"smooth" }); }
+  else if(sc != null){ const a = $("ca" + sc); if(a) a.scrollIntoView({ block:"start", behavior:"smooth" }); }
+  if(!S.coach.pending && matchMedia("(pointer:fine)").matches && sc != null) q.focus({ preventScroll:true });
+}
+/* barre « Ask your coach » au-dessus du flux */
+const coachBar = () => OBD ? `<form class="cbar" data-cbar><span class="cav"><img src="../assets/lemonspy.png" alt=""></span><input name="q" maxlength="600" placeholder="Ask your coach about these videos: what should I post?" aria-label="Ask your coach" autocomplete="off"><span class="cbq"><button type="button" data-cask="plan" data-cq="My plan for today">My plan</button><button type="button" data-cask="hookall" data-cq="Hooks that worked">Hooks</button></span><button class="btn dark sm" type="submit">Ask</button></form>` : "";
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-cask],[data-cvol],[data-ccopy],[data-cclear],[data-coach-remake]"); if(!t) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  if(t.dataset.cask !== undefined){ const k = t.dataset.cask, n = (k.match(/:(\d+)$/) || [])[1], q = t.dataset.cq || (k.startsWith("script:") ? `Write post ${+n + 1} in full` : k.startsWith("hooks:") ? `3 more hooks for post ${+n + 1}` : k.startsWith("remake:") ? "Make this one my post" : k.startsWith("rscript:") ? "Write my version in full" : k.startsWith("rhooks:") ? "3 more hooks for my version" : k);
+    cAsk(q, k); return; }
+  if(t.dataset.cvol){ S.coach.vol = +t.dataset.cvol; LS.set("radar_coach_vol", S.coach.vol); prodRender(); return; }
+  if(t.dataset.ccopy !== undefined){ navigator.clipboard.writeText(t.dataset.ccopy).then(() => toast("Copied"), () => toast("Couldn't copy")); return; }
+  if(t.dataset.cclear !== undefined){ cSaveH([]); S.coach.fresh = -1; prodRender(); return; }
+  if(t.dataset.coachRemake){ const id = t.dataset.coachRemake; if($("dlg").open) $("dlg").close(); cAsk("How do I remake this one for " + prodName() + "?", "remake:" + id); }
+}, true);
+document.addEventListener("submit", ev => {
+  const f = ev.target; if(f.id !== "cform" && !f.matches("[data-cbar]")) return; ev.preventDefault();
+  const i = f.id === "cform" ? $("cq") : f.querySelector("input"), v = (i.value || "").trim(); if(!v) return; i.value = ""; cAsk(v);
+}, true);
+document.addEventListener("input", ev => { if(ev.target.id !== "cq") return; const q = ev.target; S.coach.draft = q.value; q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 150) + "px"; q.style.overflowY = q.scrollHeight > 150 ? "auto" : "hidden"; });
+document.addEventListener("keydown", ev => { if(ev.target.id === "cq" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing){ ev.preventDefault(); $("cform").requestSubmit(); } });
+
 /* ---------- un seul flux : tout ce qui ramène des utilisateurs (concurrents + même ICP), short-form d'abord ---------- */
 // short-form = TikTok, Reels, YouTube Shorts + pubs Meta et posts X en vidéo / slideshow ; YouTube long seulement dans la colonne optionnelle
 const inFeed = r => !isLong(r) && (isShortForm(r) || ((r.platform === "meta_ads" || r.platform === "x") && fmtOf(r) !== "post"));
@@ -2185,7 +2525,7 @@ function rescan(){
   $("rscX").onclick = close; $("rscNo").onclick = close; $("rsc").onclick = e => { if(e.target.id === "rsc") close(); };
   $("rscGo").onclick = () => { close(); const o = LS.get("radar_onboard", null); if(!o) return;
     o.since = Date.now() - 2000; o.deep = {}; o.short = []; o.spy = []; try{ localStorage.setItem("radar_onboard", JSON.stringify(o)); }catch(e){}
-    S.deepMem = null; runDeep.gen = (runDeep.gen || 0) + 1; runDeep.busy = false; S.deepRun = null; S.shown = 40; S.page = "feed";
+    S.deepMem = null; runDeep.gen = (runDeep.gen || 0) + 1; runDeep.busy = false; S.deepRun = null; S.shown = 40; S.page = "coach";
     runDeep(true); prodLoad(); toast("Rescan started. New posts appear as they come.", 4000); };
 }
 async function delProject(domain){
@@ -2205,8 +2545,9 @@ function prodRender(){
   if(S.searching && S.page !== "saved"){ $("view").innerHTML = pageSearching(); document.body.classList.remove("sbo"); return; }
   if(!OBD || !(OBD.competitors||[]).length){
     $("view").innerHTML = `<div class="empty2 big"><h1>No search yet</h1><p class="lead">Paste your website or describe your app: Lemonspy finds your competitors and the posts bringing them users.</p><a class="btn dark" href="../">Scan my market</a></div>`; return; }
-  $("view").innerHTML = S.page === "saved" ? pageSaved() : refStrip() + pageExplore();
+  $("view").innerHTML = S.page === "saved" ? pageSaved() : S.page === "coach" ? pageCoach() : refStrip() + coachBar() + pageExplore();
   document.body.classList.remove("sbo");
+  if(S.page === "coach") coachAfter();
 }
 function goPage(p){ S.page = p; S.flt = false; prodRender(); $("view").scrollTo ? scrollTo({top:0}) : 0; }
 
@@ -2253,7 +2594,7 @@ document.addEventListener("click", ev => {
   if(el.dataset.soon !== undefined){ const k = el.dataset.soon;
     toast(k === "video" ? "Coming soon: Lemonspy will turn the videos that work in your market into scripts and edits for your product." : k === "hooks" ? "Coming soon: hooks written for your product from the angles that work. Meanwhile, use “Adapt to my product” on any post." : "Coming soon: Lemonspy will turn the slideshows that work in your market into ready-to-post slideshows for your product.", 6000); return; }
   if(el.dataset.best){ S.bestTab = el.dataset.best; if(el.dataset.page) S.page = el.dataset.page; S.page = "best"; prodRender(); return; }
-  if(el.dataset.page){ goPage(el.dataset.page === "saved" ? "saved" : "feed"); return; }
+  if(el.dataset.page){ goPage(["saved","coach"].includes(el.dataset.page) ? el.dataset.page : "feed"); return; }
   if(el.dataset.fmt){ S.fmt = el.dataset.fmt === "all" ? "" : el.dataset.fmt; prodRender(); return; }
   if(el.dataset.upgrade !== undefined){ upgrade(); return; }
   if(el.dataset.nocomp){ toast(el.dataset.nocomp + " is covered by the full scan.", 4000); return; }
@@ -2265,7 +2606,7 @@ document.addEventListener("click", ev => {
 async function openSearch(replay, id, name){
   if(id){ toast("Opening " + name + "…", 2000); const o = await LSAuth.loadScan(id).catch(() => null);
     if(!o){ toast("Couldn't open " + name + ".", 4000); return; }
-    LS.set("radar_onboard", o); S.deepMem = null; S.comp = "all"; S.page = "feed"; S.shown = 40; runDeep.busy = false; prodLoad(); return; }
+    LS.set("radar_onboard", o); S.deepMem = null; S.comp = "all"; S.page = "coach"; S.shown = 40; runDeep.busy = false; prodLoad(); return; }
   if(replay){ location.href = "?replay=" + encodeURIComponent(replay); return; }
   toast(name + " isn't stored on this device.", 4000);
 }
