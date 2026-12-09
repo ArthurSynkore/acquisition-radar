@@ -683,41 +683,32 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-pain-grid.anim.k7 .ls-tr-bars rect{transform:scaleY(1);transition-delay:.4s}
 .ls-pain-grid.anim.k8 .ls-flop-note{opacity:1}
 
-/* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
+/* ---- 02 : la méthode, épinglée au scroll (3 étapes) ----
+   À gauche : une case grise fixe, les visuels s'y remplacent sur place. À droite : le texte arrive du bas à chaque étape. */
 .ls-how{padding:120px 0 0}
-.hw-track{position:relative;height:680vh;margin-left:auto;margin-right:auto}
-.hw-stage{position:sticky;top:0;height:100vh;will-change:transform;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
-.hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
-.hw-vis{position:relative}
-.hw-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.hw-s.on{opacity:1;transform:none}
-.hw-s.past{transform:translateY(-16px)}
+.hw-track{position:relative;height:640vh}
+.hw-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
+.hw-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,420px);gap:clamp(40px,8vw,120px);justify-content:center;align-items:center;width:100%;height:min(600px,calc(100vh - 120px))}
+.hw-vis{position:relative;height:100%;border-radius:36px;background:#F0EFEB;border:1px solid #E4E1D8;overflow:hidden;isolation:isolate}
+.hw-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:26px;box-sizing:border-box;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.hw-s.on{opacity:1}
+.hw-s:not(.on) *{animation-play-state:paused!important}
+/* étape 1 : la mascotte brute (le blend multiply a besoin d'un fond : pas de fondu d'opacité, on bascule la visibilité) */
+.hw-s[data-s="0"]{opacity:1;visibility:hidden;padding:0;transition:none}
+.hw-s[data-s="0"].on{visibility:visible}
+.hw-logo{position:absolute;inset:0}
+.hw-mv{position:absolute;inset:0;pointer-events:none}
+.hw-mv video{position:absolute;left:-40%;top:50%;width:180%;aspect-ratio:16/9;transform:translateY(-50%);object-fit:contain;mix-blend-mode:multiply;visibility:hidden}
+.hw-mv video.show{visibility:visible}
+.hw-s[data-s="0"]:not(.on) video{visibility:hidden!important}
 
-/* rail : un trait jaune fin et lumineux qui descend. À chaque étape il gonfle d'un coup, comme une petite lumière */
-.hw-railwrap{position:absolute!important;left:0;right:0;top:0;height:100%!important;pointer-events:none;z-index:0}
-.hw-rail{position:relative;clip-path:inset(0 -46px)}
-.hw-line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(180deg,transparent,rgba(255,212,0,.18) 14%,rgba(255,212,0,.18) 86%,transparent)}
-.hw-fillbox{position:absolute;left:0;right:0;top:-100%;height:200%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.hw-fill{position:sticky;bottom:60vh;height:50%;width:2px;flex:none;border-radius:2px;background:linear-gradient(180deg,#FFD84A 0,#FFD84A calc(100% - 200px),#FFF6B0 100%);box-shadow:0 0 3px 0 rgba(255,214,0,.95),0 0 12px 1px rgba(255,200,0,.55),0 0 30px 4px rgba(255,200,0,.22);transition:width .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s cubic-bezier(.2,.8,.2,1)}
-.hw-fill:after{content:"";position:absolute;left:50%;bottom:-10px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFF3A0 22%,rgba(255,214,0,.7) 45%,rgba(255,212,0,0) 72%);opacity:.9;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.hw-rail.pulse .hw-fill{width:6px;box-shadow:0 0 6px 1px rgba(255,214,0,1),0 0 22px 5px rgba(255,200,0,.8),0 0 60px 16px rgba(255,200,0,.45);transition-duration:.1s}
-.hw-rail.pulse .hw-fill:after{transform:scale(2.8);opacity:1;transition-duration:.1s}
-
-/* texte : fixe, change en douceur */
-.hw-txt{position:relative}
-.hw-t{position:absolute;left:18px;right:0;top:calc(var(--a) - 14px);opacity:0;transition:opacity .45s ease;pointer-events:none}
-.hw-t.on{opacity:1}
-.hw-t h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
+.hw-txt{position:relative;height:230px}
+.hw-t{position:absolute;left:0;right:0;top:50%;margin-top:-92px;opacity:0;transform:translateY(70px);transition:opacity .6s ease,transform .85s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hw-t.on{opacity:1;transform:none}
+.hw-t.past{opacity:0;transform:translateY(-26px)}
+.hw-t h3{font-size:clamp(26px,2.8vw,34px);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px;font-weight:650;max-width:16ch}
 .hw-t p{margin:0;color:var(--body);font-size:17px;line-height:1.5;max-width:34ch}
 .ls-k{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
-
-/* étape 1 : la mascotte qui cherche à la loupe, sur une trame de points (pas de glow) */
-.hw-s:not(.on) *{animation-play-state:paused!important}
-.hw-logo{position:relative;height:100%;max-width:560px;overflow:visible}
-.hw-logo .dotfield,.hw-logo .dotfield-h{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
-.hw-mv{position:absolute;inset:0;pointer-events:none}
-.hw-mv video{position:absolute;left:-30%;top:50%;width:160%;aspect-ratio:16/9;transform:translateY(-50%);object-fit:contain;mix-blend-mode:multiply;visibility:hidden}
-.hw-mv video.show{visibility:visible}
 
 /* étape 3 : un seul bloc de têtes. 2 grises = ce que tu trouves seul, le reste = trouvé par Lemonspy */
 .hw-crowd{display:flex;flex-direction:column;max-width:440px}
@@ -761,18 +752,15 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-visit{background:var(--lemon);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px}
 
 @media (max-width:860px){
-  .hw-track{height:560vh}
-  .hw-stage{padding-top:100px;align-items:flex-start}
-  .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:178px minmax(0,1fr);height:calc(100vh - 110px)}
-  .hw-rail{display:none}
-  .hw-txt{grid-row:1}
-  .hw-vis{grid-row:2}
-  .hw-t{left:0;top:0}
+  .hw-track{height:520vh}
+  .hw-stage{padding-top:84px;align-items:flex-start}
+  .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:215px minmax(0,1fr);gap:12px;height:calc(100vh - 110px);padding:0 20px}
+  .hw-txt{grid-row:1;height:auto}
+  .hw-vis{grid-row:2;border-radius:28px}
+  .hw-t{top:0;margin-top:0;left:0}
   .hw-t h3{font-size:23px;margin:4px 0 6px}
   .hw-t p{font-size:15px}
-  .hw-s{justify-content:flex-start;padding-top:8px}
-  .hw-attrs{grid-template-columns:1fr}
-  .hw-a:nth-child(n+3){display:none}
+  .hw-s{padding:16px}
   .hw-heads{gap:6px;padding:10px}
   .hw-num{font-size:22px}
   .hw-num.y{font-size:32px}
@@ -966,7 +954,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     <h2 class="ls-h">Stop guessing. Start learning from what's already working.</h2>
   </div>
   <div class="hw-track" id="howTrack">
-    <div class="wrap ls-w hw-grid hw-railwrap" aria-hidden="true"><div></div><div class="hw-rail" id="hwRail"><i class="hw-line"></i><span class="hw-fillbox"><i class="hw-fill" id="hwFill"></i></span></div><div></div></div>
     <div class="hw-stage">
       <div class="wrap ls-w hw-grid">
         <div class="hw-vis" aria-hidden="true">
@@ -992,7 +979,6 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
           </div>
 
         </div>
-        <div></div>
         <div class="hw-txt">
           <div class="hw-t on"><span class="ls-k">01</span><h3>It understands your product</h3><p>Paste your link. Lemonspy reads your site and gets what you sell, how you position it and who it's for.</p></div>
           <div class="hw-t"><span class="ls-k">02</span><h3>It finds the creators who bring them users</h3><p>Not the big accounts. The small creators with a link, a code or a tutorial who quietly send thousands of visitors.</p></div>
@@ -1707,25 +1693,12 @@ $("resClose").onclick = closeRes;
     }
   }
 
-  /* 02 : section épinglée. Le texte reste fixe, la ligne et les points montent ;
-     quand un point arrive à l'ancre, le texte et le visuel changent. */
+  /* 02 : section épinglée. La case grise reste fixe et son contenu se remplace sur place ;
+     le texte, lui, arrive du bas à chaque étape. */
   const track = $("howTrack");
-  const rail = $("hwRail"), hwFill = $("hwFill");
   const scenes = track ? [...track.querySelectorAll(".hw-s")] : [];
   const texts = track ? [...track.querySelectorAll(".hw-t")] : [];
-  const dots = track ? [...track.querySelectorAll(".hw-dot")] : [];
-  const mobile = () => innerWidth <= 860;
-  const smooth = x => x * x * (3 - 2 * x);
-  let D = 300, Y0 = 400, cur = -1;
-  function placeDots(){
-    if(!track) return;
-    const box = track.querySelector(".hw-stage .hw-grid"), stage = track.querySelector(".hw-stage");
-    const G = box.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-    Y0 = Math.round(innerHeight * .4);
-    box.style.setProperty("--a", (Y0 - G) + "px");
-    D = (track.offsetHeight - innerHeight) / scenes.length;
-    dots.forEach((d, i) => d.style.top = (Y0 + i * D) + "px");
-  }
+  let cur = -1;
   const on = (el, c, v) => el && el.classList.toggle(c, v);
   const stagger = (els, u, a, b) => els.forEach((el, i) => on(el, "in", u >= a + (b - a) * (i / Math.max(1, els.length))));
   const S1 = scenes[0] ? [...scenes[0].querySelectorAll(".hw-a")] : [];
@@ -1738,7 +1711,7 @@ $("resClose").onclick = closeRes;
     if(!orbOn) return;
     const dt = orbLast ? Math.min(50, t - orbLast) : 16; orbLast = t;
     orbA += dt * (RM ? 0 : .00035);
-    const W = orb.clientWidth, Rx = W * .44, Ry = orb.clientHeight * .16;
+    const W = orb.clientWidth, Rx = W * .36, Ry = orb.clientHeight * .16;
     orbI.forEach((el, k) => {
       const th = orbA + orbScroll + k * (Math.PI * 2 / orbI.length);
       const x = Math.sin(th) * Rx, z = Math.cos(th), y = z * Ry;
@@ -1765,22 +1738,17 @@ $("resClose").onclick = closeRes;
   function onHow(){
     if(!track) return;
     const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
-    const p = clamp(-r.top / (dist || 1), 0, 1);
-    const seg = 1 / scenes.length, i = Math.min(scenes.length - 1, Math.floor(p / seg));
-    const t = clamp((p - i * seg) / seg, 0, 1);
-    // comme avant : le remplissage noir suit le milieu de l'écran
-    const mid = Y0, fillH = clamp(mid - r.top, 0, r.height);
-    const a = clamp(Math.floor((fillH - Y0) / D + .02), 0, scenes.length - 1);
-    dots.forEach((d, k) => d.classList.toggle("on", k <= a));
+    const p = clamp(-r.top / (dist || 1), 0, 1), n = scenes.length;
+    const a = Math.min(n - 1, Math.floor(p * n)), i = a;
+    const t = clamp(p * n - a, 0, 1);
     const vis = r.bottom > 0 && r.top < innerHeight;
     hwMascot(vis && a === 0);
     if(a !== cur){ cur = a;
-      if(rail && !RM){ rail.classList.add("pulse"); clearTimeout(rail._p); rail._p = setTimeout(() => rail.classList.remove("pulse"), 240); }
       texts.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
       scenes.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
     }
-    // progression de l'étape affichée (0 → 1 sur les 65 % où le rail est immobile)
-    const u = a === i ? clamp(t / .5, 0, 1) : (a > i ? 0 : 1);
+    // progression de l'étape affichée : l'animation se joue sur la première moitié, puis tout reste en place
+    const u = clamp(t / .5, 0, 1);
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
       stagger(S3b, u, .02, .1);
@@ -1799,7 +1767,7 @@ $("resClose").onclick = closeRes;
   let tick = false;
   const frame = () => { tick = false; onHow(); };
   addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(frame); } }, { passive:true });
-  const layout = () => { placeDots(); cur = -1; frame(); };
+  const layout = () => { cur = -1; frame(); };
   addEventListener("resize", layout);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   addEventListener("load", layout);
@@ -1900,7 +1868,6 @@ $("resClose").onclick = closeRes;
       document.addEventListener("pointerleave", () => { live = false; if(!raf) raf = requestAnimationFrame(step); });
     }
   }
-  dotField(document.getElementById("hwLogo"), { gap:12, radius:110, base:.34, blobs:[[.5,.5,.38,.34,.9]] });
   dotField(document.querySelector(".hero"), { gap:12, radius:160, base:.2, blobs:[[.1,.6,.2,.2,.95],[.92,.34,.17,.18,.85],[.5,.9,.3,.12,.95],[.16,.12,.2,.09,.7],[.9,.82,.2,.14,.8],[.5,.5,.45,.3,.15]] });
   dotField(document.querySelector(".ls-inside"), { gap:13, radius:140, base:.12, blobs:[[.06,.3,.18,.3,.8],[.95,.7,.18,.3,.8],[.5,.98,.4,.1,.7]] });
   /* survol discret sur tout le reste du site : un calque fixe, des points seulement autour du curseur */
@@ -1919,7 +1886,7 @@ $("resClose").onclick = closeRes;
         if(v < .02){ m.delete(k); continue; } any = true;
         cx.fillStyle = "rgba(214,160,0," + (v * .5).toFixed(3) + ")"; cx.beginPath(); cx.arc(x, y, .9 + v * 1.5, 0, 6.2832); cx.fill(); }
       if(live || any) raf = requestAnimationFrame(frame); };
-    const skip = ".hero,.ls-inside,.final,.hw-logo";
+    const skip = ".hero,.ls-inside,.final";
     addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; const t = e.target; live = !(t && t.closest && t.closest(skip)); if(!raf) raf = requestAnimationFrame(frame); }, { passive:true });
     addEventListener("scroll", () => { if(m.size && !raf) raf = requestAnimationFrame(frame); }, { passive:true });
     document.addEventListener("pointerleave", () => { live = false; if(!raf) raf = requestAnimationFrame(frame); });
