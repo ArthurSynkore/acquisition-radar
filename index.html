@@ -258,8 +258,15 @@ section.s{padding:110px 0;position:relative}
 .bnote{margin:0 0 14px;font-size:13px;color:var(--mute);min-height:1.4em}
 .plan li b{font-weight:650;color:var(--ink)}
 .plan .ptag{font-style:normal;font-size:11px;font-weight:700;background:var(--tint);border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;vertical-align:1px}
-.plans .plan li{display:block;position:relative;padding-left:24px}
-.plans .plan li:before{position:absolute;left:0;top:0}
+.plans .plan li{display:block;position:relative;padding-left:24px;line-height:1.45}
+.plans .plan li:before{position:absolute;left:0;top:0;width:16px;text-align:center;line-height:inherit}
+.plans .plan .desc{line-height:1.4;min-height:1.4em;white-space:nowrap}
+.plans .plan .bnote{display:none}
+.pdark .plan,.pdark .plan.hl{border-width:2px;padding:19px 21px;box-sizing:border-box}
+.pdark .plan:not(.hl){border-color:transparent}
+.pdark .plans .plan{padding:19px 21px!important;border-width:2px!important}
+.pdark .plan .price{line-height:1.1;min-height:40px;display:flex;align-items:baseline;gap:2px}
+.pdark .plan .price small{margin-left:4px}
 .pfoot{margin:22px 0 0;color:var(--mute);font-size:15px}
 
 /* Prix : panneau noir arrondi + lueurs vertes organiques sous les cartes */
@@ -274,7 +281,7 @@ section.s{padding:110px 0;position:relative}
 .pdark .bnote{margin:2px 0 8px;font-size:12px;min-height:0}
 .pdark .plan .desc{margin:0 0 12px;font-size:14px}
 .pdark .plan ul{gap:6px;margin:0 0 16px;font-size:14px}
-.pdark .plan .tagp{left:22px}
+.pdark .plan .tagp{left:20px}
 .pdark .plan .btn{width:100%;box-sizing:border-box;border-radius:11px;padding:11px 16px;font-size:14.5px;font-weight:650;border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);gap:8px;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),background .2s}
 .pdark .plan .btn:after{content:"→";display:inline-block;transform:translateX(-4px);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s}
 .pdark .plan .btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
@@ -287,7 +294,7 @@ section.s{padding:110px 0;position:relative}
 .pdark .plan .btn.green:hover{background:#FFE033}
 
 /* Pro mis en valeur : contour jaune, halo et texture pointillée jaune */
-.pdark .plan.hl{border:2px solid var(--lemon);background:radial-gradient(90% 55% at 85% 0%,rgba(255,212,0,.26),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(255,212,0,.14),transparent 75%),#fff;box-shadow:0 0 0 5px rgba(255,212,0,.2),0 0 60px -6px rgba(255,212,0,.45),0 40px 90px -30px rgba(255,212,0,.55);transform:translateY(-6px)}
+.pdark .plan.hl{border:2px solid var(--lemon);background:radial-gradient(90% 55% at 85% 0%,rgba(255,212,0,.26),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(255,212,0,.14),transparent 75%),#fff;box-shadow:0 0 0 5px rgba(255,212,0,.2),0 0 60px -6px rgba(255,212,0,.45),0 40px 90px -30px rgba(255,212,0,.55)}
 .pdark .plan.hl:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(rgba(214,170,0,.42) 1px,transparent 1.5px) 0 0/7px 7px;-webkit-mask:radial-gradient(80% 45% at 80% 0%,#000,transparent 75%);mask:radial-gradient(80% 45% at 80% 0%,#000,transparent 75%)}
 .pdark .plan.hl > :not(.tagp){position:relative}
 .pdark .plan.hl .tagp{background:var(--lemon);border:1.5px solid var(--ink);top:-13px}
@@ -1028,11 +1035,11 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
       <button type="button" role="radio" aria-checked="true" data-bill="y" class="on">Yearly <em>2 months free</em></button>
     </div>
     <div class="plans">
-      <div class="plan"><h3>Free</h3><div class="price"><span data-cur>$</span>0</div><p class="bnote">Forever</p><p class="desc">Try it on your product.</p>
-        <ul><li>1 light scan, 3 competitors</li><li>YouTube, TikTok and Instagram</li></ul><button class="btn line" data-start>Scan my product</button></div>
+      <div class="plan"><h3>Free</h3><div class="price"><span data-cur>$</span>0<small> / forever</small></div><p class="desc">Try it on your product.</p>
+        <ul><li>1 light scan, 3 competitors</li><li>YouTube, TikTok, Instagram</li></ul><button class="btn line" data-start>Scan my product</button></div>
       <div class="plan hl"><span class="tagp">Most popular</span><h3>Pro</h3><div class="price" data-m="49" data-y="39"><span data-cur>$</span><b>39</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $468 yearly. You save $120.</p><p class="desc">Grow one product.</p>
-        <ul><li><b>Every winning video, post and ad</b></li><li>8 competitors, 5 networks + Meta ads</li><li>Hidden gems and same-audience apps</li><li>AI video ideas for your product</li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
-      <div class="plan"><h3>Agency</h3><div class="price" data-m="149" data-y="119"><span data-cur>$</span><b>119</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $1,428 yearly. You save $360.</p><p class="desc">Every market you manage, in one place.</p>
+        <ul><li><b>Every winning video, post and ad</b></li><li>8 competitors, 5 networks + Meta</li><li>Hidden gems, same-audience apps</li><li>AI video ideas for your product</li></ul><button class="btn green" data-buy="pro">Get Pro</button></div>
+      <div class="plan"><h3>Agency</h3><div class="price" data-m="149" data-y="119"><span data-cur>$</span><b>119</b><small> / month</small></div><p class="bnote" data-pm="Billed monthly. Cancel anytime." data-py="Billed {y} yearly. You save {s}.">Billed $1,428 yearly. You save $360.</p><p class="desc">Every market you manage.</p>
         <ul><li>Everything in Pro</li><li>5 products, 30 competitors</li><li>Alerts and CSV export <i class="ptag">Soon</i></li></ul><button class="btn line" data-buy="agency">Get Agency</button></div>
     </div>
     <p class="pfoot">One video that brings you traffic pays for the year.</p>
