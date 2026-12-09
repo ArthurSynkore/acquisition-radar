@@ -78,7 +78,7 @@ a{color:inherit;text-decoration:none}
 .hdr .login:hover{background:rgba(10,10,8,.05)}
 
 /* hero */
-.hero{position:relative;padding:170px 0 40px;overflow-x:clip}
+.hero{position:relative;padding:170px 0 40px;overflow:clip}
 .hero .wrap{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--g200);color:var(--g700);font-size:13.5px;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill b{background:var(--g600);color:var(--ink);font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
@@ -100,15 +100,18 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .stage{position:relative;max-width:1000px;margin:120px auto 0;padding:0 24px}
 .stage:before{content:"";position:absolute;left:50%;top:-460px;width:1900px;height:1000px;transform:translateX(-50%);background:radial-gradient(46% 38% at 50% 50%,rgba(255,206,0,.62) 0%,rgba(255,214,10,.4) 28%,rgba(255,228,90,.2) 52%,rgba(255,240,163,.08) 72%,transparent 88%);filter:blur(30px);z-index:0;pointer-events:none}
 /* texture hero : dégradé jaune étendu vers la gauche + petits points fins */
-.stage:after{content:"";position:absolute;left:50%;top:-260px;width:2400px;height:1400px;transform:translateX(-50%);z-index:0;pointer-events:none;background:radial-gradient(55% 42% at 26% 58%,rgba(255,196,0,0.460) 0%,rgba(255,196,0,0.441) 11%,rgba(255,196,0,0.389) 22%,rgba(255,196,0,0.315) 33%,rgba(255,196,0,0.235) 44%,rgba(255,196,0,0.161) 56%,rgba(255,196,0,0.102) 67%,rgba(255,196,0,0.059) 78%,rgba(255,196,0,0.031) 89%,rgba(255,196,0,0.015) 100%),radial-gradient(46% 40% at 78% 40%,rgba(255,214,40,0.340) 0%,rgba(255,214,40,0.326) 11%,rgba(255,214,40,0.287) 22%,rgba(255,214,40,0.233) 33%,rgba(255,214,40,0.174) 44%,rgba(255,214,40,0.119) 56%,rgba(255,214,40,0.075) 67%,rgba(255,214,40,0.043) 78%,rgba(255,214,40,0.023) 89%,rgba(255,214,40,0.011) 100%),radial-gradient(38% 34% at 52% 86%,rgba(255,186,20,0.400) 0%,rgba(255,186,20,0.384) 11%,rgba(255,186,20,0.338) 22%,rgba(255,186,20,0.274) 33%,rgba(255,186,20,0.204) 44%,rgba(255,186,20,0.140) 56%,rgba(255,186,20,0.088) 67%,rgba(255,186,20,0.051) 78%,rgba(255,186,20,0.027) 89%,rgba(255,186,20,0.013) 100%),radial-gradient(30% 28% at 10% 24%,rgba(255,226,90,0.320) 0%,rgba(255,226,90,0.307) 11%,rgba(255,226,90,0.271) 22%,rgba(255,226,90,0.219) 33%,rgba(255,226,90,0.163) 44%,rgba(255,226,90,0.112) 56%,rgba(255,226,90,0.071) 67%,rgba(255,226,90,0.041) 78%,rgba(255,226,90,0.022) 89%,rgba(255,226,90,0.011) 100%),radial-gradient(34% 30% at 92% 78%,rgba(255,200,40,0.300) 0%,rgba(255,200,40,0.288) 11%,rgba(255,200,40,0.254) 22%,rgba(255,200,40,0.206) 33%,rgba(255,200,40,0.153) 44%,rgba(255,200,40,0.105) 56%,rgba(255,200,40,0.066) 67%,rgba(255,200,40,0.038) 78%,rgba(255,200,40,0.020) 89%,rgba(255,200,40,0.010) 100%)}
+.stage:after{content:"";position:absolute;left:50%;top:-260px;width:2400px;height:800px;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);background:radial-gradient(55% 42% at 26% 58%,rgba(255,196,0,0.460) 0%,rgba(255,196,0,0.441) 11%,rgba(255,196,0,0.389) 22%,rgba(255,196,0,0.315) 33%,rgba(255,196,0,0.235) 44%,rgba(255,196,0,0.161) 56%,rgba(255,196,0,0.102) 67%,rgba(255,196,0,0.059) 78%,rgba(255,196,0,0.031) 89%,rgba(255,196,0,0.015) 100%),radial-gradient(46% 40% at 78% 40%,rgba(255,214,40,0.340) 0%,rgba(255,214,40,0.326) 11%,rgba(255,214,40,0.287) 22%,rgba(255,214,40,0.233) 33%,rgba(255,214,40,0.174) 44%,rgba(255,214,40,0.119) 56%,rgba(255,214,40,0.075) 67%,rgba(255,214,40,0.043) 78%,rgba(255,214,40,0.023) 89%,rgba(255,214,40,0.011) 100%),radial-gradient(38% 34% at 52% 86%,rgba(255,186,20,0.400) 0%,rgba(255,186,20,0.384) 11%,rgba(255,186,20,0.338) 22%,rgba(255,186,20,0.274) 33%,rgba(255,186,20,0.204) 44%,rgba(255,186,20,0.140) 56%,rgba(255,186,20,0.088) 67%,rgba(255,186,20,0.051) 78%,rgba(255,186,20,0.027) 89%,rgba(255,186,20,0.013) 100%),radial-gradient(30% 28% at 10% 24%,rgba(255,226,90,0.320) 0%,rgba(255,226,90,0.307) 11%,rgba(255,226,90,0.271) 22%,rgba(255,226,90,0.219) 33%,rgba(255,226,90,0.163) 44%,rgba(255,226,90,0.112) 56%,rgba(255,226,90,0.071) 67%,rgba(255,226,90,0.041) 78%,rgba(255,226,90,0.022) 89%,rgba(255,226,90,0.011) 100%),radial-gradient(34% 30% at 92% 78%,rgba(255,200,40,0.300) 0%,rgba(255,200,40,0.288) 11%,rgba(255,200,40,0.254) 22%,rgba(255,200,40,0.206) 33%,rgba(255,200,40,0.153) 44%,rgba(255,200,40,0.105) 56%,rgba(255,200,40,0.066) 67%,rgba(255,200,40,0.038) 78%,rgba(255,200,40,0.020) 89%,rgba(255,200,40,0.010) 100%)}
 .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(assets/grain.png) 0 0/192px 192px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .dotfield,.dotfield-h{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block}
+.hero > .dotfield,.hero > .dotfield-h{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
+.ls-inside > .dotfield,.ls-inside > .dotfield-h,.final > .dotfield,.final > .dotfield-h{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.dotfield-g{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 .hero > .dotfield,.hero > .dotfield-h{z-index:1}
 .ls-inside,.final{isolation:isolate}
 .ls-inside{position:relative}
 .ls-inside > .dotfield,.ls-inside > .dotfield-h,.final > .dotfield,.final > .dotfield-h{z-index:-1}
-@media (max-width:720px){.stage:after{width:1500px;height:900px;top:-120px}}
-.frame{position:relative;z-index:1;aspect-ratio:16/9;border-radius:28px;background-color:#fff;background-image:linear-gradient(rgba(10,10,8,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,8,.06) 1px,transparent 1px);background-size:44px 44px;border:0;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(140,106,0,.45);overflow:hidden;isolation:isolate;transform:translateZ(0)}
+@media (max-width:720px){.stage:after{width:1500px;height:620px;top:-120px}}
+.frame{position:relative;z-index:1;aspect-ratio:16/9;border-radius:28px;background:#FFCB00;border:0;box-shadow:0 40px 90px -40px rgba(140,106,0,.45);overflow:hidden;isolation:isolate;transform:translateZ(0)}
 
 .hv{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;transform:scale(1.025);transform-origin:50% 50%;backface-visibility:hidden}
 .hv-sound{position:absolute;right:14px;bottom:14px;padding:8px 14px;border:0;border-radius:999px;background:rgba(10,10,8,.82);color:#fff;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
@@ -682,7 +685,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 
 /* ---- 02 : la méthode, épinglée au scroll (4 étapes) ---- */
 .ls-how{padding:120px 0 0}
-.hw-track{position:relative;height:420vh;margin-left:auto;margin-right:auto}
+.hw-track{position:relative;height:680vh;margin-left:auto;margin-right:auto}
 .hw-stage{position:sticky;top:0;height:100vh;will-change:transform;display:flex;align-items:center;padding-top:70px;box-sizing:border-box;overflow:hidden}
 .hw-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 56px minmax(0,.85fr);height:min(540px,calc(100vh - 110px));width:100%}
 .hw-vis{position:relative}
@@ -693,12 +696,12 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 /* rail : un trait jaune fin et lumineux qui descend. À chaque étape il gonfle d'un coup, comme une petite lumière */
 .hw-railwrap{position:absolute!important;left:0;right:0;top:0;height:100%!important;pointer-events:none;z-index:0}
 .hw-rail{position:relative;clip-path:inset(0 -46px)}
-.hw-line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(180deg,transparent,rgba(255,212,0,.26) 14%,rgba(255,212,0,.26) 86%,transparent)}
+.hw-line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(180deg,transparent,rgba(255,212,0,.18) 14%,rgba(255,212,0,.18) 86%,transparent)}
 .hw-fillbox{position:absolute;left:0;right:0;top:-100%;height:200%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.hw-fill{position:sticky;bottom:60vh;height:50%;width:2px;flex:none;border-radius:2px;background:linear-gradient(180deg,rgba(255,212,0,0),#FFD400 38%,#FFF3A8);box-shadow:0 0 5px 1px rgba(255,212,0,.95),0 0 16px 3px rgba(255,212,0,.5);transition:width .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s cubic-bezier(.2,.8,.2,1)}
-.hw-fill:after{content:"";position:absolute;left:50%;bottom:-8px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle,#FFF8CC 0,rgba(255,226,70,.85) 30%,rgba(255,212,0,0) 70%);opacity:.85;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
-.hw-rail.pulse .hw-fill{width:9px;box-shadow:0 0 10px 3px rgba(255,212,0,1),0 0 34px 12px rgba(255,212,0,.62);transition-duration:.12s}
-.hw-rail.pulse .hw-fill:after{transform:scale(2.6);opacity:1;transition-duration:.12s}
+.hw-fill{position:sticky;bottom:60vh;height:50%;width:2px;flex:none;border-radius:2px;background:linear-gradient(180deg,#FFD84A 0,#FFD84A calc(100% - 200px),#FFF6B0 100%);box-shadow:0 0 3px 0 rgba(255,214,0,.95),0 0 12px 1px rgba(255,200,0,.55),0 0 30px 4px rgba(255,200,0,.22);transition:width .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s cubic-bezier(.2,.8,.2,1)}
+.hw-fill:after{content:"";position:absolute;left:50%;bottom:-10px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFF3A0 22%,rgba(255,214,0,.7) 45%,rgba(255,212,0,0) 72%);opacity:.9;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.hw-rail.pulse .hw-fill{width:6px;box-shadow:0 0 6px 1px rgba(255,214,0,1),0 0 22px 5px rgba(255,200,0,.8),0 0 60px 16px rgba(255,200,0,.45);transition-duration:.1s}
+.hw-rail.pulse .hw-fill:after{transform:scale(2.8);opacity:1;transition-duration:.1s}
 
 /* texte : fixe, change en douceur */
 .hw-txt{position:relative}
@@ -708,14 +711,13 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .hw-t p{margin:0;color:var(--body);font-size:17px;line-height:1.5;max-width:34ch}
 .ls-k{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 
-/* étape 1 : le logo animé, rien d'autre */
+/* étape 1 : la mascotte qui cherche à la loupe, sur une trame de points (pas de glow) */
 .hw-s:not(.on) *{animation-play-state:paused!important}
-.hw-logo{position:relative;display:grid;place-items:center;height:100%;max-width:540px}
-.hw-logo-glow{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.62) 0,rgba(255,212,0,.3) 32%,rgba(255,212,0,.1) 55%,rgba(255,212,0,0) 72%);animation:lgPulse 3.4s ease-in-out infinite}
-.hw-logo img{position:relative;width:min(260px,62%);height:auto;filter:drop-shadow(0 26px 28px rgba(140,106,0,.32));animation:lgFloat 4.8s ease-in-out infinite;will-change:transform}
-@keyframes lgFloat{0%,100%{transform:translateY(6px) rotate(-4deg) scale(1)}50%{transform:translateY(-14px) rotate(4deg) scale(1.04)}}
-@keyframes lgPulse{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.08);opacity:1}}
-@media (prefers-reduced-motion:reduce){.hw-logo img,.hw-logo-glow{animation:none}}
+.hw-logo{position:relative;height:100%;max-width:560px;overflow:visible}
+.hw-logo .dotfield,.hw-logo .dotfield-h{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.hw-mv{position:absolute;inset:0;pointer-events:none}
+.hw-mv video{position:absolute;left:-30%;top:50%;width:160%;aspect-ratio:16/9;transform:translateY(-50%);object-fit:contain;mix-blend-mode:multiply;visibility:hidden}
+.hw-mv video.show{visibility:visible}
 
 /* étape 3 : un seul bloc de têtes. 2 grises = ce que tu trouves seul, le reste = trouvé par Lemonspy */
 .hw-crowd{display:flex;flex-direction:column;max-width:440px}
@@ -759,7 +761,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 .ls-visit{background:var(--lemon);color:var(--ink);font-weight:700;border-radius:6px;padding:1px 7px}
 
 @media (max-width:860px){
-  .hw-track{height:400vh}
+  .hw-track{height:560vh}
   .hw-stage{padding-top:100px;align-items:flex-start}
   .hw-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:178px minmax(0,1fr);height:calc(100vh - 110px)}
   .hw-rail{display:none}
@@ -970,7 +972,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
         <div class="hw-vis" aria-hidden="true">
 
           <div class="hw-s on" data-s="0">
-            <div class="hw-logo"><i class="hw-logo-glow"></i><img src="assets/lemonspy.png" alt="Lemonspy" width="260" height="260"></div>
+            <div class="hw-logo" id="hwLogo"><div class="hw-mv" aria-hidden="true"><video id="hwA" muted playsinline preload="auto" src="assets/mascot-1.mp4"></video><video id="hwB" muted playsinline preload="auto" src="assets/mascot-2.mp4"></video></div></div>
           </div>
 
           <div class="hw-s" data-s="1">
@@ -1748,6 +1750,18 @@ $("resClose").onclick = closeRes;
     });
     requestAnimationFrame(orbFrame);
   };
+  /* mascotte de l'étape 1 : 2 vidéos qui s'enchaînent, lancées dès que l'étape est à l'écran */
+  const hwA = $("hwA"), hwB = $("hwB"), hwV = [hwA, hwB]; let hwOn = false;
+  function hwStart(i){ const v = hwV[i], o = hwV[1 - i]; v.currentTime = 0;
+    v.play().then(() => { const swap = () => { v.classList.add("show"); o.classList.remove("show"); };
+      if("requestVideoFrameCallback" in v) v.requestVideoFrameCallback(swap); else swap(); }).catch(() => {}); }
+  function hwMascot(on){
+    if(!hwA || on === hwOn || RM) return; hwOn = on;
+    if(!on){ hwV.forEach(v => v.pause()); return; }
+    hwV.forEach((v, i) => { v.onended = () => { if(hwOn) hwStart(1 - i); }; });
+    const playing = hwV.find(v => v.classList.contains("show"));
+    if(playing){ playing.play().catch(() => {}); } else hwStart(0);
+  }
   function onHow(){
     if(!track) return;
     const r = track.getBoundingClientRect(), dist = r.height - innerHeight;
@@ -1758,13 +1772,15 @@ $("resClose").onclick = closeRes;
     const mid = Y0, fillH = clamp(mid - r.top, 0, r.height);
     const a = clamp(Math.floor((fillH - Y0) / D + .02), 0, scenes.length - 1);
     dots.forEach((d, k) => d.classList.toggle("on", k <= a));
+    const vis = r.bottom > 0 && r.top < innerHeight;
+    hwMascot(vis && a === 0);
     if(a !== cur){ cur = a;
       if(rail && !RM){ rail.classList.add("pulse"); clearTimeout(rail._p); rail._p = setTimeout(() => rail.classList.remove("pulse"), 240); }
       texts.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
       scenes.forEach((x, k) => { x.classList.toggle("on", k === a); x.classList.toggle("past", k < a); });
     }
     // progression de l'étape affichée (0 → 1 sur les 65 % où le rail est immobile)
-    const u = a === i ? clamp(t / .8, 0, 1) : (a > i ? 0 : 1);
+    const u = a === i ? clamp(t / .5, 0, 1) : (a > i ? 0 : 1);
     if(a === 0) stagger(S1, u, .08, .9);
     if(a === 1){
       stagger(S3b, u, .02, .1);
@@ -1884,8 +1900,30 @@ $("resClose").onclick = closeRes;
       document.addEventListener("pointerleave", () => { live = false; if(!raf) raf = requestAnimationFrame(step); });
     }
   }
+  dotField(document.getElementById("hwLogo"), { gap:12, radius:110, base:.34, blobs:[[.5,.5,.38,.34,.9]] });
   dotField(document.querySelector(".hero"), { gap:12, radius:160, base:.2, blobs:[[.1,.6,.2,.2,.95],[.92,.34,.17,.18,.85],[.5,.9,.3,.12,.95],[.16,.12,.2,.09,.7],[.9,.82,.2,.14,.8],[.5,.5,.45,.3,.15]] });
   dotField(document.querySelector(".ls-inside"), { gap:13, radius:140, base:.12, blobs:[[.06,.3,.18,.3,.8],[.95,.7,.18,.3,.8],[.5,.98,.4,.1,.7]] });
+  /* survol discret sur tout le reste du site : un calque fixe, des points seulement autour du curseur */
+  (function(){
+    if(RM || !matchMedia("(hover:hover)").matches) return;
+    const cv = document.createElement("canvas"); cv.className = "dotfield-g"; document.body.appendChild(cv);
+    const cx = cv.getContext("2d"), GAP = 16, R = 120; let W = 0, H = 0, dpr = 1, mx = -1e4, my = -1e4, live = false, raf = 0; const m = new Map();
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+    const frame = () => { raf = 0; cx.clearRect(0, 0, W, H); const sy = scrollY;
+      if(live){ const i0 = Math.floor((mx - R) / GAP), i1 = Math.ceil((mx + R) / GAP), j0 = Math.floor((my + sy - R) / GAP), j1 = Math.ceil((my + sy + R) / GAP);
+        for(let j = j0; j <= j1; j++) for(let i = i0; i <= i1; i++){ const x = i * GAP, y = j * GAP - sy, d = Math.hypot(x - mx, y - my); if(d >= R) continue; const t = 1 - d / R, v = t * t * (3 - 2 * t), k = i + "," + j, o = m.get(k) || 0; if(v > o) m.set(k, o + (v - o) * .4); } }
+      let any = false;
+      for(const [k, v0] of m){ let v = v0; const [i, j] = k.split(",").map(Number), x = i * GAP, y = j * GAP - sy;
+        if(!live || Math.hypot(x - mx, y - my) >= R){ v *= .92; m.set(k, v); }
+        if(v < .02){ m.delete(k); continue; } any = true;
+        cx.fillStyle = "rgba(214,160,0," + (v * .5).toFixed(3) + ")"; cx.beginPath(); cx.arc(x, y, .9 + v * 1.5, 0, 6.2832); cx.fill(); }
+      if(live || any) raf = requestAnimationFrame(frame); };
+    const skip = ".hero,.ls-inside,.final,.hw-logo";
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; const t = e.target; live = !(t && t.closest && t.closest(skip)); if(!raf) raf = requestAnimationFrame(frame); }, { passive:true });
+    addEventListener("scroll", () => { if(m.size && !raf) raf = requestAnimationFrame(frame); }, { passive:true });
+    document.addEventListener("pointerleave", () => { live = false; if(!raf) raf = requestAnimationFrame(frame); });
+  })();
   dotField(document.querySelector(".final"), { gap:13, radius:140, base:.14, blobs:[[.12,.5,.22,.4,.9],[.88,.5,.22,.4,.9],[.5,.1,.3,.12,.5]] });
 })();
 
