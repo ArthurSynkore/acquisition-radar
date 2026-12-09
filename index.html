@@ -78,7 +78,7 @@ a{color:inherit;text-decoration:none}
 .hdr .login:hover{background:rgba(10,10,8,.05)}
 
 /* hero */
-.hero{position:relative;padding:170px 0 40px;overflow:clip}
+.hero{position:relative;padding:170px 0 360px;overflow:clip;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 340px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 340px),transparent 100%)}
 .hero .wrap{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--g200);color:var(--g700);font-size:13.5px;font-weight:500;padding:5px 12px 5px 6px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill b{background:var(--g600);color:var(--ink);font-weight:600;border-radius:999px;padding:1px 8px;font-size:12px}
@@ -100,7 +100,8 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .stage{position:relative;max-width:1000px;margin:120px auto 0;padding:0 24px}
 .stage:before{content:"";position:absolute;left:50%;top:-460px;width:1900px;height:1000px;transform:translateX(-50%);background:radial-gradient(46% 38% at 50% 50%,rgba(255,206,0,.62) 0%,rgba(255,214,10,.4) 28%,rgba(255,228,90,.2) 52%,rgba(255,240,163,.08) 72%,transparent 88%);filter:blur(30px);z-index:0;pointer-events:none}
 /* texture hero : dégradé jaune étendu vers la gauche + petits points fins */
-.stage:after{content:"";position:absolute;left:50%;top:-260px;width:2400px;height:800px;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);background:radial-gradient(55% 42% at 26% 58%,rgba(255,196,0,0.460) 0%,rgba(255,196,0,0.441) 11%,rgba(255,196,0,0.389) 22%,rgba(255,196,0,0.315) 33%,rgba(255,196,0,0.235) 44%,rgba(255,196,0,0.161) 56%,rgba(255,196,0,0.102) 67%,rgba(255,196,0,0.059) 78%,rgba(255,196,0,0.031) 89%,rgba(255,196,0,0.015) 100%),radial-gradient(46% 40% at 78% 40%,rgba(255,214,40,0.340) 0%,rgba(255,214,40,0.326) 11%,rgba(255,214,40,0.287) 22%,rgba(255,214,40,0.233) 33%,rgba(255,214,40,0.174) 44%,rgba(255,214,40,0.119) 56%,rgba(255,214,40,0.075) 67%,rgba(255,214,40,0.043) 78%,rgba(255,214,40,0.023) 89%,rgba(255,214,40,0.011) 100%),radial-gradient(38% 34% at 52% 86%,rgba(255,186,20,0.400) 0%,rgba(255,186,20,0.384) 11%,rgba(255,186,20,0.338) 22%,rgba(255,186,20,0.274) 33%,rgba(255,186,20,0.204) 44%,rgba(255,186,20,0.140) 56%,rgba(255,186,20,0.088) 67%,rgba(255,186,20,0.051) 78%,rgba(255,186,20,0.027) 89%,rgba(255,186,20,0.013) 100%),radial-gradient(30% 28% at 10% 24%,rgba(255,226,90,0.320) 0%,rgba(255,226,90,0.307) 11%,rgba(255,226,90,0.271) 22%,rgba(255,226,90,0.219) 33%,rgba(255,226,90,0.163) 44%,rgba(255,226,90,0.112) 56%,rgba(255,226,90,0.071) 67%,rgba(255,226,90,0.041) 78%,rgba(255,226,90,0.022) 89%,rgba(255,226,90,0.011) 100%),radial-gradient(34% 30% at 92% 78%,rgba(255,200,40,0.300) 0%,rgba(255,200,40,0.288) 11%,rgba(255,200,40,0.254) 22%,rgba(255,200,40,0.206) 33%,rgba(255,200,40,0.153) 44%,rgba(255,200,40,0.105) 56%,rgba(255,200,40,0.066) 67%,rgba(255,200,40,0.038) 78%,rgba(255,200,40,0.020) 89%,rgba(255,200,40,0.010) 100%)}
+.stage:after{content:"";position:absolute;left:50%;top:-120px;width:2300px;height:1100px;transform:translateX(-68%) rotate(-9deg) skewX(-16deg);background:radial-gradient(38% 30% at 46% 54%,rgba(255,200,0,.5) 0%,rgba(255,214,10,.3) 40%,transparent 74%),radial-gradient(30% 22% at 24% 62%,rgba(255,196,40,.42) 0%,rgba(255,222,80,.2) 48%,transparent 78%),radial-gradient(22% 18% at 8% 40%,rgba(255,232,110,.38) 0%,transparent 76%),radial-gradient(26% 16% at 36% 86%,rgba(255,206,0,.3) 0%,transparent 80%);filter:blur(42px);z-index:0;pointer-events:none}
+.hglow{position:absolute;left:50%;top:calc(100% - 200px);width:2200px;height:760px;transform:translateX(-50%);z-index:0;pointer-events:none;background:radial-gradient(40% 40% at 50% 28%,rgba(255,206,0,.5) 0%,rgba(255,214,10,.28) 45%,transparent 100%),radial-gradient(28% 34% at 22% 40%,rgba(255,200,40,.34) 0%,transparent 100%),radial-gradient(28% 34% at 80% 36%,rgba(255,222,80,.3) 0%,transparent 100%);filter:blur(40px)}
 .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(assets/grain.png) 0 0/192px 192px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .dotfield,.dotfield-h{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block}
 .hero > .dotfield,.hero > .dotfield-h{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
@@ -110,7 +111,7 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .ls-inside,.final{isolation:isolate}
 .ls-inside{position:relative}
 .ls-inside > .dotfield,.ls-inside > .dotfield-h,.final > .dotfield,.final > .dotfield-h{z-index:-1}
-@media (max-width:720px){.stage:after{width:1500px;height:620px;top:-120px}}
+@media (max-width:720px){.stage:after{width:1300px;height:800px;top:-60px}.hglow{width:1300px;height:560px}.hero{padding-bottom:200px!important}}
 .frame{position:relative;z-index:1;aspect-ratio:16/9;border-radius:28px;background:#FFCB00;border:0;box-shadow:0 40px 90px -40px rgba(140,106,0,.45);overflow:hidden;isolation:isolate;transform:translateZ(0)}
 
 .hv{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;transform:scale(1.025);transform-origin:50% 50%;backface-visibility:hidden}
@@ -915,7 +916,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     </div>
     <a class="explore" href="#how">Or explore what you can do with Lemonspy <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="stage"><div class="frame" id="heroVideo"><video class="hv" src="assets/lemonspy-motion.mp4" poster="assets/lemonspy-motion.jpg" muted loop playsinline preload="metadata" aria-label="Lemonspy product video"></video><button type="button" class="hv-sound">Sound on</button></div></div>
+  <div class="stage"><i class="hglow" aria-hidden="true"></i><div class="frame" id="heroVideo"><video class="hv" src="assets/lemonspy-motion.mp4" poster="assets/lemonspy-motion.jpg" muted loop playsinline preload="metadata" aria-label="Lemonspy product video"></video><button type="button" class="hv-sound">Sound on</button></div></div>
 </section>
 
 <section class="ls-pain" id="problem">
@@ -1868,7 +1869,7 @@ $("resClose").onclick = closeRes;
       document.addEventListener("pointerleave", () => { live = false; if(!raf) raf = requestAnimationFrame(step); });
     }
   }
-  dotField(document.querySelector(".hero"), { gap:12, radius:160, base:.2, blobs:[[.1,.6,.2,.2,.95],[.92,.34,.17,.18,.85],[.5,.9,.3,.12,.95],[.16,.12,.2,.09,.7],[.9,.82,.2,.14,.8],[.5,.5,.45,.3,.15]] });
+  dotField(document.querySelector(".hero"), { gap:12, radius:160, base:.2, blobs:[[.1,.48,.2,.16,.95],[.92,.27,.17,.14,.85],[.5,.72,.3,.1,.8],[.16,.1,.2,.07,.7],[.9,.62,.2,.11,.7],[.5,.4,.45,.25,.15]] });
   dotField(document.querySelector(".ls-inside"), { gap:13, radius:140, base:.12, blobs:[[.06,.3,.18,.3,.8],[.95,.7,.18,.3,.8],[.5,.98,.4,.1,.7]] });
   /* survol discret sur tout le reste du site : un calque fixe, des points seulement autour du curseur */
   (function(){
