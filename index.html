@@ -90,14 +90,10 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 .hero .searchbar{padding:8px}
 .hero .searchbar input{font-size:19px;padding:16px 26px}
 .hero .searchbar .btn{padding:16px 30px;font-size:17px}
-.searchbar .btn.primary{position:relative;overflow:hidden;isolation:isolate;border:0;color:#fff;background:#070807;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.searchbar .btn.primary:before,.searchbar .btn.primary:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(9px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.searchbar .btn.primary:before{left:-12%;bottom:-62%;width:78%;height:120%;background:radial-gradient(closest-side,#E8FFEE 0%,#8CFFB4 24%,#19E06A 52%,rgba(0,140,60,.55) 74%,transparent 100%);animation:abDrift 7s ease-in-out infinite alternate}
-.searchbar .btn.primary:after{right:-14%;bottom:-70%;width:84%;height:128%;background:radial-gradient(closest-side,#FFFFFF 0%,#B6FFD0 20%,#2BF07E 46%,rgba(0,170,80,.5) 72%,transparent 100%);animation:abDrift 9s ease-in-out -3s infinite alternate-reverse}
-.searchbar .btn.primary:hover:before,.searchbar .btn.primary:hover:after{transform:translateY(-14%)}
-.searchbar .btn.primary:hover{background:#070807}
-@keyframes abDrift{0%{transform:translateX(0)}100%{transform:translateX(14%)}}
-@media (prefers-reduced-motion:reduce){.searchbar .btn.primary:before,.searchbar .btn.primary:after{animation:none}}
+.searchbar .btn.primary{position:relative;border:0;color:#fff;background-color:#070807;background-image:radial-gradient(60% 85% at 22% 118%,#7CF5A8 0%,rgba(25,224,106,.85) 38%,rgba(0,140,60,.35) 70%,transparent 100%),radial-gradient(65% 90% at 78% 124%,#C9FFDD 0%,rgba(43,240,126,.8) 36%,rgba(0,170,80,.3) 68%,transparent 100%);background-repeat:no-repeat;background-size:140% 100%;background-position:0% 100%;animation:abDrift 8s ease-in-out infinite alternate;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+.searchbar .btn.primary:hover{background-size:150% 125%}
+@keyframes abDrift{0%{background-position:0% 100%}100%{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){.searchbar .btn.primary{animation:none}}
 .hdr .right .btn.primary{border-radius:12px}
 .tw{display:inline-grid;white-space:nowrap;vertical-align:top}
 .tw > span{grid-area:1/1;justify-self:start}
@@ -132,7 +128,7 @@ h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.045em;font
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 .search:before{content:"";position:absolute;inset:-14px;border-radius:999px;background:radial-gradient(60% 120% at 50% 50%,rgba(255,212,0,.22),transparent 70%);filter:blur(16px);z-index:-1;animation:glow 6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.02)}}
-.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(10,10,8,.04),0 16px 40px -16px rgba(230,180,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.searchbar{display:flex;gap:6px;background:rgba(255,255,255,.92);border:1.5px solid var(--lemon);border-radius:999px;padding:6px;box-shadow:0 0 0 4px rgba(255,212,0,.18),0 1px 2px rgba(10,10,8,.04),0 16px 40px -16px rgba(230,180,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .searchbar input{flex:1;border:0;outline:0;background:transparent;padding:10px 18px;font-size:16.5px;min-width:0;color:var(--ink)}
 .searchbar input::placeholder{color:var(--soft)}
 .try{margin-top:14px;color:var(--mute);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
@@ -605,7 +601,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
 /* ============ Landing v3 : problème → méthode → dashboard ============ */
 :root{ --paper:#F4ECD3; --rule:#E2D6B0; --pencil:#55503F; --lemon:#FFD400; --marker:#F2C200; }
 .ls-w{max-width:1120px}
-.ls-h{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.048em;font-weight:700;margin:0;max-width:16ch;text-wrap:balance}
+.ls-h{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.048em;font-weight:700;margin:0 auto;max-width:16ch;text-wrap:balance;text-align:center}
 .ls-sub{font-size:19px;line-height:1.5;color:var(--body);max-width:52ch;margin:22px 0 0}
 .ls-hand{font-family:"Kalam",cursive;font-weight:700}
 
