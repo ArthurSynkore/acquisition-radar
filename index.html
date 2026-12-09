@@ -1076,7 +1076,7 @@ footer .flinks{display:flex;gap:16px}footer .flinks a{color:inherit;text-decorat
     document.querySelectorAll(".plan .price[data-m]").forEach(pr => { const m = val(+pr.dataset.m), y = val(+pr.dataset.y);
       pr.querySelector("b").textContent = b === "y" ? y : m;
       const note = pr.parentNode.querySelector(".bnote");
-      note.textContent = b === "y" ? note.dataset.py.replace("{y}", money(y * 12)).replace("{s}", money((m - y) * 12)) : note.dataset.pm; }); };
+      note.textContent = b === "y" ? "" : note.dataset.pm; note.style.display = b === "y" ? "none" : ""; }); };
   document.querySelectorAll(".bill button").forEach(x => x.onclick = () => setBill(x.dataset.bill));
   setBill("y"); })();</script>
 
